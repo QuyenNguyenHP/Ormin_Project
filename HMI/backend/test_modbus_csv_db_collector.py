@@ -8,6 +8,7 @@ from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import config_store
 from data_collector.modbus_csv_db_collector import (
     import_rows_to_database, parse_points, collection_config,
     run_collection,
@@ -17,8 +18,7 @@ from data_collector.modbus_csv_db_collector import (
 class EngineStatusCollectorTests(unittest.TestCase):
     def test_all_backend_signals_reach_csv_and_database(self):
         base = Path(__file__).resolve().parent
-        backend_path = base / "backend_config.json"
-        backend = json.loads(backend_path.read_text())
+        backend = config_store.load(base / "config")
         collector = collection_config(backend)
         points = parse_points(collector)
         for signal_id, signal in backend["signals"].items():

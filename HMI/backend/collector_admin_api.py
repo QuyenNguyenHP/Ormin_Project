@@ -3,33 +3,31 @@
 from __future__ import annotations
 
 import atexit
-import json
 import subprocess
 import sys
 from collections import deque
 from datetime import date, datetime, timezone
 from pathlib import Path
 from threading import RLock, Thread
-from tempfile import NamedTemporaryFile
 from typing import Any
 
 from flask import Blueprint, jsonify, request
 
-from admin_api import require_admin, config_lock
+import config_store
+from admin_api import require_admin
 
 
 BASE_DIR = Path(__file__).resolve().parent
 COLLECTOR_DIR = BASE_DIR / "data_collector"
 COLLECTOR_SCRIPT = COLLECTOR_DIR / "modbus_csv_db_collector.py"
-COLLECTOR_CONFIG = BASE_DIR / "backend_config.json"
 FUEL_SCRIPT = COLLECTOR_DIR / "daily_fuel_consumption.py"
+# None = the shared backend configuration; tests may point this at a file.
+COLLECTOR_CONFIG: Path | None = None
 collector_admin_api = Blueprint("collector_admin_api", __name__)
-collector_config_lock = config_lock
 
 
 def load_collector_settings() -> dict[str, Any]:
-    with COLLECTOR_CONFIG.open("r", encoding="utf-8") as config_file:
-        config = json.load(config_file)["data_collector"]
+    config = config_store.snapshot(COLLECTOR_CONFIG)["data_collector"]
     output = config.get("output", {})
     legacy_csv_path = str(output.get("csv_path", "database/modbus_history.csv"))
     return {
@@ -61,38 +59,25 @@ def validate_collector_settings(payload: Any) -> dict[str, Any]:
     }
 
 
+def _update_collector_config(mutator) -> None:
+    with config_store.lock:
+        config = config_store.load(COLLECTOR_CONFIG)
+        mutator(config["data_collector"])
+        config_store.save(config, COLLECTOR_CONFIG)
+
+
 def save_collector_settings(settings: dict[str, Any]) -> None:
-    with collector_config_lock:
-        with COLLECTOR_CONFIG.open("r", encoding="utf-8") as config_file:
-            config = json.load(config_file)
-        config["data_collector"].setdefault("modbus", {})["poll_interval_seconds"] = settings[
-            "collection_interval_seconds"
-        ]
-        output = config["data_collector"].setdefault("output", {})
+    def apply(collector: dict[str, Any]) -> None:
+        collector.setdefault("modbus", {})["poll_interval_seconds"] = settings["collection_interval_seconds"]
+        output = collector.setdefault("output", {})
         output["csv_directory"] = settings["csv_directory"]
         output.pop("csv_path", None)
-        with NamedTemporaryFile(
-            mode="w", encoding="utf-8", dir=COLLECTOR_CONFIG.parent, delete=False, suffix=".json"
-        ) as temporary_file:
-            json.dump(config, temporary_file, ensure_ascii=False, indent=2)
-            temporary_file.write("\n")
-            temporary_path = Path(temporary_file.name)
-        temporary_path.replace(COLLECTOR_CONFIG)
+    _update_collector_config(apply)
 
 
 def save_collector_auto_start(enabled: bool) -> None:
     """Persist whether collection should run whenever the backend starts."""
-    with collector_config_lock:
-        with COLLECTOR_CONFIG.open("r", encoding="utf-8") as config_file:
-            config = json.load(config_file)
-        config["data_collector"]["auto_start"] = enabled
-        with NamedTemporaryFile(
-            mode="w", encoding="utf-8", dir=COLLECTOR_CONFIG.parent, delete=False, suffix=".json"
-        ) as temporary_file:
-            json.dump(config, temporary_file, ensure_ascii=False, indent=2)
-            temporary_file.write("\n")
-            temporary_path = Path(temporary_file.name)
-        temporary_path.replace(COLLECTOR_CONFIG)
+    _update_collector_config(lambda collector: collector.__setitem__("auto_start", enabled))
 
 
 class ManagedProcess:
@@ -199,7 +184,7 @@ def collector_command() -> list[str]:
         "-u",
         str(COLLECTOR_SCRIPT),
         "--config",
-        str(COLLECTOR_CONFIG),
+        str(COLLECTOR_CONFIG or config_store.CONFIG_SOURCE),
     ]
 
 
@@ -210,7 +195,7 @@ def initialize_collector_auto_start() -> bool:
         if enabled and not history_collector.status()["running"]:
             history_collector.start(collector_command())
         return bool(enabled)
-    except (OSError, ValueError, json.JSONDecodeError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         print(f"Unable to auto-start data collector: {exc}", flush=True)
         return False
 
@@ -252,7 +237,7 @@ def update_collector_settings() -> Any:
         save_collector_settings(settings)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
-    except (OSError, json.JSONDecodeError) as exc:
+    except OSError as exc:
         return jsonify({"error": f"Unable to save collector settings: {exc}"}), 500
     return jsonify({**combined_status(), "message": "Data collection settings saved."})
 
@@ -292,7 +277,7 @@ def update_collector_auto_start() -> Any:
             history_collector.start(collector_command())
         elif not enabled and running:
             history_collector.stop()
-    except (OSError, json.JSONDecodeError, RuntimeError) as exc:
+    except (OSError, RuntimeError) as exc:
         return jsonify({"error": f"Unable to update automatic collection: {exc}"}), 500
 
     message = (

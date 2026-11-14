@@ -4,7 +4,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
-import json
 import sqlite3
 import tempfile
 import time
@@ -20,22 +19,13 @@ from admin_api import require_admin
 sqlite_admin_api = Blueprint("sqlite_admin_api", __name__)
 
 
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
 def databases():
-    candidates = [
-        ("Shared history", history.SHARED_DATABASE_PATH),
-        ("D.O consumption", history.DATABASE_PATH),
-        ("H.O consumption", history.HO_DATABASE_PATH),
-        ("Pressure trend", history.PRESSURE_TREND_DATABASE_PATH),
-        ("Exhaust temperature trend", history.EXH_TEMP_TREND_DATABASE_PATH),
-    ]
-    collector = history.BASE_DIR / "backend_config.json"
-    if collector.is_file():
-        config = json.loads(collector.read_text(encoding="utf-8"))
-        output = config.get("database_path")
-        if output:
-            candidates.append(("Modbus collector", collector.parent / output))
     result = {}
-    for usage, path in candidates:
+    for usage, path in history.database_paths():
         path = Path(path).resolve()
         database_id = hashlib.sha256(str(path).encode()).hexdigest()[:16]
         if database_id not in result:
@@ -267,7 +257,7 @@ def delete_rows():
             ]
             description = f"between {parameters[0]} and {parameters[1]}"
         else:
-            cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=60)
+            cutoff = utc_now() - timedelta(days=60)
             where = '"Timestamp" < ?'
             parameters = [cutoff.isoformat(sep=" ", timespec="seconds")]
             description = f"older than {parameters[0]} (60-day retention)"

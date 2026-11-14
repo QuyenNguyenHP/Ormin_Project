@@ -4,6 +4,7 @@ import sqlite3
 import tempfile
 import unittest
 from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -27,17 +28,16 @@ class SqliteAdminApiTests(unittest.TestCase):
                 (1, "=unsafe CSV", "2026-09-15 12:00:00", 300.0, "kW"),
             ])
             connection.commit()
-        paths = (
-            "SHARED_DATABASE_PATH", "DATABASE_PATH", "HO_DATABASE_PATH",
-            "PRESSURE_TREND_DATABASE_PATH", "EXH_TEMP_TREND_DATABASE_PATH",
-        )
-        for name in paths:
-            patcher = patch.object(sqlite_admin_api.history, name, self.database)
+        usages = ["Shared history", "D.O consumption", "H.O consumption",
+                  "Pressure trend", "Exhaust temperature trend", "Modbus collector"]
+        for name, value in (
+            ("database_paths", lambda: [(usage, self.database) for usage in usages]),
+            ("utc_now", lambda: datetime(2026, 9, 20)),
+        ):
+            target = sqlite_admin_api.history if name == "database_paths" else sqlite_admin_api
+            patcher = patch.object(target, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
-        patcher = patch.object(sqlite_admin_api.history, "BASE_DIR", Path(self.temp.name))
-        patcher.start()
-        self.addCleanup(patcher.stop)
         app = Flask(__name__)
         app.secret_key = "test"
         app.register_blueprint(sqlite_admin_api.sqlite_admin_api)
@@ -67,7 +67,7 @@ class SqliteAdminApiTests(unittest.TestCase):
         item = self.client.get("/api/admin/sqlite").json["databases"][0]
         self.assertTrue(item["exists"])
         self.assertEqual(item["size_bytes"], self.database.stat().st_size)
-        self.assertEqual(len(item["used_by"]), 5)
+        self.assertEqual(len(item["used_by"]), 6)
 
     def test_table_rows_filters_and_paginates_with_bound_parameters(self):
         self.authenticate()

@@ -8,7 +8,9 @@ from unittest.mock import patch
 from flask import Flask
 
 import admin_api
+import config_store
 import modbus_api
+import modbus_core
 from signal_config import mapping_nodes, reference_nodes, resolve_signals
 
 
@@ -32,14 +34,9 @@ class SharedSignalTests(unittest.TestCase):
             },
         }
         self.path.write_text(json.dumps(self.config), encoding="utf-8")
-        for module, name, value in (
-            (admin_api, "CONFIG_PATH", self.path),
-            (admin_api, "BASE_DIR", self.path.parent),
-            (modbus_api, "CONFIG_PATH", self.path),
-        ):
-            patcher = patch.object(module, name, value)
-            patcher.start()
-            self.addCleanup(patcher.stop)
+        patcher = patch.object(config_store, "CONFIG_SOURCE", self.path)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         app = Flask(__name__)
         app.secret_key = "test"
         app.register_blueprint(admin_api.admin_api)
@@ -65,19 +62,15 @@ class SharedSignalTests(unittest.TestCase):
         expected = copy.deepcopy(self.config)
         expected["signals"]["engine_1.engine_power"]["address"] = 40040
         self.assertEqual(stored, expected)
-        self.assertEqual(modbus_api.get_page_config("overview")["gauge"]["address"], 40040)
-        metrics = modbus_api.get_page_config("engine")["metrics"]
-        self.assertEqual([metric["address"] for metric in metrics], [40040, 40138])
-        reads = []
-
-        def fake_reads(mappings):
-            reads.append([mapping["address"] for mapping in mappings])
-            return {40040: 500, 40138: 600}, {}
-
-        with patch.object(modbus_api, "read_modbus_maps", side_effect=fake_reads):
+        pages = config_store.resolved_pages()
+        self.assertEqual(pages["overview"]["gauge"]["address"], 40040)
+        self.assertEqual([metric["address"] for metric in pages["engine"]["metrics"]], [40040, 40138])
+        # The background poller reads the union of all page addresses once.
+        self.assertEqual(sorted({m["address"] for m in modbus_api.all_page_mappings()}), [40040, 40138])
+        live = modbus_core.ReadResult(holding={40040: 500, 40138: 600})
+        with patch.object(modbus_api, "live_data", return_value=live):
             overview = modbus_api.build_page_payload("overview")["sections"]
             engine = modbus_api.build_page_payload("engine")["sections"]
-        self.assertEqual(reads, [[40040], [40040, 40138]])
         self.assertEqual(overview["gauge"], {"key": "engine_power", "title": "Engine 1", "max": 800, "value": 500})
         self.assertEqual(engine["metrics"][0], {"key": "engine_power", "label": "Engine Power", "unit": "kW", "value": 500})
         self.assertEqual(engine["metrics"][1]["value"], 600)
@@ -111,7 +104,7 @@ class SharedSignalTests(unittest.TestCase):
 
 class RuntimeSignalConfigurationTests(unittest.TestCase):
     def test_every_page_mapping_uses_a_valid_shared_definition(self):
-        config = json.loads(Path(__file__).with_name("backend_config.json").read_text(encoding="utf-8"))
+        config = config_store.load(Path(__file__).with_name("config"))
         self.assertFalse(list(mapping_nodes(config["pages"])))
         references = list(reference_nodes(config["pages"]))
         self.assertEqual({node["signal"] for _, node in references}, set(config["signals"]))

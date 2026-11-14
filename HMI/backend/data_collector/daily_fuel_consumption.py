@@ -7,14 +7,15 @@ is the mean (inlet - outlet) flow for each UTC day multiplied by 24 hours.
 from __future__ import annotations
 
 import argparse
-import json
 import sqlite3
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-BASE_DIR = Path(__file__).resolve().parent
-BACKEND_CONFIG = BASE_DIR.parent / "backend_config.json"
+import config_store  # noqa: E402
+
 DESTINATION_TABLE = "fuel_consumption"
 LEGACY_TABLE = "Fuel_Consumpotion"
 CONSUMPTION_COLUMN = "Consumption (L)"
@@ -35,11 +36,9 @@ def parse_args() -> argparse.Namespace:
 
 
 def read_configuration() -> tuple[Path, str, list[tuple[int, str, int, str, str]]]:
-    with BACKEND_CONFIG.open(encoding="utf-8") as file:
-        backend = json.load(file)
-
+    backend = config_store.snapshot()
     output = backend["data_collector"]["output"]
-    database_path = (BACKEND_CONFIG.parent / backend["database_path"]).resolve()
+    database_path = config_store.resolve_path(backend["database_path"])
     source_table = str(output["table_name"])
     mappings: list[tuple[int, str, int, str, str]] = []
     for fuel_type, config_key in (("D.O", "fo_consumption"), ("H.O", "ho_consumption")):

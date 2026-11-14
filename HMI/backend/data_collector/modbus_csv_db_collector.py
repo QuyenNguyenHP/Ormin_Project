@@ -1,10 +1,11 @@
+"""Collect every configured signal from Modbus into CSV files and SQLite history."""
 from __future__ import annotations
 
 import argparse
 import csv
-import json
 import re
 import sqlite3
+import sys
 import time
 from contextlib import closing
 from dataclasses import dataclass
@@ -12,12 +13,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from pymodbus.client import ModbusTcpClient
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import config_store  # noqa: E402
+import modbus_core  # noqa: E402
 
-HOLDING_REGISTER_START = 40001
-DISCRETE_INPUT_START = 10001
-DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "backend_config.json"
 DEFAULT_TIMESTAMP_FORMAT = "%Y-%m-%d %H:%M:%S"
 CSV_COLUMNS = ["Engine", "Channel Description", "Timestamp", "Value", "Unit"]
 
@@ -46,8 +46,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--config",
         type=Path,
-        default=DEFAULT_CONFIG_PATH,
-        help=f"Collector JSON config path. Default: {DEFAULT_CONFIG_PATH}",
+        default=config_store.CONFIG_SOURCE,
+        help=f"Config directory or legacy JSON file. Default: {config_store.CONFIG_SOURCE}",
     )
     parser.add_argument(
         "--once",
@@ -55,11 +55,6 @@ def parse_args() -> argparse.Namespace:
         help="Collect one snapshot only, then exit.",
     )
     return parser.parse_args()
-
-
-def load_json_config(config_path: Path) -> dict[str, Any]:
-    with config_path.open("r", encoding="utf-8") as config_file:
-        return json.load(config_file)
 
 
 def quote_identifier(identifier: str) -> str:
@@ -72,66 +67,7 @@ def ensure_parent_directory(path: Path) -> None:
 
 def resolve_path(base_dir: Path, raw_path: str) -> Path:
     candidate = Path(raw_path)
-    if candidate.is_absolute():
-        return candidate
-    return (base_dir / candidate).resolve()
-
-
-def modbus_address_to_offset(address: int, family_start: int) -> int:
-    """Convert a visible Modbus-style address like 10001/40001 into zero-based wire offset."""
-    return address - family_start
-
-
-def group_contiguous_addresses(addresses: list[int]) -> list[tuple[int, int]]:
-    unique_addresses = sorted(set(addresses))
-    if not unique_addresses:
-        return []
-
-    groups: list[tuple[int, int]] = []
-    group_start = unique_addresses[0]
-    group_end = unique_addresses[0]
-
-    for address in unique_addresses[1:]:
-        if address == group_end + 1:
-            group_end = address
-            continue
-
-        groups.append((group_start, group_end))
-        group_start = address
-        group_end = address
-
-    groups.append((group_start, group_end))
-    return groups
-
-
-def split_address_group(
-    group_start: int, group_end: int, max_count: int
-) -> list[tuple[int, int]]:
-    chunks: list[tuple[int, int]] = []
-    chunk_start = group_start
-
-    while chunk_start <= group_end:
-        chunk_end = min(chunk_start + max_count - 1, group_end)
-        chunks.append((chunk_start, chunk_end))
-        chunk_start = chunk_end + 1
-
-    return chunks
-
-
-def get_point_register_count(point: PointConfig) -> int:
-    return max(1, int(point.register_count))
-
-
-def expand_point_addresses(point: PointConfig) -> list[int]:
-    """
-    Return register addresses in high-word to low-word order.
-
-    The configured address identifies the high-word register; any lower-order
-    words are stored at the following addresses.
-    """
-    return [
-        point.address + offset for offset in range(get_point_register_count(point))
-    ]
+    return candidate if candidate.is_absolute() else (base_dir / candidate).resolve()
 
 
 def parse_points(config: dict[str, Any]) -> list[PointConfig]:
@@ -175,105 +111,6 @@ def parse_points(config: dict[str, Any]) -> list[PointConfig]:
     return points
 
 
-def create_modbus_client(modbus_config: dict[str, Any]) -> ModbusTcpClient:
-    client = ModbusTcpClient(
-        host=str(modbus_config["host"]),
-        port=int(modbus_config.get("port", 502)),
-        timeout=float(modbus_config.get("timeout_seconds", 3)),
-    )
-    if not client.connect():
-        raise ConnectionError(
-            f"Unable to connect to Modbus server {modbus_config['host']}:{modbus_config.get('port', 502)}"
-        )
-    return client
-
-
-def read_holding_register_map(
-    client: ModbusTcpClient,
-    unit_id: int,
-    points: list[PointConfig],
-) -> dict[int, int]:
-    register_map: dict[int, int] = {}
-    addresses = [
-        address
-        for point in points
-        if point.source_type == "holding_register"
-        for address in expand_point_addresses(point)
-    ]
-
-    for group_start, group_end in group_contiguous_addresses(addresses):
-        for chunk_start, chunk_end in split_address_group(group_start, group_end, 125):
-            count = chunk_end - chunk_start + 1
-            response = client.read_holding_registers(
-                address=modbus_address_to_offset(chunk_start, HOLDING_REGISTER_START),
-                count=count,
-                slave=unit_id,
-            )
-            if response.isError():
-                raise RuntimeError(
-                    f"Failed to read holding registers {chunk_start}-{chunk_end}"
-                )
-            for index, value in enumerate(response.registers):
-                register_map[chunk_start + index] = value
-
-    return register_map
-
-
-def read_discrete_input_map(
-    client: ModbusTcpClient,
-    unit_id: int,
-    points: list[PointConfig],
-) -> dict[int, int]:
-    bit_map: dict[int, int] = {}
-    addresses = [point.address for point in points if point.source_type == "discrete_input"]
-
-    for group_start, group_end in group_contiguous_addresses(addresses):
-        count = group_end - group_start + 1
-        response = client.read_discrete_inputs(
-            address=modbus_address_to_offset(group_start, DISCRETE_INPUT_START),
-            count=count,
-            slave=unit_id,
-        )
-        if response.isError():
-            raise RuntimeError(f"Failed to read discrete inputs {group_start}-{group_end}")
-        for index, value in enumerate(response.bits[:count]):
-            bit_map[group_start + index] = 1 if value else 0
-
-    return bit_map
-
-
-def apply_scale_and_precision(point: PointConfig, raw_value: int | bool) -> int | float:
-    value = float(raw_value) * point.scale
-    if point.precision is not None:
-        value = round(value, point.precision)
-    return int(value) if float(value).is_integer() else value
-
-
-def resolve_holding_register_value(
-    point: PointConfig,
-    holding_registers: dict[int, int],
-) -> int:
-    register_count = get_point_register_count(point)
-    raw_words = [
-        holding_registers[register_address]
-        for register_address in expand_point_addresses(point)
-    ]
-
-    if register_count == 1:
-        return raw_words[0]
-
-    if register_count == 2 and point.data_type in {"int32", "uint32"}:
-        raw_value = (raw_words[0] << 16) | raw_words[1]
-        if point.data_type == "int32" and raw_value >= 0x80000000:
-            raw_value -= 0x100000000
-        return raw_value
-
-    raise ValueError(
-        f"Unsupported holding register point: address={point.address}, "
-        f"register_count={register_count}, data_type={point.data_type}"
-    )
-
-
 def read_snapshot(
     modbus_config: dict[str, Any],
     points: list[PointConfig],
@@ -282,33 +119,22 @@ def read_snapshot(
     timestamp = datetime.now(timezone.utc).strftime(timestamp_format)
     unit_id = int(modbus_config.get("unit_id", 1))
 
-    client = create_modbus_client(modbus_config)
+    client = modbus_core.open_client(modbus_config)
     try:
-        holding_registers = read_holding_register_map(client, unit_id, points)
-        discrete_inputs = read_discrete_input_map(client, unit_id, points)
+        data = modbus_core.read_mappings(client, unit_id, points, strict=True)
     finally:
         client.close()
 
-    rows: list[tuple[int, str, str, float, str]] = []
-    for point in points:
-        if point.source_type == "holding_register":
-            raw_value = resolve_holding_register_value(point, holding_registers)
-            value = apply_scale_and_precision(point, raw_value)
-        else:
-            raw_value = discrete_inputs[point.address]
-            value = apply_scale_and_precision(point, raw_value)
-
-        rows.append(
-            (
-                point.engine,
-                point.channel_description,
-                timestamp,
-                float(value),
-                point.unit,
-            )
+    return [
+        (
+            point.engine,
+            point.channel_description,
+            timestamp,
+            float(modbus_core.scale_value(modbus_core.raw_value(point, data), point.scale, point.precision)),
+            point.unit,
         )
-
-    return rows
+        for point in points
+    ]
 
 
 def write_rows_to_new_csv(
@@ -467,8 +293,8 @@ def run_collection(
     if not config_path.exists():
         raise FileNotFoundError(f"Collector config not found: {config_path}")
 
-    config = collection_config(load_json_config(config_path))
-    base_dir = config_path.parent
+    config = collection_config(config_store.load(config_path))
+    base_dir = config_store.base_dir(config_path)
     points = parse_points(config)
 
     output_config = config["output"]

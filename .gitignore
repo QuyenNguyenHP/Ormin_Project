@@ -10,3 +10,6 @@ __pycache__/
 
 # Local Python virtual environments
 HMI/.venv/
+
+# Backend runtime secrets
+HMI/backend/instance/

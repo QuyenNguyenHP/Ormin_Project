@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from flask import Flask
 import admin_api
+import config_store
 
 
 class AddressApiTests(unittest.TestCase):
@@ -18,10 +19,9 @@ class AddressApiTests(unittest.TestCase):
             {"key": "running", "source_type": "discrete_input", "address": 10001},
         ]}}
         self.path.write_text(json.dumps(self.config), encoding="utf-8")
-        for name, value in (("CONFIG_PATH", self.path), ("BASE_DIR", self.path.parent)):
-            patcher = patch.object(admin_api, name, value)
-            patcher.start()
-            self.addCleanup(patcher.stop)
+        patcher = patch.object(config_store, "CONFIG_SOURCE", self.path)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         app = Flask(__name__)
         app.secret_key = "test"
         app.register_blueprint(admin_api.admin_api)
