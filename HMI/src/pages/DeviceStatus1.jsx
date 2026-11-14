@@ -132,7 +132,7 @@ const DeviceStatus1 = () => {
                       transform: "scale(1)",
                     },
                   },
-                  backgroundImage: "url('/engine_image.png')",
+                  backgroundImage: "url('/engine_image.webp')",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
                   backgroundSize: "80%",

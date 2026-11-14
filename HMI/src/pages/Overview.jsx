@@ -118,7 +118,7 @@ const buildOverviewEngines = (payload) => {
 };
 
 const Overview = () => {
-  const { payload, isLoading, error, lastUpdated, pollIntervalMs } = usePolledPagePayload("overview");
+  const { payload, error, lastUpdated, pollIntervalMs } = usePolledPagePayload("overview");
   const modbusConnected = error ? false : payload ? true : null;
   const overviewEngines = buildOverviewEngines(payload);
 

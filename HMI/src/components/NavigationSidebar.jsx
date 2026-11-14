@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import PropTypes from "prop-types";
 

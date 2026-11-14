@@ -284,7 +284,6 @@ const TimeSeriesLineChart = ({
   rangeEndMs,
   chartHeight = 420,
   title = "",
-  subtitle = "",
   emptyMessage = "No data returned for the selected window.",
   yAxisName = "",
   yAxes = [],

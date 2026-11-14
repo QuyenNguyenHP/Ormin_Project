@@ -77,7 +77,7 @@ export default function AdminDatabase({ requestJson, fieldSx }) {
   }, [databaseId, table, offset, appliedFilters, query, requestJson, refreshKey]);
 
   const columns = result?.columns ?? [];
-  const columnNames = useMemo(() => new Set(columns.map((column) => column.name)), [columns]);
+  const columnNames = useMemo(() => new Set((result?.columns ?? []).map((column) => column.name)), [result]);
   const canPageBack = offset > 0;
   const canPageForward = result && offset + result.rows.length < result.total;
 

@@ -30,6 +30,7 @@ export default function AdminAddresses({ requestJson, fieldSx }) {
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   useEffect(() => { load(); }, []);
   const changes = rows.filter((row) => drafts[row.path] !== undefined && drafts[row.path] !== String(row.address));
   const save = async () => {
