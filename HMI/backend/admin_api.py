@@ -41,6 +41,17 @@ def check_credentials(username: str, password: str) -> bool:
     return valid_user and valid_password
 
 
+DEFAULT_PASSWORD = "admin123"
+
+
+def uses_default_password() -> bool:
+    """True while the factory password still works (warned about at startup)."""
+    try:
+        return check_credentials(credentials()["username"], DEFAULT_PASSWORD)
+    except RuntimeError:
+        return False
+
+
 def is_admin() -> bool:
     return bool(session.get("is_admin"))
 

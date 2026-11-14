@@ -357,7 +357,7 @@ To present the frontend successfully to a customer, the following dependencies s
 - The Flask backend API
 - Modbus TCP connectivity for live pages
 - SQLite historical database for trend and consumption pages
-- Correct backend configuration in `backend_config.json`
+- Correct backend configuration in `backend/config/` (`settings.json`, `signals.json`, `pages.json`)
 - Matching channel descriptions between collector, database, and frontend expectations
 
 ## API Summary

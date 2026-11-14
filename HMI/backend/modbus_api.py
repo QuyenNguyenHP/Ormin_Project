@@ -138,6 +138,18 @@ def get_modbus_status_route() -> Any:
     })
 
 
+@modbus_api.get("/api/health")
+def get_health_route() -> Any:
+    """Liveness for monitoring: the backend answers and the poller is running."""
+    data, error, updated_at = poller.latest()
+    age = None if updated_at is None else round(time.time() - updated_at, 1)
+    return jsonify({
+        "status": "ok",
+        "modbus": {"connected": data is not None and not error, "error": error, "lastPollAgeSeconds": age},
+        "simulated": modbus_core.simulation_enabled(),
+    })
+
+
 @modbus_api.get("/api/<page_name>")
 def get_page_payload_route(page_name: str) -> Any:
     try:

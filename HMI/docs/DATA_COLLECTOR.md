@@ -1,11 +1,13 @@
 # Thu thập Modbus vào CSV và SQLite
 
-Chỉ sử dụng `HMI/backend/backend_config.json` cho backend và Collector.
+Backend và Collector dùng chung thư mục cấu hình `HMI/backend/config/`
+(`settings.json`, `signals.json`, `pages.json`). Phần đọc/giải mã Modbus
+dùng chung module `backend/modbus_core.py` với API trực tiếp.
 
 ## Cấu hình
 
-- `modbus`: host, port, unit_id, timeout_seconds của kết nối.
-- `signals`: địa chỉ, source_type, scale, data_type và register_count.
+- `settings.json` → `modbus`: host, port, unit_id, timeout_seconds của kết nối.
+- `signals.json`: địa chỉ, source_type, scale, data_type và register_count.
 - `database_path`: đường dẫn SQLite dùng chung.
 - `data_collector.auto_start`: tự khởi động cùng backend.
 - `data_collector.modbus`: poll_interval_seconds và timestamp_format.
@@ -32,9 +34,9 @@ sử dùng cho truy vấn nhiên liệu; mỗi alias tạo thêm một dòng t�
 Tắt `history.enabled` sẽ tắt cả tín hiệu và các alias. `unit` và `precision`
 nằm trực tiếp trong định nghĩa tín hiệu. Khởi động lại Collector sau khi sửa.
 
-Đường dẫn tương đối được tính từ thư mục chứa `backend_config.json`.
+Đường dẫn tương đối được tính từ thư mục `backend/`.
 Mặc định database là `database/database`, CSV nằm trong `database/csv_history`.
-Phần quản trị lưu thiết lập Collector vào cùng file backend này.
+Phần quản trị lưu thiết lập Collector vào `settings.json`.
 
 ## Chạy từ thư mục dự án
 
@@ -43,7 +45,8 @@ python3 HMI/backend/data_collector/modbus_csv_db_collector.py --once
 python3 HMI/backend/data_collector/modbus_csv_db_collector.py
 ```
 
-Chọn bản cấu hình backend khác bằng `--config /path/to/backend_config.json`.
+Chọn thư mục cấu hình khác bằng `--config /path/to/config` (vẫn nhận một file JSON
+gộp kiểu cũ).
 
 ## Dữ liệu đầu ra
 

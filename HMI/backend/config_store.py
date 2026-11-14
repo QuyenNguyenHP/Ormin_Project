@@ -38,23 +38,28 @@ def _source() -> Path:
     return Path(CONFIG_SOURCE)
 
 
+def _is_split(source: Path) -> bool:
+    """A directory (existing, or a new path without .json) holds the split files."""
+    return source.is_dir() or (not source.exists() and source.suffix.lower() != ".json")
+
+
 def base_dir(source: Path | None = None) -> Path:
     """Directory that relative paths in the config (database, CSV) are resolved from."""
     source = Path(source or _source())
     # backend/config/ -> backend/ ; legacy backend/backend_config.json -> backend/
-    if source.is_dir():
+    if _is_split(source):
         return source.parent if source.name == "config" else source
     return source.parent
 
 
 def _files(source: Path) -> list[Path]:
-    if source.is_dir():
+    if _is_split(source):
         return [source / SETTINGS_FILE, *(source / f"{key}.json" for key in SPLIT_KEYS)]
     return [source]
 
 
 def _read(source: Path) -> dict[str, Any]:
-    if not source.is_dir():
+    if not _is_split(source):
         with source.open("r", encoding="utf-8") as file:
             return json.load(file)
     with (source / SETTINGS_FILE).open("r", encoding="utf-8") as file:
@@ -141,7 +146,7 @@ def save(config: dict[str, Any], source: Path | None = None) -> None:
     """Persist the full configuration, writing only the files whose content changed."""
     source = Path(source or _source())
     with lock:
-        if not source.is_dir():
+        if not _is_split(source):
             _write_atomic(source, config)
         else:
             current = _read(source) if (source / SETTINGS_FILE).is_file() else {}

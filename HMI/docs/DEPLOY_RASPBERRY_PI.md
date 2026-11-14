@@ -96,16 +96,19 @@ You should see at least:
 
 ## ⚙️ 5. Configure the backend Modbus connection
 
-The current backend config file is:
+The backend configuration lives in `backend/config/`:
 
-```text
-/home/drums/Ormin_Project_V5/HMI/backend/backend_config.json
-```
+| File | Contents |
+| --- | --- |
+| `settings.json` | Modbus connection, database paths, history screens, data collector, admin login |
+| `signals.json` | every Modbus signal (address, type, scale, history options) |
+| `pages.json` | what each HMI screen shows (refers to signals by id) |
 
-Open it:
+The Modbus connection can also be changed from the **Administration** page.
+To edit it by hand:
 
 ```bash
-nano /home/drums/Ormin_Project_V5/HMI/backend/backend_config.json
+nano /home/drums/Ormin_Project_V5/HMI/backend/config/settings.json
 ```
 
 Check and update the `modbus` block:
@@ -126,7 +129,7 @@ Meaning:
 - `port`: usually `502`
 - `unit_id`: slave ID / unit ID
 - `timeout_seconds`: timeout for each read
-- `poll_interval_ms`: frontend polling interval
+- `poll_interval_ms`: how often the backend reads the PLC (one reader for all screens)
 
 Save the file, then test network access to the PLC:
 
@@ -149,9 +152,20 @@ python3 -m venv .venv
 
 The current `requirements.txt` includes:
 
-- `Flask`
-- `flask-cors`
+- `Flask`, `flask-cors`
 - `pymodbus`
+- `waitress` (production web server used by `app.py`)
+
+### 6.1b Set the admin password
+
+The first install still accepts the factory password `admin123`, and the
+backend prints a warning at startup until it is changed:
+
+```bash
+cd /home/drums/Ormin_Project_V5/HMI/backend
+../.venv/bin/python manage.py set-password
+../.venv/bin/python manage.py check-config   # validates signals and pages
+```
 
 ### 6.2 Run the backend manually for testing
 
@@ -169,11 +183,20 @@ http://0.0.0.0:8001
 Open a second terminal on the Pi and test:
 
 ```bash
+curl http://127.0.0.1:8001/api/health
 curl http://127.0.0.1:8001/api/overview
 curl http://127.0.0.1:8001/api/engine
 curl http://127.0.0.1:8001/api/pid
-curl http://127.0.0.1:8001/api/debug/modbus-snapshot
 ```
+
+`/api/debug/modbus-snapshot` (raw register values) now requires an admin login.
+
+Optional environment variables for the service (`Environment=` lines):
+
+- `HMI_SESSION_SECRET` – fixed session key (otherwise generated once in `backend/instance/`)
+- `HMI_PORT` / `HMI_HOST` – listen address (default `0.0.0.0:8001`)
+- `HMI_CORS_ORIGINS` – only if another host must call the API directly
+- `HMI_SIMULATE=1` – simulated PLC for testing without hardware (never in production)
 
 Expected result:
 
@@ -628,7 +651,8 @@ Also verify that `DocumentRoot` points to:
 
 Recheck:
 
-- the PLC IP in `backend/backend_config.json`
+- the PLC IP in `backend/config/settings.json` (or the Administration page)
+- `curl http://127.0.0.1:8001/api/modbus-status` shows the last connection error
 - port `502`
 - `unit_id`
 - network cable / switch / VLAN
@@ -719,7 +743,9 @@ Warning:
 - Backend code:
   `/home/drums/Ormin_Project_V5/HMI/backend/app.py`
 - Backend config:
-  `/home/drums/Ormin_Project_V5/HMI/backend/backend_config.json`
+  `/home/drums/Ormin_Project_V5/HMI/backend/config/` (`settings.json`, `signals.json`, `pages.json`)
+- Session secret (generated, keep private):
+  `/home/drums/Ormin_Project_V5/HMI/backend/instance/session_secret`
 - Frontend build output:
   `/home/drums/Ormin_Project_V5/HMI/build`
 - Backend service:
@@ -768,8 +794,6 @@ curl http://127.0.0.1/api/overview
 
 Once the system is stable, you may want to improve it further:
 
-- switch the backend from the Flask development server to `gunicorn`
-- add a `/api/health` endpoint
 - add a watchdog or auto-recovery `systemd` setup
 - add caching or rate limiting if polling becomes more frequent
 - create an automated deployment script

@@ -21,7 +21,7 @@ from pathlib import Path
 from flask import Flask
 from flask_cors import CORS
 
-from admin_api import admin_api
+from admin_api import admin_api, uses_default_password
 from collector_admin_api import collector_admin_api, initialize_collector_auto_start
 from database_api import database_api
 from modbus_api import modbus_api, poller
@@ -64,6 +64,9 @@ app = create_app()
 def main() -> None:
     host = os.environ.get("HMI_HOST", "0.0.0.0")
     port = int(os.environ.get("HMI_PORT", "8001"))
+    if uses_default_password():
+        print("WARNING: the admin password is still the default. "
+              "Change it with: python backend/manage.py set-password", flush=True)
     poller.ensure_started()
     initialize_collector_auto_start()
     if os.environ.get("HMI_DEBUG") == "1":
