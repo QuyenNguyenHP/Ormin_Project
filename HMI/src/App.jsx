@@ -1,26 +1,12 @@
-import { useEffect } from "react";
-import {
-  Routes,
-  Route,
-  Navigate,
-  useNavigationType,
-  useLocation,
-} from "react-router-dom";
-import Overview from "./pages/Overview";
-import PAndID from "./pages/PAndID";
-import Engine from "./pages/Engine";
-import EngineStatus from "./pages/EngineStatus";
-import ExhTempTrend from "./pages/ExhTempTrend";
-import Consumption from "./pages/DOConsumption";
-import PressureTrend from "./pages/PressureTrend";
-import DeviceStatus1 from "./pages/DeviceStatus1";
-import Admin from "./pages/Admin";
+import { Suspense, useEffect } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { findRoute, routes } from "./routes";
 
+const PageFallback = () => <div className="min-h-screen w-full bg-[#101828]" />;
 
 function App() {
   const action = useNavigationType();
-  const location = useLocation();
-  const pathname = location.pathname;
+  const { pathname } = useLocation();
 
   useEffect(() => {
     if (action !== "POP") {
@@ -29,83 +15,27 @@ function App() {
   }, [action, pathname]);
 
   useEffect(() => {
-    let title = "";
-    let metaDescription = "";
-
-    switch (pathname) {
-      case "/":
-        title = "Overview | P&ID";
-        metaDescription = "System overview page.";
-        break;
-      case "/pid":
-        title = "P&ID";
-        metaDescription = "P&ID diagram screen.";
-        break;
-      case "/engine":
-        title = "Engine";
-        metaDescription = "Engine monitoring page.";
-        break;
-      case "/pressure_trend":
-        title = "Pressure Trend";
-        metaDescription = "Pressure trend page with load comparison.";
-        break;
-      case "/exh_temp_trend":
-        title = "Exh TempTrend";
-        metaDescription = "Exhaust temperature trend page with load comparison.";
-        break;
-      case "/fo-consumption":
-      case "/do-consumption":
-      case "/ho-consumption":
-      case "/consumption":
-        title = "Fuel Consumption";
-        metaDescription = "D.O and H.O consumption history and flow comparison page.";
-        break;
-      case "/alarms":
-        title = "Engine Status";
-        metaDescription = "Engine status monitoring page.";
-        break;
-      case "/device-status-1":
-        title = "Device Status";
-        metaDescription = "Device status overview with configurable digital indicators.";
-        break;
-      case "/admin":
-        title = "Administration | ORMIN-ORMECO";
-        metaDescription = "Modbus administration settings.";
-        break;
-      default:
-        title = "Overview | P&ID";
-        metaDescription = "System overview page.";
-    }
-
-    if (title) {
-      document.title = title;
-    }
-
+    const route = findRoute(pathname);
+    document.title = route.title;
+    const metaDescription = document.querySelector('head > meta[name="description"]');
     if (metaDescription) {
-      const metaDescriptionTag = document.querySelector(
-        'head > meta[name="description"]'
-      );
-      if (metaDescriptionTag) {
-        metaDescriptionTag.content = metaDescription;
-      }
+      metaDescription.content = route.description;
     }
   }, [pathname]);
 
   return (
-    <Routes>
-      <Route path="/" element={<Overview />} />
-      <Route path="/pid" element={<PAndID />} />
-      <Route path="/engine" element={<Engine />} />
-      <Route path="/consumption" element={<Consumption />} />
-      <Route path="/fo-consumption" element={<Navigate to="/consumption" replace />} />
-      <Route path="/do-consumption" element={<Navigate to="/consumption" replace />} />
-      <Route path="/ho-consumption" element={<Navigate to="/consumption" replace />} />
-      <Route path="/pressure_trend" element={<PressureTrend />} />
-      <Route path="/exh_temp_trend" element={<ExhTempTrend />} />
-      <Route path="/alarms" element={<EngineStatus />} />
-      <Route path="/device-status-1" element={<DeviceStatus1 />} />
-      <Route path="/admin" element={<Admin />} />
-    </Routes>
+    <Suspense fallback={<PageFallback />}>
+      <Routes>
+        {routes.map((route) => (
+          <Route key={route.path} path={route.path} element={route.element} />
+        ))}
+        {routes.flatMap((route) =>
+          (route.aliases ?? []).map((alias) => (
+            <Route key={alias} path={alias} element={<Navigate to={route.path} replace />} />
+          ))
+        )}
+      </Routes>
+    </Suspense>
   );
 }
 

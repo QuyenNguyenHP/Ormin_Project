@@ -1,7 +1,5 @@
 import { Box } from "@mui/material";
-import Header from "../components/Header";
-import NavigationSidebar from "../components/NavigationSidebar";
-import Footer from "../components/Footer";
+import PageLayout from "../components/PageLayout";
 import Container1 from "../components/Container1";
 import { usePolledPagePayload } from "../hooks/usePolledPagePayload";
 
@@ -123,26 +121,22 @@ const Overview = () => {
   const overviewEngines = buildOverviewEngines(payload);
 
   return (
-    <Box className="min-h-screen relative bg-[#101828] w-full overflow-hidden shrink-0 flex flex-col items-start leading-[normal] tracking-[normal] mq925:h-auto">
-      <Header modbusConnected={modbusConnected} />
-      <main className="self-stretch flex-1 overflow-hidden flex items-start [row-gap:20px] max-w-full mq1825:flex-wrap">
-        <NavigationSidebar />
-        <section className="h-[948px] flex-1 overflow-hidden flex items-start justify-center !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
-          <Box className="flex-1 h-full overflow-auto rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border flex flex-col items-start !pt-8 !pb-8 !pl-10 !pr-10 max-w-full shrink-0 mq925:h-auto">
-            <Box className="mt-4 grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-4 gap-4 w-full">
-              {overviewEngines.map((engine) => (
-                <Container1 key={engine.key} engine={engine} />
-              ))}
-            </Box>
+    <PageLayout
+      layout="fluid"
+      modbusConnected={modbusConnected}
+      lastUpdated={lastUpdated}
+      pollIntervalMs={pollIntervalMs}
+    >
+      <section className="h-[948px] flex-1 overflow-hidden flex items-start justify-center !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
+        <Box className="flex-1 h-full overflow-auto rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border flex flex-col items-start !pt-8 !pb-8 !pl-10 !pr-10 max-w-full shrink-0 mq925:h-auto">
+          <Box className="mt-4 grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-4 gap-4 w-full">
+            {overviewEngines.map((engine) => (
+              <Container1 key={engine.key} engine={engine} />
+            ))}
           </Box>
-        </section>
-      </main>
-      <Footer
-        lastUpdated={lastUpdated}
-        networkStatus={error ? "Disconnected" : payload ? "Connected" : "Connecting..."}
-        pollIntervalMs={pollIntervalMs}
-      />
-    </Box>
+        </Box>
+      </section>
+    </PageLayout>
   );
 };
 

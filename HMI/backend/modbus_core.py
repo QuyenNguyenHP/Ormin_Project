@@ -5,6 +5,7 @@ Addresses use the visible Modbus notation (40001 = first holding register,
 """
 from __future__ import annotations
 
+import os
 import threading
 import time
 from dataclasses import dataclass, field
@@ -79,7 +80,42 @@ class ReadResult:
                 raise RuntimeError(f"No data for {source_type} {address}")
 
 
+class _SimulatedResponse:
+    def __init__(self, registers: list[int] | None = None, bits: list[bool] | None = None) -> None:
+        self.registers = registers or []
+        self.bits = bits or []
+
+    def isError(self) -> bool:  # noqa: N802 - pymodbus naming
+        return False
+
+
+class SimulatedClient:
+    """Stand-in PLC for development (HMI_SIMULATE=1): slowly changing values."""
+
+    connected = True
+
+    def connect(self) -> bool:
+        return True
+
+    def close(self) -> None:
+        pass
+
+    def read_holding_registers(self, address: int, count: int, slave: int = 0) -> _SimulatedResponse:
+        tick = int(time.time() // 2)
+        return _SimulatedResponse(registers=[(300 + (address + i) * 37 + tick * 3) % 1000 for i in range(count)])
+
+    def read_discrete_inputs(self, address: int, count: int, slave: int = 0) -> _SimulatedResponse:
+        tick = int(time.time() // 10)
+        return _SimulatedResponse(bits=[(address + i + tick) % 7 == 0 for i in range(count)])
+
+
+def simulation_enabled() -> bool:
+    return os.environ.get("HMI_SIMULATE") == "1"
+
+
 def open_client(modbus_config: dict[str, Any]) -> ModbusTcpClient:
+    if simulation_enabled():
+        return SimulatedClient()  # type: ignore[return-value]
     client = ModbusTcpClient(
         host=str(modbus_config["host"]),
         port=int(modbus_config.get("port", 502)),

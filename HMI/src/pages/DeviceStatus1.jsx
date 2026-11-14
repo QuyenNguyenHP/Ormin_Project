@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import PageLayout from "../components/PageLayout";
 import { Box, Typography } from "@mui/material";
-import Header from "../components/Header";
-import NavigationSidebar from "../components/NavigationSidebar";
-import Footer from "../components/Footer";
 import DashboardButton from "../components/DashboardButton";
 import { usePolledPagePayload } from "../hooks/usePolledPagePayload";
 import {
@@ -103,102 +101,92 @@ const DeviceStatus1 = () => {
   };
 
   return (
-    <Box className="h-[1080px] relative bg-[#101828] w-full overflow-hidden shrink-0 flex flex-col items-start leading-[normal] tracking-[normal] mq925:h-auto">
-      <Header modbusConnected={modbusConnected} />
-      <main className="self-stretch h-[955px] overflow-hidden shrink-0 flex items-start [row-gap:20px] max-w-full mq1825:flex-wrap">
-        <NavigationSidebar />
-        <section className="h-[948px] w-[1696px] overflow-hidden shrink-0 flex items-start !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
-          <Box className="min-h-[916px] flex-1 rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border overflow-auto flex flex-col items-start !p-6 max-w-full shrink-0">
-            <SelectDeviceListButtons
-              selectedDeviceName={selectedDeviceName}
-              onSelectDevice={setSelectedDeviceName}
+    <PageLayout
+      layout="fixed"
+      modbusConnected={modbusConnected}
+      lastUpdated={lastUpdated}
+      pollIntervalMs={pollIntervalMs}
+    >
+      <section className="h-[948px] w-[1696px] overflow-hidden shrink-0 flex items-start !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
+        <Box className="min-h-[916px] flex-1 rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border overflow-auto flex flex-col items-start !p-6 max-w-full shrink-0">
+          <SelectDeviceListButtons
+            selectedDeviceName={selectedDeviceName}
+            onSelectDevice={setSelectedDeviceName}
+          />
+
+          <Box className="mt-6 w-full rounded-[18px] border border-[#475569] overflow-hidden relative">
+            <Box
+              className="absolute inset-0"
+              sx={{
+                "@keyframes deviceStatusImagePopIn": {
+                  "0%": {
+                    opacity: 0,
+                    transform: "scale(0.94)",
+                  },
+                  "65%": {
+                    opacity: 0.68,
+                    transform: "scale(1.02)",
+                  },
+                  "100%": {
+                    opacity: 0.6,
+                    transform: "scale(1)",
+                  },
+                },
+                backgroundImage: "url('/engine_image.webp')",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "80%",
+                opacity: 0.6,
+                filter: "saturate(0.9)",
+                transformOrigin: "center",
+                animation: "deviceStatusImagePopIn 900ms ease-out",
+                willChange: "transform, opacity",
+              }}
+            />
+            <Box
+              className="absolute inset-0"
+              sx={{
+                background:
+                  "radial-gradient(circle at top, rgba(59, 130, 246, 0.08), transparent 34%), linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.74))",
+              }}
             />
 
-            <Box className="mt-6 w-full rounded-[18px] border border-[#475569] overflow-hidden relative">
-              <Box
-                className="absolute inset-0"
-                sx={{
-                  "@keyframes deviceStatusImagePopIn": {
-                    "0%": {
-                      opacity: 0,
-                      transform: "scale(0.94)",
-                    },
-                    "65%": {
-                      opacity: 0.68,
-                      transform: "scale(1.02)",
-                    },
-                    "100%": {
-                      opacity: 0.6,
-                      transform: "scale(1)",
-                    },
-                  },
-                  backgroundImage: "url('/engine_image.webp')",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                  backgroundSize: "80%",
-                  opacity: 0.6,
-                  filter: "saturate(0.9)",
-                  transformOrigin: "center",
-                  animation: "deviceStatusImagePopIn 900ms ease-out",
-                  willChange: "transform, opacity",
-                }}
-              />
-              <Box
-                className="absolute inset-0"
-                sx={{
-                  background:
-                    "radial-gradient(circle at top, rgba(59, 130, 246, 0.08), transparent 34%), linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.74))",
-                }}
-              />
+            <Box className="relative z-[1] p-5 md:p-6">
+              <Box className="flex flex-wrap items-center justify-end gap-3">
+                {error ? (
+                  <Typography className="text-[13px] text-[#fca5a5]">
+                    Backend unavailable, showing the latest available overlay.
+                  </Typography>
+                ) : null}
+              </Box>
 
-              <Box className="relative z-[1] p-5 md:p-6">
-                <Box className="flex flex-wrap items-center justify-end gap-3">
-                  {error ? (
-                    <Typography className="text-[13px] text-[#fca5a5]">
-                      Backend unavailable, showing the latest available overlay.
-                    </Typography>
-                  ) : null}
-                </Box>
-
-                <Box className="mt-6 relative min-h-[720px] w-full rounded-[14px] border border-[#364153] bg-[rgba(15,23,42,0.42)] overflow-hidden">
+              <Box className="mt-6 relative min-h-[720px] w-full rounded-[14px] border border-[#364153] bg-[rgba(15,23,42,0.42)] overflow-hidden">
+                <img
+                  className="absolute inset-0 h-full w-full object-contain"
+                  alt={`${selectedDevice.name} background`}
+                  src={selectedDevice.backgroundPath}
+                />
+                <object
+                  key={svgResetKey}
+                  ref={svgObjectRef}
+                  aria-label={`${selectedDevice.name} indicators overlay`}
+                  className="absolute inset-0 h-full w-full"
+                  data={selectedDevice.svgPath}
+                  onLoad={handleSvgLoad}
+                  type="image/svg+xml"
+                >
                   <img
-                    className="absolute inset-0 h-full w-full object-contain"
-                    alt={`${selectedDevice.name} background`}
-                    src={selectedDevice.backgroundPath}
+                    className="h-full w-full object-contain"
+                    alt={`${selectedDevice.name} indicators overlay`}
+                    src={selectedDevice.svgPath}
                   />
-                  <object
-                    key={svgResetKey}
-                    ref={svgObjectRef}
-                    aria-label={`${selectedDevice.name} indicators overlay`}
-                    className="absolute inset-0 h-full w-full"
-                    data={selectedDevice.svgPath}
-                    onLoad={handleSvgLoad}
-                    type="image/svg+xml"
-                  >
-                    <img
-                      className="h-full w-full object-contain"
-                      alt={`${selectedDevice.name} indicators overlay`}
-                      src={selectedDevice.svgPath}
-                    />
-                  </object>
-                </Box>
+                </object>
               </Box>
             </Box>
           </Box>
-        </section>
-      </main>
-      <Footer
-        lastUpdated={lastUpdated}
-        networkStatus={
-          modbusConnected === false
-            ? "Disconnected"
-            : modbusConnected
-              ? "Connected"
-              : "Connecting..."
-        }
-        pollIntervalMs={pollIntervalMs}
-      />
-    </Box>
+        </Box>
+      </section>
+    </PageLayout>
   );
 };
 

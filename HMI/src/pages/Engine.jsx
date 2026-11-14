@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
+import PageLayout from "../components/PageLayout";
 import { Box, Typography } from "@mui/material";
-import Header from "../components/Header";
-import NavigationSidebar from "../components/NavigationSidebar";
-import Footer from "../components/Footer";
 import DashboardButton from "../components/DashboardButton";
 import EngineMetricGroupCard from "../components/EngineMetricGroupCard";
 import { usePolledPagePayload } from "../hooks/usePolledPagePayload";
@@ -211,101 +209,97 @@ const Engine = () => {
   const selectedEngineColumns = buildEngineGroupColumns(selectedEngine?.groups ?? []);
 
   return (
-    <Box className="h-[1080px] relative bg-[#101828] w-full overflow-hidden shrink-0 flex flex-col items-start leading-[normal] tracking-[normal] mq925:h-auto">
-      <Header modbusConnected={modbusConnected} />
-      <main className="self-stretch h-[955px] overflow-hidden shrink-0 flex items-start [row-gap:20px] max-w-full mq1825:flex-wrap">
-        <NavigationSidebar />
-        <section className="h-[948px] w-[1696px] overflow-hidden shrink-0 flex items-start !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
-          <Box className="min-h-[916px] flex-1 rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border overflow-auto flex flex-col items-start !p-6 max-w-full shrink-0">
-            <SelectEngineButtons
-              engineNames={engineNames}
-              selectedEngineName={effectiveSelectedEngineName}
-              onSelectEngine={setSelectedEngineName}
-            />
-            <Box className="mt-6 w-full rounded-[18px] border border-[#475569] overflow-hidden relative">
-              <Box
-                className="absolute inset-0"
-                sx={{
-                  "@keyframes engineImagePopIn": {
-                    "0%": {
-                      opacity: 0,
-                      transform: "scale(0.94)",
-                    },
-                    "65%": {
-                      opacity: 0.68,
-                      transform: "scale(1.02)",
-                    },
-                    "100%": {
-                      opacity: 0.6,
-                      transform: "scale(1)",
-                    },
+    <PageLayout
+      layout="fixed"
+      modbusConnected={modbusConnected}
+      lastUpdated={lastUpdated}
+      pollIntervalMs={pollIntervalMs}
+    >
+      <section className="h-[948px] w-[1696px] overflow-hidden shrink-0 flex items-start !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
+        <Box className="min-h-[916px] flex-1 rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border overflow-auto flex flex-col items-start !p-6 max-w-full shrink-0">
+          <SelectEngineButtons
+            engineNames={engineNames}
+            selectedEngineName={effectiveSelectedEngineName}
+            onSelectEngine={setSelectedEngineName}
+          />
+          <Box className="mt-6 w-full rounded-[18px] border border-[#475569] overflow-hidden relative">
+            <Box
+              className="absolute inset-0"
+              sx={{
+                "@keyframes engineImagePopIn": {
+                  "0%": {
+                    opacity: 0,
+                    transform: "scale(0.94)",
                   },
-                  backgroundImage: "url('/engine_image.webp')",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                  backgroundSize: "75%",
-                  opacity: 0.6,
-                  filter: "saturate(0.9)",
-                  transformOrigin: "center",
-                  animation: "engineImagePopIn 900ms ease-out",
-                  willChange: "transform, opacity",
-                }}
-              />
-              <Box
-                className="absolute inset-0"
-                sx={{
-                  background:
-                    "radial-gradient(circle at top, rgba(59, 130, 246, 0.08), transparent 34%), linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.74))",
-                }}
-              />
+                  "65%": {
+                    opacity: 0.68,
+                    transform: "scale(1.02)",
+                  },
+                  "100%": {
+                    opacity: 0.6,
+                    transform: "scale(1)",
+                  },
+                },
+                backgroundImage: "url('/engine_image.webp')",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "75%",
+                opacity: 0.6,
+                filter: "saturate(0.9)",
+                transformOrigin: "center",
+                animation: "engineImagePopIn 900ms ease-out",
+                willChange: "transform, opacity",
+              }}
+            />
+            <Box
+              className="absolute inset-0"
+              sx={{
+                background:
+                  "radial-gradient(circle at top, rgba(59, 130, 246, 0.08), transparent 34%), linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.74))",
+              }}
+            />
 
-              <Box className="relative z-[1] p-5 md:p-6">
-                <Box className="flex flex-wrap items-center justify-between gap-3">     
-                  {isLoading ? (
-                    <Typography className="text-[13px] text-[#93c5fd]">Loading live Modbus data...</Typography>
-                  ) : null}
+            <Box className="relative z-[1] p-5 md:p-6">
+              <Box className="flex flex-wrap items-center justify-between gap-3">     
+                {isLoading ? (
+                  <Typography className="text-[13px] text-[#93c5fd]">Loading live Modbus data...</Typography>
+                ) : null}
 
-                  {!isLoading && error ? (
-                    <Typography className="text-[13px] text-[#fca5a5]">
-                      Backend unavailable, showing last fallback layout.
-                    </Typography>
-                  ) : null}
-                </Box>
+                {!isLoading && error ? (
+                  <Typography className="text-[13px] text-[#fca5a5]">
+                    Backend unavailable, showing last fallback layout.
+                  </Typography>
+                ) : null}
+              </Box>
 
-                <Box className="mt-6 hidden items-start gap-4 xl:grid xl:grid-cols-4">
-                  {selectedEngineColumns.map((columnGroups, columnIndex) => (
-                    <Box key={`engine-column-${columnIndex}`} className="flex flex-col gap-4">
-                      {columnGroups.map((group) => (
-                        <EngineMetricGroupCard
-                          key={group.key}
-                          group={group}
-                          titleTo={ENGINE_GROUP_TITLE_LINKS[group.key] ?? ""}
-                        />
-                      ))}
-                    </Box>
-                  ))}
-                </Box>
+              <Box className="mt-6 hidden items-start gap-4 xl:grid xl:grid-cols-4">
+                {selectedEngineColumns.map((columnGroups, columnIndex) => (
+                  <Box key={`engine-column-${columnIndex}`} className="flex flex-col gap-4">
+                    {columnGroups.map((group) => (
+                      <EngineMetricGroupCard
+                        key={group.key}
+                        group={group}
+                        titleTo={ENGINE_GROUP_TITLE_LINKS[group.key] ?? ""}
+                      />
+                    ))}
+                  </Box>
+                ))}
+              </Box>
 
-                <Box className="mt-6 grid grid-cols-1 items-start gap-4 xl:hidden md:grid-cols-2">
-                  {(selectedEngine?.groups ?? []).map((group) => (
-                    <EngineMetricGroupCard
-                      key={group.key}
-                      group={group}
-                      titleTo={ENGINE_GROUP_TITLE_LINKS[group.key] ?? ""}
-                    />
-                  ))}
-                </Box>
+              <Box className="mt-6 grid grid-cols-1 items-start gap-4 xl:hidden md:grid-cols-2">
+                {(selectedEngine?.groups ?? []).map((group) => (
+                  <EngineMetricGroupCard
+                    key={group.key}
+                    group={group}
+                    titleTo={ENGINE_GROUP_TITLE_LINKS[group.key] ?? ""}
+                  />
+                ))}
               </Box>
             </Box>
           </Box>
-        </section>
-      </main>
-      <Footer
-        lastUpdated={lastUpdated}
-        networkStatus={error ? "Disconnected" : payload ? "Connected" : "Connecting..."}
-        pollIntervalMs={pollIntervalMs}
-      />
-    </Box>
+        </Box>
+      </section>
+    </PageLayout>
   );
 };
 

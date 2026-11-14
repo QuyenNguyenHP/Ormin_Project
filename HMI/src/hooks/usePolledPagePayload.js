@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchPagePayload } from "../services/pidMonitorApi";
+import { fetchPagePayload } from "../services/api";
 
 const DEFAULT_POLL_INTERVAL_MS = 2000;
 

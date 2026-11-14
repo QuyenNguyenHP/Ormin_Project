@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
+import PageLayout from "../components/PageLayout";
 import { Box, Typography } from "@mui/material";
-import Header from "../components/Header";
-import NavigationSidebar from "../components/NavigationSidebar";
-import Footer from "../components/Footer";
 import DashboardButton from "../components/DashboardButton";
 import { usePolledPagePayload } from "../hooks/usePolledPagePayload";
 
@@ -223,102 +221,92 @@ const EngineStatus = () => {
   );
 
   return (
-    <Box className="h-[1080px] relative bg-[#101828] w-full overflow-hidden shrink-0 flex flex-col items-start leading-[normal] tracking-[normal] mq925:h-auto">
-      <Header modbusConnected={modbusConnected} />
-      <main className="self-stretch h-[955px] overflow-hidden shrink-0 flex items-start [row-gap:20px] max-w-full mq1825:flex-wrap">
-        <NavigationSidebar />
-        <section className="h-[948px] w-[1696px] overflow-hidden shrink-0 flex items-start !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
-          <Box className="min-h-[916px] flex-1 rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border overflow-auto flex flex-col items-start !p-5 max-w-full shrink-0">
-            <SelectEngineButtons
-              engineNames={engineNames}
-              selectedEngineName={effectiveSelectedEngineName}
-              onSelectEngine={setSelectedEngineName}
+    <PageLayout
+      layout="fixed"
+      modbusConnected={modbusConnected}
+      lastUpdated={lastUpdated}
+      pollIntervalMs={pollIntervalMs}
+    >
+      <section className="h-[948px] w-[1696px] overflow-hidden shrink-0 flex items-start !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
+        <Box className="min-h-[916px] flex-1 rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border overflow-auto flex flex-col items-start !p-5 max-w-full shrink-0">
+          <SelectEngineButtons
+            engineNames={engineNames}
+            selectedEngineName={effectiveSelectedEngineName}
+            onSelectEngine={setSelectedEngineName}
+          />
+
+          <Box className="relative mt-4 h-[820px] w-full shrink-0 overflow-hidden rounded-[18px] border border-[#475569]">
+            <Box
+              className="absolute inset-0"
+              sx={{
+                "@keyframes alarmCanvasPopIn": {
+                  "0%": {
+                    opacity: 0,
+                    transform: "scale(0.96)",
+                  },
+                  "65%": {
+                    opacity: 0.72,
+                    transform: "scale(1.015)",
+                  },
+                  "100%": {
+                    opacity: 0.62,
+                    transform: "scale(1)",
+                  },
+                },
+                backgroundImage: "url('/engine_image.webp')",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "contain",
+                opacity: 0.6,
+                filter: "saturate(0.9)",
+                transformOrigin: "center",
+                animation: "alarmCanvasPopIn 900ms ease-out",
+                willChange: "transform, opacity",
+              }}
+            />
+            <Box
+              className="absolute inset-0"
+              sx={{
+                background:
+                  "radial-gradient(circle at top, rgba(59, 130, 246, 0.08), transparent 34%), linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.74))",
+              }}
             />
 
-            <Box className="relative mt-4 h-[820px] w-full shrink-0 overflow-hidden rounded-[18px] border border-[#475569]">
-              <Box
-                className="absolute inset-0"
-                sx={{
-                  "@keyframes alarmCanvasPopIn": {
-                    "0%": {
-                      opacity: 0,
-                      transform: "scale(0.96)",
-                    },
-                    "65%": {
-                      opacity: 0.72,
-                      transform: "scale(1.015)",
-                    },
-                    "100%": {
-                      opacity: 0.62,
-                      transform: "scale(1)",
-                    },
-                  },
-                  backgroundImage: "url('/engine_image.webp')",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                  backgroundSize: "contain",
-                  opacity: 0.6,
-                  filter: "saturate(0.9)",
-                  transformOrigin: "center",
-                  animation: "alarmCanvasPopIn 900ms ease-out",
-                  willChange: "transform, opacity",
-                }}
-              />
-              <Box
-                className="absolute inset-0"
-                sx={{
-                  background:
-                    "radial-gradient(circle at top, rgba(59, 130, 246, 0.08), transparent 34%), linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.74))",
-                }}
-              />
+            <Box className="relative z-[1] h-full p-4">
+              <Box className="flex flex-wrap items-center justify-between gap-3">
+                {isLoading ? (
+                  <Typography className="text-[13px] text-[#93c5fd]">
+                    Loading live Modbus engine status data...
+                  </Typography>
+                ) : null}
 
-              <Box className="relative z-[1] h-full p-4">
-                <Box className="flex flex-wrap items-center justify-between gap-3">
-                  {isLoading ? (
-                    <Typography className="text-[13px] text-[#93c5fd]">
-                      Loading live Modbus engine status data...
-                    </Typography>
-                  ) : null}
+                {!isLoading && error ? (
+                  <Typography className="text-[13px] text-[#fca5a5]">
+                    Backend unavailable. Showing fallback engine status names with NORMAL state until Modbus comes back.
+                  </Typography>
+                ) : null}
+              </Box>
 
-                  {!isLoading && error ? (
-                    <Typography className="text-[13px] text-[#fca5a5]">
-                      Backend unavailable. Showing fallback engine status names with NORMAL state until Modbus comes back.
-                    </Typography>
-                  ) : null}
-                </Box>
+              <Box className="mt-6 hidden items-start gap-4 xl:grid xl:grid-cols-4">
+                {alarmGroupColumns.map((columnGroups, columnIndex) => (
+                  <Box key={`alarm-column-${columnIndex + 1}`} className="flex flex-col gap-4">
+                    {columnGroups.map((group) => (
+                      <AlarmSignalGroupCard key={group.key} group={group} />
+                    ))}
+                  </Box>
+                ))}
+              </Box>
 
-                <Box className="mt-6 hidden items-start gap-4 xl:grid xl:grid-cols-4">
-                  {alarmGroupColumns.map((columnGroups, columnIndex) => (
-                    <Box key={`alarm-column-${columnIndex + 1}`} className="flex flex-col gap-4">
-                      {columnGroups.map((group) => (
-                        <AlarmSignalGroupCard key={group.key} group={group} />
-                      ))}
-                    </Box>
-                  ))}
-                </Box>
-
-                <Box className="mt-6 grid grid-cols-1 items-start gap-4 xl:hidden md:grid-cols-2">
-                  {alarmGroups.map((group) => (
-                    <AlarmSignalGroupCard key={group.key} group={group} />
-                  ))}
-                </Box>
+              <Box className="mt-6 grid grid-cols-1 items-start gap-4 xl:hidden md:grid-cols-2">
+                {alarmGroups.map((group) => (
+                  <AlarmSignalGroupCard key={group.key} group={group} />
+                ))}
               </Box>
             </Box>
           </Box>
-        </section>
-      </main>
-      <Footer
-        lastUpdated={lastUpdated}
-        networkStatus={
-          modbusConnected === false
-            ? "Disconnected"
-            : modbusConnected
-              ? "Connected"
-              : "Connecting..."
-        }
-        pollIntervalMs={pollIntervalMs}
-      />
-    </Box>
+        </Box>
+      </section>
+    </PageLayout>
   );
 };
 
