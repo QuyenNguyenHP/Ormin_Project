@@ -71,7 +71,7 @@ class SharedSignalTests(unittest.TestCase):
         with patch.object(modbus_api, "live_data", return_value=live):
             overview = modbus_api.build_page_payload("overview")["sections"]
             engine = modbus_api.build_page_payload("engine")["sections"]
-        self.assertEqual(overview["gauge"], {"key": "engine_power", "title": "Engine 1", "max": 800, "value": 500})
+        self.assertEqual(overview["gauge"], {"key": "engine_power", "label": "Engine Power", "title": "Engine 1", "max": 800, "value": 500})
         self.assertEqual(engine["metrics"][0], {"key": "engine_power", "label": "Engine Power", "unit": "kW", "value": 500})
         self.assertEqual(engine["metrics"][1]["value"], 600)
         self.assertEqual(self.client.get("/api/admin/addresses").json["addresses"][0]["address"], 40040)
@@ -107,7 +107,8 @@ class RuntimeSignalConfigurationTests(unittest.TestCase):
         config = config_store.load(Path(__file__).with_name("config"))
         self.assertFalse(list(mapping_nodes(config["pages"])))
         references = list(reference_nodes(config["pages"]))
-        self.assertEqual({node["signal"] for _, node in references}, set(config["signals"]))
+        # Every page reference is defined; signals may exist only for history (not on a page yet).
+        self.assertLessEqual({node["signal"] for _, node in references}, set(config["signals"]))
         resolved = resolve_signals(config["pages"], config["signals"])
         self.assertEqual(len(list(mapping_nodes(resolved))), len(references))
         for index in range(4):

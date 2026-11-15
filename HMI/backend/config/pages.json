@@ -5,56 +5,56 @@
         "key": "engine_1",
         "title": "Engine 1",
         "serialNo": 1,
-        "gauge": {"signal": "engine_1.engine_power", "key": "engine_power", "label": "Engine Power", "title": "Engine 1", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#22c55e"},
+        "gauge": {"signal": "engine_1.engine_power", "key": "engine_power", "title": "Engine 1", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#22c55e"},
         "metrics": {
-          "runningHours": {"signal": "engine_1.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-          "engineSpeed": {"signal": "engine_1.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"},
-          "foPress": {"signal": "engine_1.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loPress": {"signal": "engine_1.engine_lo_pressure", "key": "lub_oil_pressure", "label": "Lub Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loTemp": {"signal": "engine_1.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "label": "Lub Oil Temperature", "unit": "°C"},
-          "generatorCurrent": {"signal": "engine_1.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+          "runningHours": {"signal": "engine_1.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+          "engineSpeed": {"signal": "engine_1.engine_speed", "key": "engine_speed", "unit": "rpm"},
+          "foPress": {"signal": "engine_1.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loPress": {"signal": "engine_1.engine_lo_pressure", "key": "lub_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loTemp": {"signal": "engine_1.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "unit": "°C"},
+          "generatorCurrent": {"signal": "engine_1.generator_current", "key": "generator_current", "unit": "A"}
         }
       },
       {
         "key": "engine_2",
         "title": "Engine 2",
         "serialNo": 2,
-        "gauge": {"signal": "engine_2.engine_power", "key": "engine_power", "label": "Engine Power", "title": "Engine 2", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#f59e0b"},
+        "gauge": {"signal": "engine_2.engine_power", "key": "engine_power", "title": "Engine 2", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#f59e0b"},
         "metrics": {
-          "runningHours": {"signal": "engine_2.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-          "engineSpeed": {"signal": "engine_2.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"},
-          "foPress": {"signal": "engine_2.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loPress": {"signal": "engine_2.engine_lo_pressure", "key": "lub_oil_pressure", "label": "Lub Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loTemp": {"signal": "engine_2.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "label": "Lub Oil Temperature", "unit": "°C"},
-          "generatorCurrent": {"signal": "engine_2.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+          "runningHours": {"signal": "engine_2.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+          "engineSpeed": {"signal": "engine_2.engine_speed", "key": "engine_speed", "unit": "rpm"},
+          "foPress": {"signal": "engine_2.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loPress": {"signal": "engine_2.engine_lo_pressure", "key": "lub_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loTemp": {"signal": "engine_2.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "unit": "°C"},
+          "generatorCurrent": {"signal": "engine_2.generator_current", "key": "generator_current", "unit": "A"}
         }
       },
       {
         "key": "engine_3",
         "title": "Engine 3",
         "serialNo": 3,
-        "gauge": {"signal": "engine_3.engine_power", "key": "engine_power", "label": "Engine Power", "title": "Engine 3", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#38bdf8"},
+        "gauge": {"signal": "engine_3.engine_power", "key": "engine_power", "title": "Engine 3", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#38bdf8"},
         "metrics": {
-          "runningHours": {"signal": "engine_3.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-          "engineSpeed": {"signal": "engine_3.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"},
-          "foPress": {"signal": "engine_3.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loPress": {"signal": "engine_3.engine_lo_pressure", "key": "lub_oil_pressure", "label": "Lub Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loTemp": {"signal": "engine_3.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "label": "Lub Oil Temperature", "unit": "°C"},
-          "generatorCurrent": {"signal": "engine_3.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+          "runningHours": {"signal": "engine_3.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+          "engineSpeed": {"signal": "engine_3.engine_speed", "key": "engine_speed", "unit": "rpm"},
+          "foPress": {"signal": "engine_3.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loPress": {"signal": "engine_3.engine_lo_pressure", "key": "lub_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loTemp": {"signal": "engine_3.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "unit": "°C"},
+          "generatorCurrent": {"signal": "engine_3.generator_current", "key": "generator_current", "unit": "A"}
         }
       },
       {
         "key": "engine_4",
         "title": "Engine 4",
         "serialNo": 4,
-        "gauge": {"signal": "engine_4.engine_power", "key": "engine_power", "label": "Engine Power", "title": "Engine 4", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#ef4444"},
+        "gauge": {"signal": "engine_4.engine_power", "key": "engine_power", "title": "Engine 4", "subtitle": "", "min": 0, "max": 800, "unit": "kW", "color": "#ef4444"},
         "metrics": {
-          "runningHours": {"signal": "engine_4.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-          "engineSpeed": {"signal": "engine_4.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"},
-          "foPress": {"signal": "engine_4.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loPress": {"signal": "engine_4.engine_lo_pressure", "key": "lub_oil_pressure", "label": "Lub Oil Pressure", "precision": 1, "unit": "MPa"},
-          "loTemp": {"signal": "engine_4.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "label": "Lub Oil Temperature", "unit": "°C"},
-          "generatorCurrent": {"signal": "engine_4.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+          "runningHours": {"signal": "engine_4.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+          "engineSpeed": {"signal": "engine_4.engine_speed", "key": "engine_speed", "unit": "rpm"},
+          "foPress": {"signal": "engine_4.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loPress": {"signal": "engine_4.engine_lo_pressure", "key": "lub_oil_pressure", "precision": 1, "unit": "MPa"},
+          "loTemp": {"signal": "engine_4.lo_cooler_outlet_temp", "key": "lub_oil_temperature", "unit": "°C"},
+          "generatorCurrent": {"signal": "engine_4.generator_current", "key": "generator_current", "unit": "A"}
         }
       }
     ],
@@ -100,99 +100,99 @@
             "key": "alternator_temperature",
             "title": "ALTERNATOR TEMPERATURE",
             "metrics": [
-              {"signal": "engine_1.stator_winding_temp_u", "key": "stator_winding_temp_u", "label": "Stator Winding Temp U", "unit": "°C"},
-              {"signal": "engine_1.stator_winding_temp_v", "key": "stator_winding_temp_v", "label": "Stator Winding Temp V", "unit": "°C"},
-              {"signal": "engine_1.stator_winding_temp_w", "key": "stator_winding_temp_w", "label": "Stator Winding Temp W", "unit": "°C"},
-              {"signal": "engine_1.de_bearing_temp", "key": "de_bearing_temp", "label": "DE Bearing Temp", "unit": "°C"},
-              {"signal": "engine_1.nde_bearing_temp", "key": "nde_bearing_temp", "label": "NDE Bearing Temp", "unit": "°C"}
+              {"signal": "engine_1.stator_winding_temp_u", "key": "stator_winding_temp_u", "unit": "°C"},
+              {"signal": "engine_1.stator_winding_temp_v", "key": "stator_winding_temp_v", "unit": "°C"},
+              {"signal": "engine_1.stator_winding_temp_w", "key": "stator_winding_temp_w", "unit": "°C"},
+              {"signal": "engine_1.de_bearing_temp", "key": "de_bearing_temp", "unit": "°C"},
+              {"signal": "engine_1.nde_bearing_temp", "key": "nde_bearing_temp", "unit": "°C"}
             ]
           },
           {
             "key": "engine_parameters",
             "title": "ENGINE PARAMETERS",
             "metrics": [
-              {"signal": "engine_1.intake_air_pressure", "key": "intake_air_pressure", "label": "Intake Air Pressure", "precision": 2, "unit": "MPa"},
-              {"signal": "engine_1.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-              {"signal": "engine_1.engine_power", "key": "engine_power", "label": "Engine Power", "unit": "kW"},
-              {"signal": "engine_1.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"}
+              {"signal": "engine_1.intake_air_pressure", "key": "intake_air_pressure", "precision": 2, "unit": "MPa"},
+              {"signal": "engine_1.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+              {"signal": "engine_1.engine_power", "key": "engine_power", "unit": "kW"},
+              {"signal": "engine_1.engine_speed", "key": "engine_speed", "unit": "rpm"}
             ]
           },
           {
             "key": "exhaust_gas_temp",
             "title": "EXHAUST GAS TEMP",
             "metrics": [
-              {"signal": "engine_1.tc_outlet_temp", "key": "tc_outlet_temp", "label": "T/C Outlet Temp", "unit": "°C"},
-              {"signal": "engine_1.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "label": "Cyl 1 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_1.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "label": "Cyl 2 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_1.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "label": "Cyl 3 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_1.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "label": "Cyl 4 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_1.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "label": "Cyl 5 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_1.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "label": "Cyl 6 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_1.tc_inlet_temp", "key": "tc_inlet_temp", "label": "T/C Inlet Temp", "unit": "°C"}
+              {"signal": "engine_1.tc_outlet_temp", "key": "tc_outlet_temp", "unit": "°C"},
+              {"signal": "engine_1.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_1.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_1.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_1.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_1.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_1.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_1.tc_inlet_temp", "key": "tc_inlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_system",
             "title": "FUEL OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_1.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_1.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "label": "DO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_1.do_engine_return_temp", "key": "do_engine_return_temp", "label": "DO Engine Return Temp", "unit": "°C"},
-              {"signal": "engine_1.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "label": "HO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_1.ho_engine_return_temp", "key": "ho_engine_return_temp", "label": "HO Engine Return Temp", "unit": "°C"}
+              {"signal": "engine_1.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_1.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_1.do_engine_return_temp", "key": "do_engine_return_temp", "unit": "°C"},
+              {"signal": "engine_1.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_1.ho_engine_return_temp", "key": "ho_engine_return_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_flow_system",
             "title": "FUEL OIL FLOW SYSTEM",
             "metrics": [
-              {"signal": "engine_1.do_transfer_flow", "key": "do_transfer_flow", "label": "DO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_1.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "label": "DO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_1.do_engine_return_flow", "key": "do_engine_return_flow", "label": "DO Engine Return Flow", "unit": "L/h"},
-              {"signal": "engine_1.ho_transfer_flow", "key": "ho_transfer_flow", "label": "HO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_1.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "label": "HO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_1.ho_engine_return_flow", "key": "ho_engine_return_flow", "label": "HO Engine Return Flow", "unit": "L/h"}
+              {"signal": "engine_1.do_transfer_flow", "key": "do_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_1.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_1.do_engine_return_flow", "key": "do_engine_return_flow", "unit": "L/h"},
+              {"signal": "engine_1.ho_transfer_flow", "key": "ho_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_1.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_1.ho_engine_return_flow", "key": "ho_engine_return_flow", "unit": "L/h"}
             ]
           },
           {
             "key": "lub_oil_system",
             "title": "LUB OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_1.engine_lo_pressure", "key": "engine_lo_pressure", "label": "Engine LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_1.turbo_lo_pressure", "key": "turbo_lo_pressure", "label": "Turbo LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_1.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "label": "LO Cooler Inlet Temp", "unit": "°C"},
-              {"signal": "engine_1.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "label": "LO Cooler Outlet Temp", "unit": "°C"}
+              {"signal": "engine_1.engine_lo_pressure", "key": "engine_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_1.turbo_lo_pressure", "key": "turbo_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_1.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "unit": "°C"},
+              {"signal": "engine_1.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "oil_mist_detection",
             "title": "OIL MIST DETECTION",
             "metrics": [
-              {"signal": "engine_1.oil_mist_level", "key": "oil_mist_level", "label": "Oil Mist Level", "unit": "%"},
-              {"signal": "engine_1.omd_analog_signal", "key": "omd_analog_signal", "label": "OMD Analog Signal", "precision": 1, "unit": "mA"}
+              {"signal": "engine_1.oil_mist_level", "key": "oil_mist_level", "unit": "%"},
+              {"signal": "engine_1.omd_analog_signal", "key": "omd_analog_signal", "precision": 1, "unit": "mA"}
             ]
           },
           {
             "key": "pms",
             "title": "PMS",
             "metrics": [
-              {"signal": "engine_1.generator_voltage", "key": "generator_voltage", "label": "Generator Voltage", "unit": "V"},
-              {"signal": "engine_1.generator_frequency", "key": "generator_frequency", "label": "Generator Frequency", "precision": 2, "unit": "Hz"},
-              {"signal": "engine_1.generator_power_factor", "key": "generator_power_factor", "label": "Generator Power Factor", "precision": 2, "unit": ""},
-              {"signal": "engine_1.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+              {"signal": "engine_1.generator_voltage", "key": "generator_voltage", "unit": "V"},
+              {"signal": "engine_1.generator_frequency", "key": "generator_frequency", "precision": 2, "unit": "Hz"},
+              {"signal": "engine_1.generator_power_factor", "key": "generator_power_factor", "precision": 2, "unit": ""},
+              {"signal": "engine_1.generator_current", "key": "generator_current", "unit": "A"}
             ]
           },
           {
             "key": "cooling_water_system",
             "title": "C.W SYSTEM",
             "metrics": [
-              {"signal": "engine_1.jacket_water_pressure", "key": "jacket_water_pressure", "label": "J.W Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_1.cooler_water_pressure", "key": "cooler_water_pressure", "label": "Cooler Water Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_1.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "label": "J.W Inlet Temp", "unit": "°C"},
-              {"signal": "engine_1.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "label": "J.W Outlet Temp", "unit": "°C"},
-              {"signal": "engine_1.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "label": "Cooler Water Inlet Temp", "unit": "°C"},
-              {"signal": "engine_1.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "label": "Cooler Water Outlet Temp", "unit": "°C"},
-              {"signal": "engine_1.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "label": "CW Before LO Cooler Temp", "unit": "°C"}
+              {"signal": "engine_1.jacket_water_pressure", "key": "jacket_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_1.cooler_water_pressure", "key": "cooler_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_1.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_1.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_1.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_1.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_1.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "unit": "°C"}
             ]
           }
         ]
@@ -204,99 +204,99 @@
             "key": "alternator_temperature",
             "title": "ALTERNATOR TEMPERATURE",
             "metrics": [
-              {"signal": "engine_2.stator_winding_temp_u", "key": "stator_winding_temp_u", "label": "Stator Winding Temp U", "unit": "°C"},
-              {"signal": "engine_2.stator_winding_temp_v", "key": "stator_winding_temp_v", "label": "Stator Winding Temp V", "unit": "°C"},
-              {"signal": "engine_2.stator_winding_temp_w", "key": "stator_winding_temp_w", "label": "Stator Winding Temp W", "unit": "°C"},
-              {"signal": "engine_2.de_bearing_temp", "key": "de_bearing_temp", "label": "DE Bearing Temp", "unit": "°C"},
-              {"signal": "engine_2.nde_bearing_temp", "key": "nde_bearing_temp", "label": "NDE Bearing Temp", "unit": "°C"}
+              {"signal": "engine_2.stator_winding_temp_u", "key": "stator_winding_temp_u", "unit": "°C"},
+              {"signal": "engine_2.stator_winding_temp_v", "key": "stator_winding_temp_v", "unit": "°C"},
+              {"signal": "engine_2.stator_winding_temp_w", "key": "stator_winding_temp_w", "unit": "°C"},
+              {"signal": "engine_2.de_bearing_temp", "key": "de_bearing_temp", "unit": "°C"},
+              {"signal": "engine_2.nde_bearing_temp", "key": "nde_bearing_temp", "unit": "°C"}
             ]
           },
           {
             "key": "engine_parameters",
             "title": "ENGINE PARAMETERS",
             "metrics": [
-              {"signal": "engine_2.intake_air_pressure", "key": "intake_air_pressure", "label": "Intake Air Pressure", "precision": 2, "unit": "MPa"},
-              {"signal": "engine_2.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-              {"signal": "engine_2.engine_power", "key": "engine_power", "label": "Engine Power", "unit": "kW"},
-              {"signal": "engine_2.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"}
+              {"signal": "engine_2.intake_air_pressure", "key": "intake_air_pressure", "precision": 2, "unit": "MPa"},
+              {"signal": "engine_2.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+              {"signal": "engine_2.engine_power", "key": "engine_power", "unit": "kW"},
+              {"signal": "engine_2.engine_speed", "key": "engine_speed", "unit": "rpm"}
             ]
           },
           {
             "key": "exhaust_gas_temp",
             "title": "EXHAUST GAS TEMP",
             "metrics": [
-              {"signal": "engine_2.tc_outlet_temp", "key": "tc_outlet_temp", "label": "T/C Outlet Temp", "unit": "°C"},
-              {"signal": "engine_2.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "label": "Cyl 1 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_2.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "label": "Cyl 2 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_2.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "label": "Cyl 3 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_2.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "label": "Cyl 4 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_2.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "label": "Cyl 5 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_2.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "label": "Cyl 6 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_2.tc_inlet_temp", "key": "tc_inlet_temp", "label": "T/C Inlet Temp", "unit": "°C"}
+              {"signal": "engine_2.tc_outlet_temp", "key": "tc_outlet_temp", "unit": "°C"},
+              {"signal": "engine_2.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_2.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_2.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_2.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_2.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_2.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_2.tc_inlet_temp", "key": "tc_inlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_system",
             "title": "FUEL OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_2.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_2.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "label": "DO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_2.do_engine_return_temp", "key": "do_engine_return_temp", "label": "DO Engine Return Temp", "unit": "°C"},
-              {"signal": "engine_2.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "label": "HO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_2.ho_engine_return_temp", "key": "ho_engine_return_temp", "label": "HO Engine Return Temp", "unit": "°C"}
+              {"signal": "engine_2.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_2.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_2.do_engine_return_temp", "key": "do_engine_return_temp", "unit": "°C"},
+              {"signal": "engine_2.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_2.ho_engine_return_temp", "key": "ho_engine_return_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_flow_system",
             "title": "FUEL OIL FLOW SYSTEM",
             "metrics": [
-              {"signal": "engine_2.do_transfer_flow", "key": "do_transfer_flow", "label": "DO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_2.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "label": "DO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_2.do_engine_return_flow", "key": "do_engine_return_flow", "label": "DO Engine Return Flow", "unit": "L/h"},
-              {"signal": "engine_2.ho_transfer_flow", "key": "ho_transfer_flow", "label": "HO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_2.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "label": "HO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_2.ho_engine_return_flow", "key": "ho_engine_return_flow", "label": "HO Engine Return Flow", "unit": "L/h"}
+              {"signal": "engine_2.do_transfer_flow", "key": "do_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_2.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_2.do_engine_return_flow", "key": "do_engine_return_flow", "unit": "L/h"},
+              {"signal": "engine_2.ho_transfer_flow", "key": "ho_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_2.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_2.ho_engine_return_flow", "key": "ho_engine_return_flow", "unit": "L/h"}
             ]
           },
           {
             "key": "lub_oil_system",
             "title": "LUB OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_2.engine_lo_pressure", "key": "engine_lo_pressure", "label": "Engine LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_2.turbo_lo_pressure", "key": "turbo_lo_pressure", "label": "Turbo LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_2.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "label": "LO Cooler Inlet Temp", "unit": "°C"},
-              {"signal": "engine_2.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "label": "LO Cooler Outlet Temp", "unit": "°C"}
+              {"signal": "engine_2.engine_lo_pressure", "key": "engine_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_2.turbo_lo_pressure", "key": "turbo_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_2.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "unit": "°C"},
+              {"signal": "engine_2.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "oil_mist_detection",
             "title": "OIL MIST DETECTION",
             "metrics": [
-              {"signal": "engine_2.oil_mist_level", "key": "oil_mist_level", "label": "Oil Mist Level", "unit": "%"},
-              {"signal": "engine_2.omd_analog_signal", "key": "omd_analog_signal", "label": "OMD Analog Signal", "precision": 1, "unit": "mA"}
+              {"signal": "engine_2.oil_mist_level", "key": "oil_mist_level", "unit": "%"},
+              {"signal": "engine_2.omd_analog_signal", "key": "omd_analog_signal", "precision": 1, "unit": "mA"}
             ]
           },
           {
             "key": "pms",
             "title": "PMS",
             "metrics": [
-              {"signal": "engine_2.generator_voltage", "key": "generator_voltage", "label": "Generator Voltage", "unit": "V"},
-              {"signal": "engine_2.generator_frequency", "key": "generator_frequency", "label": "Generator Frequency", "precision": 2, "unit": "Hz"},
-              {"signal": "engine_2.generator_power_factor", "key": "generator_power_factor", "label": "Generator Power Factor", "precision": 2, "unit": ""},
-              {"signal": "engine_2.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+              {"signal": "engine_2.generator_voltage", "key": "generator_voltage", "unit": "V"},
+              {"signal": "engine_2.generator_frequency", "key": "generator_frequency", "precision": 2, "unit": "Hz"},
+              {"signal": "engine_2.generator_power_factor", "key": "generator_power_factor", "precision": 2, "unit": ""},
+              {"signal": "engine_2.generator_current", "key": "generator_current", "unit": "A"}
             ]
           },
           {
             "key": "cooling_water_system",
             "title": "C.W SYSTEM",
             "metrics": [
-              {"signal": "engine_2.jacket_water_pressure", "key": "jacket_water_pressure", "label": "J.W Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_2.cooler_water_pressure", "key": "cooler_water_pressure", "label": "Cooler Water Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_2.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "label": "J.W Inlet Temp", "unit": "°C"},
-              {"signal": "engine_2.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "label": "J.W Outlet Temp", "unit": "°C"},
-              {"signal": "engine_2.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "label": "Cooler Water Inlet Temp", "unit": "°C"},
-              {"signal": "engine_2.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "label": "Cooler Water Outlet Temp", "unit": "°C"},
-              {"signal": "engine_2.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "label": "CW Before LO Cooler Temp", "unit": "°C"}
+              {"signal": "engine_2.jacket_water_pressure", "key": "jacket_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_2.cooler_water_pressure", "key": "cooler_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_2.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_2.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_2.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_2.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_2.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "unit": "°C"}
             ]
           }
         ]
@@ -308,99 +308,99 @@
             "key": "alternator_temperature",
             "title": "ALTERNATOR TEMPERATURE",
             "metrics": [
-              {"signal": "engine_3.stator_winding_temp_u", "key": "stator_winding_temp_u", "label": "Stator Winding Temp U", "unit": "°C"},
-              {"signal": "engine_3.stator_winding_temp_v", "key": "stator_winding_temp_v", "label": "Stator Winding Temp V", "unit": "°C"},
-              {"signal": "engine_3.stator_winding_temp_w", "key": "stator_winding_temp_w", "label": "Stator Winding Temp W", "unit": "°C"},
-              {"signal": "engine_3.de_bearing_temp", "key": "de_bearing_temp", "label": "DE Bearing Temp", "unit": "°C"},
-              {"signal": "engine_3.nde_bearing_temp", "key": "nde_bearing_temp", "label": "NDE Bearing Temp", "unit": "°C"}
+              {"signal": "engine_3.stator_winding_temp_u", "key": "stator_winding_temp_u", "unit": "°C"},
+              {"signal": "engine_3.stator_winding_temp_v", "key": "stator_winding_temp_v", "unit": "°C"},
+              {"signal": "engine_3.stator_winding_temp_w", "key": "stator_winding_temp_w", "unit": "°C"},
+              {"signal": "engine_3.de_bearing_temp", "key": "de_bearing_temp", "unit": "°C"},
+              {"signal": "engine_3.nde_bearing_temp", "key": "nde_bearing_temp", "unit": "°C"}
             ]
           },
           {
             "key": "engine_parameters",
             "title": "ENGINE PARAMETERS",
             "metrics": [
-              {"signal": "engine_3.intake_air_pressure", "key": "intake_air_pressure", "label": "Intake Air Pressure", "precision": 2, "unit": "MPa"},
-              {"signal": "engine_3.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-              {"signal": "engine_3.engine_power", "key": "engine_power", "label": "Engine Power", "unit": "kW"},
-              {"signal": "engine_3.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"}
+              {"signal": "engine_3.intake_air_pressure", "key": "intake_air_pressure", "precision": 2, "unit": "MPa"},
+              {"signal": "engine_3.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+              {"signal": "engine_3.engine_power", "key": "engine_power", "unit": "kW"},
+              {"signal": "engine_3.engine_speed", "key": "engine_speed", "unit": "rpm"}
             ]
           },
           {
             "key": "exhaust_gas_temp",
             "title": "EXHAUST GAS TEMP",
             "metrics": [
-              {"signal": "engine_3.tc_outlet_temp", "key": "tc_outlet_temp", "label": "T/C Outlet Temp", "unit": "°C"},
-              {"signal": "engine_3.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "label": "Cyl 1 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_3.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "label": "Cyl 2 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_3.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "label": "Cyl 3 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_3.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "label": "Cyl 4 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_3.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "label": "Cyl 5 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_3.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "label": "Cyl 6 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_3.tc_inlet_temp", "key": "tc_inlet_temp", "label": "T/C Inlet Temp", "unit": "°C"}
+              {"signal": "engine_3.tc_outlet_temp", "key": "tc_outlet_temp", "unit": "°C"},
+              {"signal": "engine_3.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_3.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_3.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_3.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_3.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_3.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_3.tc_inlet_temp", "key": "tc_inlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_system",
             "title": "FUEL OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_3.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_3.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "label": "DO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_3.do_engine_return_temp", "key": "do_engine_return_temp", "label": "DO Engine Return Temp", "unit": "°C"},
-              {"signal": "engine_3.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "label": "HO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_3.ho_engine_return_temp", "key": "ho_engine_return_temp", "label": "HO Engine Return Temp", "unit": "°C"}
+              {"signal": "engine_3.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_3.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_3.do_engine_return_temp", "key": "do_engine_return_temp", "unit": "°C"},
+              {"signal": "engine_3.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_3.ho_engine_return_temp", "key": "ho_engine_return_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_flow_system",
             "title": "FUEL OIL FLOW SYSTEM",
             "metrics": [
-              {"signal": "engine_3.do_transfer_flow", "key": "do_transfer_flow", "label": "DO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_3.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "label": "DO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_3.do_engine_return_flow", "key": "do_engine_return_flow", "label": "DO Engine Return Flow", "unit": "L/h"},
-              {"signal": "engine_3.ho_transfer_flow", "key": "ho_transfer_flow", "label": "HO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_3.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "label": "HO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_3.ho_engine_return_flow", "key": "ho_engine_return_flow", "label": "HO Engine Return Flow", "unit": "L/h"}
+              {"signal": "engine_3.do_transfer_flow", "key": "do_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_3.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_3.do_engine_return_flow", "key": "do_engine_return_flow", "unit": "L/h"},
+              {"signal": "engine_3.ho_transfer_flow", "key": "ho_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_3.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_3.ho_engine_return_flow", "key": "ho_engine_return_flow", "unit": "L/h"}
             ]
           },
           {
             "key": "lub_oil_system",
             "title": "LUB OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_3.engine_lo_pressure", "key": "engine_lo_pressure", "label": "Engine LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_3.turbo_lo_pressure", "key": "turbo_lo_pressure", "label": "Turbo LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_3.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "label": "LO Cooler Inlet Temp", "unit": "°C"},
-              {"signal": "engine_3.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "label": "LO Cooler Outlet Temp", "unit": "°C"}
+              {"signal": "engine_3.engine_lo_pressure", "key": "engine_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_3.turbo_lo_pressure", "key": "turbo_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_3.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "unit": "°C"},
+              {"signal": "engine_3.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "oil_mist_detection",
             "title": "OIL MIST DETECTION",
             "metrics": [
-              {"signal": "engine_3.oil_mist_level", "key": "oil_mist_level", "label": "Oil Mist Level", "unit": "%"},
-              {"signal": "engine_3.omd_analog_signal", "key": "omd_analog_signal", "label": "OMD Analog Signal", "precision": 1, "unit": "mA"}
+              {"signal": "engine_3.oil_mist_level", "key": "oil_mist_level", "unit": "%"},
+              {"signal": "engine_3.omd_analog_signal", "key": "omd_analog_signal", "precision": 1, "unit": "mA"}
             ]
           },
           {
             "key": "pms",
             "title": "PMS",
             "metrics": [
-              {"signal": "engine_3.generator_voltage", "key": "generator_voltage", "label": "Generator Voltage", "unit": "V"},
-              {"signal": "engine_3.generator_frequency", "key": "generator_frequency", "label": "Generator Frequency", "precision": 2, "unit": "Hz"},
-              {"signal": "engine_3.generator_power_factor", "key": "generator_power_factor", "label": "Generator Power Factor", "precision": 2, "unit": ""},
-              {"signal": "engine_3.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+              {"signal": "engine_3.generator_voltage", "key": "generator_voltage", "unit": "V"},
+              {"signal": "engine_3.generator_frequency", "key": "generator_frequency", "precision": 2, "unit": "Hz"},
+              {"signal": "engine_3.generator_power_factor", "key": "generator_power_factor", "precision": 2, "unit": ""},
+              {"signal": "engine_3.generator_current", "key": "generator_current", "unit": "A"}
             ]
           },
           {
             "key": "cooling_water_system",
             "title": "C.W SYSTEM",
             "metrics": [
-              {"signal": "engine_3.jacket_water_pressure", "key": "jacket_water_pressure", "label": "J.W Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_3.cooler_water_pressure", "key": "cooler_water_pressure", "label": "Cooler Water Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_3.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "label": "J.W Inlet Temp", "unit": "°C"},
-              {"signal": "engine_3.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "label": "J.W Outlet Temp", "unit": "°C"},
-              {"signal": "engine_3.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "label": "Cooler Water Inlet Temp", "unit": "°C"},
-              {"signal": "engine_3.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "label": "Cooler Water Outlet Temp", "unit": "°C"},
-              {"signal": "engine_3.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "label": "CW Before LO Cooler Temp", "unit": "°C"}
+              {"signal": "engine_3.jacket_water_pressure", "key": "jacket_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_3.cooler_water_pressure", "key": "cooler_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_3.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_3.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_3.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_3.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_3.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "unit": "°C"}
             ]
           }
         ]
@@ -412,99 +412,99 @@
             "key": "alternator_temperature",
             "title": "ALTERNATOR TEMPERATURE",
             "metrics": [
-              {"signal": "engine_4.stator_winding_temp_u", "key": "stator_winding_temp_u", "label": "Stator Winding Temp U", "unit": "°C"},
-              {"signal": "engine_4.stator_winding_temp_v", "key": "stator_winding_temp_v", "label": "Stator Winding Temp V", "unit": "°C"},
-              {"signal": "engine_4.stator_winding_temp_w", "key": "stator_winding_temp_w", "label": "Stator Winding Temp W", "unit": "°C"},
-              {"signal": "engine_4.de_bearing_temp", "key": "de_bearing_temp", "label": "DE Bearing Temp", "unit": "°C"},
-              {"signal": "engine_4.nde_bearing_temp", "key": "nde_bearing_temp", "label": "NDE Bearing Temp", "unit": "°C"}
+              {"signal": "engine_4.stator_winding_temp_u", "key": "stator_winding_temp_u", "unit": "°C"},
+              {"signal": "engine_4.stator_winding_temp_v", "key": "stator_winding_temp_v", "unit": "°C"},
+              {"signal": "engine_4.stator_winding_temp_w", "key": "stator_winding_temp_w", "unit": "°C"},
+              {"signal": "engine_4.de_bearing_temp", "key": "de_bearing_temp", "unit": "°C"},
+              {"signal": "engine_4.nde_bearing_temp", "key": "nde_bearing_temp", "unit": "°C"}
             ]
           },
           {
             "key": "engine_parameters",
             "title": "ENGINE PARAMETERS",
             "metrics": [
-              {"signal": "engine_4.intake_air_pressure", "key": "intake_air_pressure", "label": "Intake Air Pressure", "precision": 2, "unit": "MPa"},
-              {"signal": "engine_4.engine_running_hours", "key": "engine_running_hours", "label": "Engine Running Hours", "unit": "h"},
-              {"signal": "engine_4.engine_power", "key": "engine_power", "label": "Engine Power", "unit": "kW"},
-              {"signal": "engine_4.engine_speed", "key": "engine_speed", "label": "Engine Speed", "unit": "rpm"}
+              {"signal": "engine_4.intake_air_pressure", "key": "intake_air_pressure", "precision": 2, "unit": "MPa"},
+              {"signal": "engine_4.engine_running_hours", "key": "engine_running_hours", "unit": "h"},
+              {"signal": "engine_4.engine_power", "key": "engine_power", "unit": "kW"},
+              {"signal": "engine_4.engine_speed", "key": "engine_speed", "unit": "rpm"}
             ]
           },
           {
             "key": "exhaust_gas_temp",
             "title": "EXHAUST GAS TEMP",
             "metrics": [
-              {"signal": "engine_4.tc_outlet_temp", "key": "tc_outlet_temp", "label": "T/C Outlet Temp", "unit": "°C"},
-              {"signal": "engine_4.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "label": "Cyl 1 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_4.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "label": "Cyl 2 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_4.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "label": "Cyl 3 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_4.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "label": "Cyl 4 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_4.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "label": "Cyl 5 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_4.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "label": "Cyl 6 Exhaust Temp", "unit": "°C"},
-              {"signal": "engine_4.tc_inlet_temp", "key": "tc_inlet_temp", "label": "T/C Inlet Temp", "unit": "°C"}
+              {"signal": "engine_4.tc_outlet_temp", "key": "tc_outlet_temp", "unit": "°C"},
+              {"signal": "engine_4.cyl_1_exhaust_temp", "key": "cyl_1_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_4.cyl_2_exhaust_temp", "key": "cyl_2_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_4.cyl_3_exhaust_temp", "key": "cyl_3_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_4.cyl_4_exhaust_temp", "key": "cyl_4_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_4.cyl_5_exhaust_temp", "key": "cyl_5_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_4.cyl_6_exhaust_temp", "key": "cyl_6_exhaust_temp", "unit": "°C"},
+              {"signal": "engine_4.tc_inlet_temp", "key": "tc_inlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_system",
             "title": "FUEL OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_4.fuel_oil_pressure", "key": "fuel_oil_pressure", "label": "Fuel Oil Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_4.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "label": "DO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_4.do_engine_return_temp", "key": "do_engine_return_temp", "label": "DO Engine Return Temp", "unit": "°C"},
-              {"signal": "engine_4.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "label": "HO Engine Inlet Temp", "unit": "°C"},
-              {"signal": "engine_4.ho_engine_return_temp", "key": "ho_engine_return_temp", "label": "HO Engine Return Temp", "unit": "°C"}
+              {"signal": "engine_4.fuel_oil_pressure", "key": "fuel_oil_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_4.do_engine_inlet_temp", "key": "do_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_4.do_engine_return_temp", "key": "do_engine_return_temp", "unit": "°C"},
+              {"signal": "engine_4.ho_engine_inlet_temp", "key": "ho_engine_inlet_temp", "unit": "°C"},
+              {"signal": "engine_4.ho_engine_return_temp", "key": "ho_engine_return_temp", "unit": "°C"}
             ]
           },
           {
             "key": "fuel_oil_flow_system",
             "title": "FUEL OIL FLOW SYSTEM",
             "metrics": [
-              {"signal": "engine_4.do_transfer_flow", "key": "do_transfer_flow", "label": "DO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_4.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "label": "DO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_4.do_engine_return_flow", "key": "do_engine_return_flow", "label": "DO Engine Return Flow", "unit": "L/h"},
-              {"signal": "engine_4.ho_transfer_flow", "key": "ho_transfer_flow", "label": "HO Transfer Flow", "unit": "L/h"},
-              {"signal": "engine_4.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "label": "HO Engine Inlet Flow", "unit": "L/h"},
-              {"signal": "engine_4.ho_engine_return_flow", "key": "ho_engine_return_flow", "label": "HO Engine Return Flow", "unit": "L/h"}
+              {"signal": "engine_4.do_transfer_flow", "key": "do_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_4.do_engine_inlet_flow", "key": "do_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_4.do_engine_return_flow", "key": "do_engine_return_flow", "unit": "L/h"},
+              {"signal": "engine_4.ho_transfer_flow", "key": "ho_transfer_flow", "unit": "L/h"},
+              {"signal": "engine_4.ho_engine_inlet_flow", "key": "ho_engine_inlet_flow", "unit": "L/h"},
+              {"signal": "engine_4.ho_engine_return_flow", "key": "ho_engine_return_flow", "unit": "L/h"}
             ]
           },
           {
             "key": "lub_oil_system",
             "title": "LUB OIL SYSTEM",
             "metrics": [
-              {"signal": "engine_4.engine_lo_pressure", "key": "engine_lo_pressure", "label": "Engine LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_4.turbo_lo_pressure", "key": "turbo_lo_pressure", "label": "Turbo LO Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_4.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "label": "LO Cooler Inlet Temp", "unit": "°C"},
-              {"signal": "engine_4.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "label": "LO Cooler Outlet Temp", "unit": "°C"}
+              {"signal": "engine_4.engine_lo_pressure", "key": "engine_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_4.turbo_lo_pressure", "key": "turbo_lo_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_4.lo_cooler_inlet_temp", "key": "lo_cooler_inlet_temp", "unit": "°C"},
+              {"signal": "engine_4.lo_cooler_outlet_temp", "key": "lo_cooler_outlet_temp", "unit": "°C"}
             ]
           },
           {
             "key": "oil_mist_detection",
             "title": "OIL MIST DETECTION",
             "metrics": [
-              {"signal": "engine_4.oil_mist_level", "key": "oil_mist_level", "label": "Oil Mist Level", "unit": "%"},
-              {"signal": "engine_4.omd_analog_signal", "key": "omd_analog_signal", "label": "OMD Analog Signal", "precision": 1, "unit": "mA"}
+              {"signal": "engine_4.oil_mist_level", "key": "oil_mist_level", "unit": "%"},
+              {"signal": "engine_4.omd_analog_signal", "key": "omd_analog_signal", "precision": 1, "unit": "mA"}
             ]
           },
           {
             "key": "pms",
             "title": "PMS",
             "metrics": [
-              {"signal": "engine_4.generator_voltage", "key": "generator_voltage", "label": "Generator Voltage", "unit": "V"},
-              {"signal": "engine_4.generator_frequency", "key": "generator_frequency", "label": "Generator Frequency", "precision": 2, "unit": "Hz"},
-              {"signal": "engine_4.generator_power_factor", "key": "generator_power_factor", "label": "Generator Power Factor", "precision": 2, "unit": ""},
-              {"signal": "engine_4.generator_current", "key": "generator_current", "label": "Generator Current", "unit": "A"}
+              {"signal": "engine_4.generator_voltage", "key": "generator_voltage", "unit": "V"},
+              {"signal": "engine_4.generator_frequency", "key": "generator_frequency", "precision": 2, "unit": "Hz"},
+              {"signal": "engine_4.generator_power_factor", "key": "generator_power_factor", "precision": 2, "unit": ""},
+              {"signal": "engine_4.generator_current", "key": "generator_current", "unit": "A"}
             ]
           },
           {
             "key": "cooling_water_system",
             "title": "C.W SYSTEM",
             "metrics": [
-              {"signal": "engine_4.jacket_water_pressure", "key": "jacket_water_pressure", "label": "J.W Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_4.cooler_water_pressure", "key": "cooler_water_pressure", "label": "Cooler Water Pressure", "precision": 1, "unit": "MPa"},
-              {"signal": "engine_4.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "label": "J.W Inlet Temp", "unit": "°C"},
-              {"signal": "engine_4.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "label": "J.W Outlet Temp", "unit": "°C"},
-              {"signal": "engine_4.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "label": "Cooler Water Inlet Temp", "unit": "°C"},
-              {"signal": "engine_4.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "label": "Cooler Water Outlet Temp", "unit": "°C"},
-              {"signal": "engine_4.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "label": "CW Before LO Cooler Temp", "unit": "°C"}
+              {"signal": "engine_4.jacket_water_pressure", "key": "jacket_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_4.cooler_water_pressure", "key": "cooler_water_pressure", "precision": 1, "unit": "MPa"},
+              {"signal": "engine_4.jacket_water_inlet_temp", "key": "jacket_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_4.jacket_water_outlet_temp", "key": "jacket_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_4.cooler_water_inlet_temp", "key": "cooler_water_inlet_temp", "unit": "°C"},
+              {"signal": "engine_4.cooler_water_outlet_temp", "key": "cooler_water_outlet_temp", "unit": "°C"},
+              {"signal": "engine_4.cw_before_lo_cooler_temp", "key": "cw_before_lo_cooler_temp", "unit": "°C"}
             ]
           }
         ]
@@ -744,343 +744,186 @@
         "key": "engine_1",
         "title": "Engine 1",
         "bits": [
-          {"signal": "alarm.engine_1_signal_1", "key": "engine_1_signal_1", "label": "Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_32", "key": "engine_1_signal_32", "label": "Mechanical Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_2", "key": "engine_1_signal_2", "label": "Start Failure", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_36", "key": "engine_1_signal_36", "label": "Low Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_35", "key": "engine_1_signal_35", "label": "Rated Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_37", "key": "engine_1_signal_37", "label": "Start Solenoid Valve", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_41", "key": "engine_1_signal_41", "label": "Governor Handle Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_42", "key": "engine_1_signal_42", "label": "Turning Handle Out Position Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_1_signal_4", "key": "engine_1_signal_4", "label": "Oil Mist Detector Major Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_11", "key": "engine_1_signal_11", "label": "Oil Mist Detector Minor Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_12", "key": "engine_1_signal_12", "label": "Oil Mist Detector System Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_13", "key": "engine_1_signal_13", "label": "Engine LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_5", "key": "engine_1_signal_5", "label": "Engine LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_16", "key": "engine_1_signal_16", "label": "T/C LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_7", "key": "engine_1_signal_7", "label": "T/C LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_14", "key": "engine_1_signal_14", "label": "LO Priming Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_19", "key": "engine_1_signal_19", "label": "LO Temp Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_20", "key": "engine_1_signal_20", "label": "LO Sump Tank Level Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_22", "key": "engine_1_signal_22", "label": "LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_10", "key": "engine_1_signal_10", "label": "T/C LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_1_signal_31", "key": "engine_1_signal_31", "label": "FO Pressure Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_1_signal_23", "key": "engine_1_signal_23", "label": "FO Leak Tank Level Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_1_signal_38", "key": "engine_1_signal_38", "label": "Fuel Shutdown Device", "category": "fuel_system"},
-          {"signal": "alarm.engine_1_signal_39", "key": "engine_1_signal_39", "label": "Fuel Control Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_1_signal_40", "key": "engine_1_signal_40", "label": "Fuel Cutoff Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_1_signal_44", "key": "engine_1_signal_44", "label": "Changeover Valve Limit Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_1_signal_9", "key": "engine_1_signal_9", "label": "J.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_17", "key": "engine_1_signal_17", "label": "J.W Temp Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_6", "key": "engine_1_signal_6", "label": "J.W Temp Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_21", "key": "engine_1_signal_21", "label": "J.W Pressure Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_8", "key": "engine_1_signal_8", "label": "J.W Pressure Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_15", "key": "engine_1_signal_15", "label": "C.W Pressure Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_18", "key": "engine_1_signal_18", "label": "C.W Temp Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_24", "key": "engine_1_signal_24", "label": "C.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_25", "key": "engine_1_signal_25", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_26", "key": "engine_1_signal_26", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_27", "key": "engine_1_signal_27", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_28", "key": "engine_1_signal_28", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_1_signal_43", "key": "engine_1_signal_43", "label": "T/C Gas Outlet Temp Switch (1st)", "category": "exhaust_system"},
-          {"signal": "alarm.engine_1_signal_3", "key": "engine_1_signal_3", "label": "T/C Gas Outlet Temp Switch (2nd)", "category": "exhaust_system"}
+          {"signal": "alarm.engine_1_signal_1", "key": "engine_1_signal_1", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_32", "key": "engine_1_signal_32", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_2", "key": "engine_1_signal_2", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_36", "key": "engine_1_signal_36", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_35", "key": "engine_1_signal_35", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_37", "key": "engine_1_signal_37", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_41", "key": "engine_1_signal_41", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_42", "key": "engine_1_signal_42", "category": "machine_status"},
+          {"signal": "alarm.engine_1_signal_4", "key": "engine_1_signal_4", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_11", "key": "engine_1_signal_11", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_12", "key": "engine_1_signal_12", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_13", "key": "engine_1_signal_13", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_5", "key": "engine_1_signal_5", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_16", "key": "engine_1_signal_16", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_7", "key": "engine_1_signal_7", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_14", "key": "engine_1_signal_14", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_19", "key": "engine_1_signal_19", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_20", "key": "engine_1_signal_20", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_22", "key": "engine_1_signal_22", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_10", "key": "engine_1_signal_10", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_1_signal_31", "key": "engine_1_signal_31", "category": "fuel_system"},
+          {"signal": "alarm.engine_1_signal_23", "key": "engine_1_signal_23", "category": "fuel_system"},
+          {"signal": "alarm.engine_1_signal_38", "key": "engine_1_signal_38", "category": "fuel_system"},
+          {"signal": "alarm.engine_1_signal_39", "key": "engine_1_signal_39", "category": "fuel_system"},
+          {"signal": "alarm.engine_1_signal_40", "key": "engine_1_signal_40", "category": "fuel_system"},
+          {"signal": "alarm.engine_1_signal_44", "key": "engine_1_signal_44", "category": "fuel_system"},
+          {"signal": "alarm.engine_1_signal_9", "key": "engine_1_signal_9", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_17", "key": "engine_1_signal_17", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_6", "key": "engine_1_signal_6", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_21", "key": "engine_1_signal_21", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_8", "key": "engine_1_signal_8", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_15", "key": "engine_1_signal_15", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_18", "key": "engine_1_signal_18", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_24", "key": "engine_1_signal_24", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_25", "key": "engine_1_signal_25", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_26", "key": "engine_1_signal_26", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_27", "key": "engine_1_signal_27", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_28", "key": "engine_1_signal_28", "category": "cooling_water"},
+          {"signal": "alarm.engine_1_signal_43", "key": "engine_1_signal_43", "category": "exhaust_system"},
+          {"signal": "alarm.engine_1_signal_3", "key": "engine_1_signal_3", "category": "exhaust_system"}
         ]
       },
       {
         "key": "engine_2",
         "title": "Engine 2",
         "bits": [
-          {"signal": "alarm.engine_2_signal_1", "key": "engine_2_signal_1", "label": "Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_32", "key": "engine_2_signal_32", "label": "Mechanical Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_2", "key": "engine_2_signal_2", "label": "Start Failure", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_36", "key": "engine_2_signal_36", "label": "Low Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_35", "key": "engine_2_signal_35", "label": "Rated Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_37", "key": "engine_2_signal_37", "label": "Start Solenoid Valve", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_41", "key": "engine_2_signal_41", "label": "Governor Handle Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_42", "key": "engine_2_signal_42", "label": "Turning Handle Out Position Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_2_signal_4", "key": "engine_2_signal_4", "label": "Oil Mist Detector Major Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_11", "key": "engine_2_signal_11", "label": "Oil Mist Detector Minor Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_12", "key": "engine_2_signal_12", "label": "Oil Mist Detector System Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_13", "key": "engine_2_signal_13", "label": "Engine LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_5", "key": "engine_2_signal_5", "label": "Engine LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_16", "key": "engine_2_signal_16", "label": "T/C LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_7", "key": "engine_2_signal_7", "label": "T/C LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_14", "key": "engine_2_signal_14", "label": "LO Priming Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_19", "key": "engine_2_signal_19", "label": "LO Temp Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_20", "key": "engine_2_signal_20", "label": "LO Sump Tank Level Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_22", "key": "engine_2_signal_22", "label": "LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_10", "key": "engine_2_signal_10", "label": "T/C LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_2_signal_31", "key": "engine_2_signal_31", "label": "FO Pressure Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_2_signal_23", "key": "engine_2_signal_23", "label": "FO Leak Tank Level Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_2_signal_38", "key": "engine_2_signal_38", "label": "Fuel Shutdown Device", "category": "fuel_system"},
-          {"signal": "alarm.engine_2_signal_39", "key": "engine_2_signal_39", "label": "Fuel Control Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_2_signal_40", "key": "engine_2_signal_40", "label": "Fuel Cutoff Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_2_signal_44", "key": "engine_2_signal_44", "label": "Changeover Valve Limit Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_2_signal_9", "key": "engine_2_signal_9", "label": "J.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_17", "key": "engine_2_signal_17", "label": "J.W Temp Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_6", "key": "engine_2_signal_6", "label": "J.W Temp Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_21", "key": "engine_2_signal_21", "label": "J.W Pressure Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_8", "key": "engine_2_signal_8", "label": "J.W Pressure Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_15", "key": "engine_2_signal_15", "label": "C.W Pressure Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_18", "key": "engine_2_signal_18", "label": "C.W Temp Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_24", "key": "engine_2_signal_24", "label": "C.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_25", "key": "engine_2_signal_25", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_26", "key": "engine_2_signal_26", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_27", "key": "engine_2_signal_27", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_28", "key": "engine_2_signal_28", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_2_signal_43", "key": "engine_2_signal_43", "label": "T/C Gas Outlet Temp Switch (1st)", "category": "exhaust_system"},
-          {"signal": "alarm.engine_2_signal_3", "key": "engine_2_signal_3", "label": "T/C Gas Outlet Temp Switch (2nd)", "category": "exhaust_system"}
+          {"signal": "alarm.engine_2_signal_1", "key": "engine_2_signal_1", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_32", "key": "engine_2_signal_32", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_2", "key": "engine_2_signal_2", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_36", "key": "engine_2_signal_36", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_35", "key": "engine_2_signal_35", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_37", "key": "engine_2_signal_37", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_41", "key": "engine_2_signal_41", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_42", "key": "engine_2_signal_42", "category": "machine_status"},
+          {"signal": "alarm.engine_2_signal_4", "key": "engine_2_signal_4", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_11", "key": "engine_2_signal_11", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_12", "key": "engine_2_signal_12", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_13", "key": "engine_2_signal_13", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_5", "key": "engine_2_signal_5", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_16", "key": "engine_2_signal_16", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_7", "key": "engine_2_signal_7", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_14", "key": "engine_2_signal_14", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_19", "key": "engine_2_signal_19", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_20", "key": "engine_2_signal_20", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_22", "key": "engine_2_signal_22", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_10", "key": "engine_2_signal_10", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_2_signal_31", "key": "engine_2_signal_31", "category": "fuel_system"},
+          {"signal": "alarm.engine_2_signal_23", "key": "engine_2_signal_23", "category": "fuel_system"},
+          {"signal": "alarm.engine_2_signal_38", "key": "engine_2_signal_38", "category": "fuel_system"},
+          {"signal": "alarm.engine_2_signal_39", "key": "engine_2_signal_39", "category": "fuel_system"},
+          {"signal": "alarm.engine_2_signal_40", "key": "engine_2_signal_40", "category": "fuel_system"},
+          {"signal": "alarm.engine_2_signal_44", "key": "engine_2_signal_44", "category": "fuel_system"},
+          {"signal": "alarm.engine_2_signal_9", "key": "engine_2_signal_9", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_17", "key": "engine_2_signal_17", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_6", "key": "engine_2_signal_6", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_21", "key": "engine_2_signal_21", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_8", "key": "engine_2_signal_8", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_15", "key": "engine_2_signal_15", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_18", "key": "engine_2_signal_18", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_24", "key": "engine_2_signal_24", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_25", "key": "engine_2_signal_25", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_26", "key": "engine_2_signal_26", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_27", "key": "engine_2_signal_27", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_28", "key": "engine_2_signal_28", "category": "cooling_water"},
+          {"signal": "alarm.engine_2_signal_43", "key": "engine_2_signal_43", "category": "exhaust_system"},
+          {"signal": "alarm.engine_2_signal_3", "key": "engine_2_signal_3", "category": "exhaust_system"}
         ]
       },
       {
         "key": "engine_3",
         "title": "Engine 3",
         "bits": [
-          {"signal": "alarm.engine_3_signal_1", "key": "engine_3_signal_1", "label": "Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_32", "key": "engine_3_signal_32", "label": "Mechanical Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_2", "key": "engine_3_signal_2", "label": "Start Failure", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_36", "key": "engine_3_signal_36", "label": "Low Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_35", "key": "engine_3_signal_35", "label": "Rated Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_37", "key": "engine_3_signal_37", "label": "Start Solenoid Valve", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_41", "key": "engine_3_signal_41", "label": "Governor Handle Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_42", "key": "engine_3_signal_42", "label": "Turning Handle Out Position Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_3_signal_4", "key": "engine_3_signal_4", "label": "Oil Mist Detector Major Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_11", "key": "engine_3_signal_11", "label": "Oil Mist Detector Minor Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_12", "key": "engine_3_signal_12", "label": "Oil Mist Detector System Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_13", "key": "engine_3_signal_13", "label": "Engine LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_5", "key": "engine_3_signal_5", "label": "Engine LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_16", "key": "engine_3_signal_16", "label": "T/C LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_7", "key": "engine_3_signal_7", "label": "T/C LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_14", "key": "engine_3_signal_14", "label": "LO Priming Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_19", "key": "engine_3_signal_19", "label": "LO Temp Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_20", "key": "engine_3_signal_20", "label": "LO Sump Tank Level Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_22", "key": "engine_3_signal_22", "label": "LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_10", "key": "engine_3_signal_10", "label": "T/C LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_3_signal_31", "key": "engine_3_signal_31", "label": "FO Pressure Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_3_signal_23", "key": "engine_3_signal_23", "label": "FO Leak Tank Level Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_3_signal_38", "key": "engine_3_signal_38", "label": "Fuel Shutdown Device", "category": "fuel_system"},
-          {"signal": "alarm.engine_3_signal_39", "key": "engine_3_signal_39", "label": "Fuel Control Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_3_signal_40", "key": "engine_3_signal_40", "label": "Fuel Cutoff Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_3_signal_44", "key": "engine_3_signal_44", "label": "Changeover Valve Limit Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_3_signal_9", "key": "engine_3_signal_9", "label": "J.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_17", "key": "engine_3_signal_17", "label": "J.W Temp Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_6", "key": "engine_3_signal_6", "label": "J.W Temp Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_21", "key": "engine_3_signal_21", "label": "J.W Pressure Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_8", "key": "engine_3_signal_8", "label": "J.W Pressure Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_15", "key": "engine_3_signal_15", "label": "C.W Pressure Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_18", "key": "engine_3_signal_18", "label": "C.W Temp Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_24", "key": "engine_3_signal_24", "label": "C.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_25", "key": "engine_3_signal_25", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_26", "key": "engine_3_signal_26", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_27", "key": "engine_3_signal_27", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_28", "key": "engine_3_signal_28", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_3_signal_43", "key": "engine_3_signal_43", "label": "T/C Gas Outlet Temp Switch (1st)", "category": "exhaust_system"},
-          {"signal": "alarm.engine_3_signal_3", "key": "engine_3_signal_3", "label": "T/C Gas Outlet Temp Switch (2nd)", "category": "exhaust_system"}
+          {"signal": "alarm.engine_3_signal_1", "key": "engine_3_signal_1", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_32", "key": "engine_3_signal_32", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_2", "key": "engine_3_signal_2", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_36", "key": "engine_3_signal_36", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_35", "key": "engine_3_signal_35", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_37", "key": "engine_3_signal_37", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_41", "key": "engine_3_signal_41", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_42", "key": "engine_3_signal_42", "category": "machine_status"},
+          {"signal": "alarm.engine_3_signal_4", "key": "engine_3_signal_4", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_11", "key": "engine_3_signal_11", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_12", "key": "engine_3_signal_12", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_13", "key": "engine_3_signal_13", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_5", "key": "engine_3_signal_5", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_16", "key": "engine_3_signal_16", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_7", "key": "engine_3_signal_7", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_14", "key": "engine_3_signal_14", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_19", "key": "engine_3_signal_19", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_20", "key": "engine_3_signal_20", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_22", "key": "engine_3_signal_22", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_10", "key": "engine_3_signal_10", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_3_signal_31", "key": "engine_3_signal_31", "category": "fuel_system"},
+          {"signal": "alarm.engine_3_signal_23", "key": "engine_3_signal_23", "category": "fuel_system"},
+          {"signal": "alarm.engine_3_signal_38", "key": "engine_3_signal_38", "category": "fuel_system"},
+          {"signal": "alarm.engine_3_signal_39", "key": "engine_3_signal_39", "category": "fuel_system"},
+          {"signal": "alarm.engine_3_signal_40", "key": "engine_3_signal_40", "category": "fuel_system"},
+          {"signal": "alarm.engine_3_signal_44", "key": "engine_3_signal_44", "category": "fuel_system"},
+          {"signal": "alarm.engine_3_signal_9", "key": "engine_3_signal_9", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_17", "key": "engine_3_signal_17", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_6", "key": "engine_3_signal_6", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_21", "key": "engine_3_signal_21", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_8", "key": "engine_3_signal_8", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_15", "key": "engine_3_signal_15", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_18", "key": "engine_3_signal_18", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_24", "key": "engine_3_signal_24", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_25", "key": "engine_3_signal_25", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_26", "key": "engine_3_signal_26", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_27", "key": "engine_3_signal_27", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_28", "key": "engine_3_signal_28", "category": "cooling_water"},
+          {"signal": "alarm.engine_3_signal_43", "key": "engine_3_signal_43", "category": "exhaust_system"},
+          {"signal": "alarm.engine_3_signal_3", "key": "engine_3_signal_3", "category": "exhaust_system"}
         ]
       },
       {
         "key": "engine_4",
         "title": "Engine 4",
         "bits": [
-          {"signal": "alarm.engine_4_signal_1", "key": "engine_4_signal_1", "label": "Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_32", "key": "engine_4_signal_32", "label": "Mechanical Overspeed", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_2", "key": "engine_4_signal_2", "label": "Start Failure", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_36", "key": "engine_4_signal_36", "label": "Low Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_35", "key": "engine_4_signal_35", "label": "Rated Speed", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_37", "key": "engine_4_signal_37", "label": "Start Solenoid Valve", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_41", "key": "engine_4_signal_41", "label": "Governor Handle Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_42", "key": "engine_4_signal_42", "label": "Turning Handle Out Position Switch", "category": "machine_status"},
-          {"signal": "alarm.engine_4_signal_4", "key": "engine_4_signal_4", "label": "Oil Mist Detector Major Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_10", "key": "engine_4_signal_10", "label": "Oil Mist Detector Minor Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_11", "key": "engine_4_signal_11", "label": "Oil Mist Detector System Fault", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_12", "key": "engine_4_signal_12", "label": "Engine LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_5", "key": "engine_4_signal_5", "label": "Engine LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_15", "key": "engine_4_signal_15", "label": "T/C LO Pressure Switch (1st)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_7", "key": "engine_4_signal_7", "label": "T/C LO Pressure Switch (2nd)", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_13", "key": "engine_4_signal_13", "label": "LO Priming Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_18", "key": "engine_4_signal_18", "label": "LO Temp Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_19", "key": "engine_4_signal_19", "label": "LO Sump Tank Level Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_21", "key": "engine_4_signal_21", "label": "LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_22", "key": "engine_4_signal_22", "label": "T/C LO Filter Differential Pressure Switch", "category": "lubrication_oil"},
-          {"signal": "alarm.engine_4_signal_31", "key": "engine_4_signal_31", "label": "FO Pressure Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_4_signal_23", "key": "engine_4_signal_23", "label": "FO Leak Tank Level Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_4_signal_38", "key": "engine_4_signal_38", "label": "Fuel Shutdown Device", "category": "fuel_system"},
-          {"signal": "alarm.engine_4_signal_39", "key": "engine_4_signal_39", "label": "Fuel Control Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_4_signal_40", "key": "engine_4_signal_40", "label": "Fuel Cutoff Piston Solenoid Valve", "category": "fuel_system"},
-          {"signal": "alarm.engine_4_signal_44", "key": "engine_4_signal_44", "label": "Changeover Valve Limit Switch", "category": "fuel_system"},
-          {"signal": "alarm.engine_4_signal_9", "key": "engine_4_signal_9", "label": "J.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_16", "key": "engine_4_signal_16", "label": "J.W Temp Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_6", "key": "engine_4_signal_6", "label": "J.W Temp Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_20", "key": "engine_4_signal_20", "label": "J.W Pressure Switch (1st)", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_8", "key": "engine_4_signal_8", "label": "J.W Pressure Switch (2nd)", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_14", "key": "engine_4_signal_14", "label": "C.W Pressure Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_17", "key": "engine_4_signal_17", "label": "C.W Temp Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_24", "key": "engine_4_signal_24", "label": "C.W Flow", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_25", "key": "engine_4_signal_25", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_26", "key": "engine_4_signal_26", "label": "C.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_27", "key": "engine_4_signal_27", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_28", "key": "engine_4_signal_28", "label": "J.W Expansion Tank Level Switch", "category": "cooling_water"},
-          {"signal": "alarm.engine_4_signal_43", "key": "engine_4_signal_43", "label": "T/C Gas Outlet Temp Switch (1st)", "category": "exhaust_system"},
-          {"signal": "alarm.engine_4_signal_3", "key": "engine_4_signal_3", "label": "T/C Gas Outlet Temp Switch (2nd)", "category": "exhaust_system"}
+          {"signal": "alarm.engine_4_signal_1", "key": "engine_4_signal_1", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_32", "key": "engine_4_signal_32", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_2", "key": "engine_4_signal_2", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_36", "key": "engine_4_signal_36", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_35", "key": "engine_4_signal_35", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_37", "key": "engine_4_signal_37", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_41", "key": "engine_4_signal_41", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_42", "key": "engine_4_signal_42", "category": "machine_status"},
+          {"signal": "alarm.engine_4_signal_4", "key": "engine_4_signal_4", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_10", "key": "engine_4_signal_10", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_11", "key": "engine_4_signal_11", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_12", "key": "engine_4_signal_12", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_5", "key": "engine_4_signal_5", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_15", "key": "engine_4_signal_15", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_7", "key": "engine_4_signal_7", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_13", "key": "engine_4_signal_13", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_18", "key": "engine_4_signal_18", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_19", "key": "engine_4_signal_19", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_21", "key": "engine_4_signal_21", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_22", "key": "engine_4_signal_22", "category": "lubrication_oil"},
+          {"signal": "alarm.engine_4_signal_31", "key": "engine_4_signal_31", "category": "fuel_system"},
+          {"signal": "alarm.engine_4_signal_23", "key": "engine_4_signal_23", "category": "fuel_system"},
+          {"signal": "alarm.engine_4_signal_38", "key": "engine_4_signal_38", "category": "fuel_system"},
+          {"signal": "alarm.engine_4_signal_39", "key": "engine_4_signal_39", "category": "fuel_system"},
+          {"signal": "alarm.engine_4_signal_40", "key": "engine_4_signal_40", "category": "fuel_system"},
+          {"signal": "alarm.engine_4_signal_44", "key": "engine_4_signal_44", "category": "fuel_system"},
+          {"signal": "alarm.engine_4_signal_9", "key": "engine_4_signal_9", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_16", "key": "engine_4_signal_16", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_6", "key": "engine_4_signal_6", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_20", "key": "engine_4_signal_20", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_8", "key": "engine_4_signal_8", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_14", "key": "engine_4_signal_14", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_17", "key": "engine_4_signal_17", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_24", "key": "engine_4_signal_24", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_25", "key": "engine_4_signal_25", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_26", "key": "engine_4_signal_26", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_27", "key": "engine_4_signal_27", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_28", "key": "engine_4_signal_28", "category": "cooling_water"},
+          {"signal": "alarm.engine_4_signal_43", "key": "engine_4_signal_43", "category": "exhaust_system"},
+          {"signal": "alarm.engine_4_signal_3", "key": "engine_4_signal_3", "category": "exhaust_system"}
         ]
       }
-    ]
-  },
-  "device_status_1": {
-    "indicators": [
-      {"signal": "devices.engine_1_turning_motor_abnormal_trip", "key": "device_status_1_indicator_01", "svg_id": "device_status_1_indicator_01", "label": "Engine 1 Turning Motor Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_turning_motor_fwd_running", "key": "device_status_1_indicator_02", "svg_id": "device_status_1_indicator_02", "label": "Engine 1 Turning Motor FWD Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_turning_motor_rev_running", "key": "device_status_1_indicator_03", "svg_id": "device_status_1_indicator_03", "label": "Engine 1 Turning Motor Rev Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_turning_motor_remote_mode", "key": "device_status_1_indicator_04", "svg_id": "device_status_1_indicator_04", "label": "Engine 1 Turning Motor Remote Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_lo_priming_pump_abnormal_trip", "key": "device_status_1_indicator_05", "svg_id": "device_status_1_indicator_05", "label": "Engine 1 LO Priming Pump Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_lo_priming_pump_running", "key": "device_status_1_indicator_06", "svg_id": "device_status_1_indicator_06", "label": "Engine 1 LO Priming Pump Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_lo_priming_pump_auto_mode", "key": "device_status_1_indicator_07", "svg_id": "device_status_1_indicator_07", "label": "Engine 1 LO Priming Pump Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_lo_priming_pump_auto_start", "key": "device_status_1_indicator_08", "svg_id": "device_status_1_indicator_08", "label": "Engine 1 LO Priming Pump Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_lo_priming_pump_auto_stop", "key": "device_status_1_indicator_09", "svg_id": "device_status_1_indicator_09", "label": "Engine 1 LO Priming Pump Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_do_ho_inlet_changeover_valve_energized", "key": "device_status_1_indicator_10", "svg_id": "device_status_1_indicator_10", "label": "Engine 1 DO/HO Inlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_do_ho_outlet_changeover_valve_energized", "key": "device_status_1_indicator_11", "svg_id": "device_status_1_indicator_11", "label": "Engine 1 DO/HO Outlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_alternator_space_heater_abnormal_trip", "key": "device_status_1_indicator_12", "svg_id": "device_status_1_indicator_12", "label": "Engine 1 Alternator Space Heater Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_alternator_space_heater_running", "key": "device_status_1_indicator_13", "svg_id": "device_status_1_indicator_13", "label": "Engine 1 Alternator Space Heater Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_alternator_space_heater_auto_mode", "key": "device_status_1_indicator_14", "svg_id": "device_status_1_indicator_14", "label": "Engine 1 Alternator Space Heater Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_alternator_space_heater_auto_start", "key": "device_status_1_indicator_15", "svg_id": "device_status_1_indicator_15", "label": "Engine 1 Alternator Space Heater Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_1_alternator_space_heater_auto_stop", "key": "device_status_1_indicator_16", "svg_id": "device_status_1_indicator_16", "label": "Engine 1 Alternator Space Heater Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_turning_motor_abnormal_trip", "key": "device_status_1_indicator_17", "svg_id": "device_status_1_indicator_17", "label": "Engine 2 Turning Motor Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_turning_motor_fwd_running", "key": "device_status_1_indicator_18", "svg_id": "device_status_1_indicator_18", "label": "Engine 2 Turning Motor FWD Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_turning_motor_rev_running", "key": "device_status_1_indicator_19", "svg_id": "device_status_1_indicator_19", "label": "Engine 2 Turning Motor Rev Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_turning_motor_remote_mode", "key": "device_status_1_indicator_20", "svg_id": "device_status_1_indicator_20", "label": "Engine 2 Turning Motor Remote Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_lo_priming_pump_abnormal_trip", "key": "device_status_1_indicator_21", "svg_id": "device_status_1_indicator_21", "label": "Engine 2 LO Priming Pump Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_lo_priming_pump_running", "key": "device_status_1_indicator_22", "svg_id": "device_status_1_indicator_22", "label": "Engine 2 LO Priming Pump Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_lo_priming_pump_auto_mode", "key": "device_status_1_indicator_23", "svg_id": "device_status_1_indicator_23", "label": "Engine 2 LO Priming Pump Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_lo_priming_pump_auto_start", "key": "device_status_1_indicator_24", "svg_id": "device_status_1_indicator_24", "label": "Engine 2 LO Priming Pump Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_lo_priming_pump_auto_stop", "key": "device_status_1_indicator_25", "svg_id": "device_status_1_indicator_25", "label": "Engine 2 LO Priming Pump Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_do_ho_inlet_changeover_valve_energized", "key": "device_status_1_indicator_26", "svg_id": "device_status_1_indicator_26", "label": "Engine 2 DO/HO Inlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_do_ho_outlet_changeover_valve_energized", "key": "device_status_1_indicator_27", "svg_id": "device_status_1_indicator_27", "label": "Engine 2 DO/HO Outlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_alternator_space_heater_abnormal_trip", "key": "device_status_1_indicator_28", "svg_id": "device_status_1_indicator_28", "label": "Engine 2 Alternator Space Heater Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_alternator_space_heater_running", "key": "device_status_1_indicator_29", "svg_id": "device_status_1_indicator_29", "label": "Engine 2 Alternator Space Heater Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_alternator_space_heater_auto_mode", "key": "device_status_1_indicator_30", "svg_id": "device_status_1_indicator_30", "label": "Engine 2 Alternator Space Heater Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_alternator_space_heater_auto_start", "key": "device_status_1_indicator_31", "svg_id": "device_status_1_indicator_31", "label": "Engine 2 Alternator Space Heater Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_2_alternator_space_heater_auto_stop", "key": "device_status_1_indicator_32", "svg_id": "device_status_1_indicator_32", "label": "Engine 2 Alternator Space Heater Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_turning_motor_abnormal_trip", "key": "device_status_1_indicator_33", "svg_id": "device_status_1_indicator_33", "label": "Engine 3 Turning Motor Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_turning_motor_fwd_running", "key": "device_status_1_indicator_34", "svg_id": "device_status_1_indicator_34", "label": "Engine 3 Turning Motor FWD Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_turning_motor_rev_running", "key": "device_status_1_indicator_35", "svg_id": "device_status_1_indicator_35", "label": "Engine 3 Turning Motor Rev Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_turning_motor_remote_mode", "key": "device_status_1_indicator_36", "svg_id": "device_status_1_indicator_36", "label": "Engine 3 Turning Motor Remote Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_lo_priming_pump_abnormal_trip", "key": "device_status_1_indicator_37", "svg_id": "device_status_1_indicator_37", "label": "Engine 3 LO Priming Pump Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_lo_priming_pump_running", "key": "device_status_1_indicator_38", "svg_id": "device_status_1_indicator_38", "label": "Engine 3 LO Priming Pump Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_lo_priming_pump_auto_mode", "key": "device_status_1_indicator_39", "svg_id": "device_status_1_indicator_39", "label": "Engine 3 LO Priming Pump Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_lo_priming_pump_auto_start", "key": "device_status_1_indicator_40", "svg_id": "device_status_1_indicator_40", "label": "Engine 3 LO Priming Pump Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_lo_priming_pump_auto_stop", "key": "device_status_1_indicator_41", "svg_id": "device_status_1_indicator_41", "label": "Engine 3 LO Priming Pump Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_do_ho_inlet_changeover_valve_energized", "key": "device_status_1_indicator_42", "svg_id": "device_status_1_indicator_42", "label": "Engine 3 DO/HO Inlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_do_ho_outlet_changeover_valve_energized", "key": "device_status_1_indicator_43", "svg_id": "device_status_1_indicator_43", "label": "Engine 3 DO/HO Outlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_alternator_space_heater_abnormal_trip", "key": "device_status_1_indicator_44", "svg_id": "device_status_1_indicator_44", "label": "Engine 3 Alternator Space Heater Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_alternator_space_heater_running", "key": "device_status_1_indicator_45", "svg_id": "device_status_1_indicator_45", "label": "Engine 3 Alternator Space Heater Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_alternator_space_heater_auto_mode", "key": "device_status_1_indicator_46", "svg_id": "device_status_1_indicator_46", "label": "Engine 3 Alternator Space Heater Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_alternator_space_heater_auto_start", "key": "device_status_1_indicator_47", "svg_id": "device_status_1_indicator_47", "label": "Engine 3 Alternator Space Heater Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_3_alternator_space_heater_auto_stop", "key": "device_status_1_indicator_48", "svg_id": "device_status_1_indicator_48", "label": "Engine 3 Alternator Space Heater Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_turning_motor_abnormal_trip", "key": "device_status_1_indicator_49", "svg_id": "device_status_1_indicator_49", "label": "Engine 4 Turning Motor Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_turning_motor_fwd_running", "key": "device_status_1_indicator_50", "svg_id": "device_status_1_indicator_50", "label": "Engine 4 Turning Motor FWD Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_turning_motor_rev_running", "key": "device_status_1_indicator_51", "svg_id": "device_status_1_indicator_51", "label": "Engine 4 Turning Motor Rev Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_turning_motor_remote_mode", "key": "device_status_1_indicator_52", "svg_id": "device_status_1_indicator_52", "label": "Engine 4 Turning Motor Remote Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_lo_priming_pump_abnormal_trip", "key": "device_status_1_indicator_53", "svg_id": "device_status_1_indicator_53", "label": "Engine 4 LO Priming Pump Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_lo_priming_pump_running", "key": "device_status_1_indicator_54", "svg_id": "device_status_1_indicator_54", "label": "Engine 4 LO Priming Pump Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_lo_priming_pump_auto_mode", "key": "device_status_1_indicator_55", "svg_id": "device_status_1_indicator_55", "label": "Engine 4 LO Priming Pump Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_lo_priming_pump_auto_start", "key": "device_status_1_indicator_56", "svg_id": "device_status_1_indicator_56", "label": "Engine 4 LO Priming Pump Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_lo_priming_pump_auto_stop", "key": "device_status_1_indicator_57", "svg_id": "device_status_1_indicator_57", "label": "Engine 4 LO Priming Pump Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_do_ho_inlet_changeover_valve_energized", "key": "device_status_1_indicator_58", "svg_id": "device_status_1_indicator_58", "label": "Engine 4 DO/HO Inlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_do_ho_outlet_changeover_valve_energized", "key": "device_status_1_indicator_59", "svg_id": "device_status_1_indicator_59", "label": "Engine 4 DO/HO Outlet Changeover Valve Energized", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_alternator_space_heater_abnormal_trip", "key": "device_status_1_indicator_60", "svg_id": "device_status_1_indicator_60", "label": "Engine 4 Alternator Space Heater Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_alternator_space_heater_running", "key": "device_status_1_indicator_61", "svg_id": "device_status_1_indicator_61", "label": "Engine 4 Alternator Space Heater Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_alternator_space_heater_auto_mode", "key": "device_status_1_indicator_62", "svg_id": "device_status_1_indicator_62", "label": "Engine 4 Alternator Space Heater Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_alternator_space_heater_auto_start", "key": "device_status_1_indicator_63", "svg_id": "device_status_1_indicator_63", "label": "Engine 4 Alternator Space Heater Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.engine_4_alternator_space_heater_auto_stop", "key": "device_status_1_indicator_64", "svg_id": "device_status_1_indicator_64", "label": "Engine 4 Alternator Space Heater Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_1_abnormal_trip", "key": "device_status_1_indicator_65", "svg_id": "device_status_1_indicator_65", "label": "Air Compressor 1 Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_1_running", "key": "device_status_1_indicator_66", "svg_id": "device_status_1_indicator_66", "label": "Air Compressor 1 Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_1_auto_mode", "key": "device_status_1_indicator_67", "svg_id": "device_status_1_indicator_67", "label": "Air Compressor 1 Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_1_auto_start", "key": "device_status_1_indicator_68", "svg_id": "device_status_1_indicator_68", "label": "Air Compressor 1 Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_1_auto_stop", "key": "device_status_1_indicator_69", "svg_id": "device_status_1_indicator_69", "label": "Air Compressor 1 Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_2_abnormal_trip", "key": "device_status_1_indicator_70", "svg_id": "device_status_1_indicator_70", "label": "Air Compressor 2 Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_2_running", "key": "device_status_1_indicator_71", "svg_id": "device_status_1_indicator_71", "label": "Air Compressor 2 Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_2_auto_mode", "key": "device_status_1_indicator_72", "svg_id": "device_status_1_indicator_72", "label": "Air Compressor 2 Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_2_auto_start", "key": "device_status_1_indicator_73", "svg_id": "device_status_1_indicator_73", "label": "Air Compressor 2 Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.air_compressor_2_auto_stop", "key": "device_status_1_indicator_74", "svg_id": "device_status_1_indicator_74", "label": "Air Compressor 2 Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.inline_heater_abnormal_trip", "key": "device_status_1_indicator_75", "svg_id": "device_status_1_indicator_75", "label": "Inline Heater Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.inline_heater_running", "key": "device_status_1_indicator_76", "svg_id": "device_status_1_indicator_76", "label": "Inline Heater Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.inline_heater_auto_mode", "key": "device_status_1_indicator_77", "svg_id": "device_status_1_indicator_77", "label": "Inline Heater Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.inline_heater_auto_start", "key": "device_status_1_indicator_78", "svg_id": "device_status_1_indicator_78", "label": "Inline Heater Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.inline_heater_auto_stop", "key": "device_status_1_indicator_79", "svg_id": "device_status_1_indicator_79", "label": "Inline Heater Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"}
-    ]
-  },
-  "device_status_2": {
-    "indicators": [
-      {"signal": "devices.no_4_mist_fan_auto_start", "key": "device_status_2_indicator_01", "svg_id": "device_status_2_indicator_01", "label": "No.4 Mist Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_mist_fan_auto_stop", "key": "device_status_2_indicator_02", "svg_id": "device_status_2_indicator_02", "label": "No.4 Mist Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_mist_fan_auto_mode", "key": "device_status_2_indicator_03", "svg_id": "device_status_2_indicator_03", "label": "No.4 Mist Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_mist_fan_running", "key": "device_status_2_indicator_04", "svg_id": "device_status_2_indicator_04", "label": "No.4 Mist Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_mist_fan_abnormal_trip", "key": "device_status_2_indicator_05", "svg_id": "device_status_2_indicator_05", "label": "No.4 Mist Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_mist_fan_auto_start", "key": "device_status_2_indicator_06", "svg_id": "device_status_2_indicator_06", "label": "No.3 Mist Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_mist_fan_auto_stop", "key": "device_status_2_indicator_07", "svg_id": "device_status_2_indicator_07", "label": "No.3 Mist Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_mist_fan_auto_mode", "key": "device_status_2_indicator_08", "svg_id": "device_status_2_indicator_08", "label": "No.3 Mist Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_mist_fan_running", "key": "device_status_2_indicator_09", "svg_id": "device_status_2_indicator_09", "label": "No.3 Mist Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_mist_fan_abnormal_trip", "key": "device_status_2_indicator_10", "svg_id": "device_status_2_indicator_10", "label": "No.3 Mist Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_mist_fan_auto_start", "key": "device_status_2_indicator_11", "svg_id": "device_status_2_indicator_11", "label": "No.2 Mist Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_mist_fan_auto_stop", "key": "device_status_2_indicator_12", "svg_id": "device_status_2_indicator_12", "label": "No.2 Mist Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_mist_fan_running", "key": "device_status_2_indicator_13", "svg_id": "device_status_2_indicator_13", "label": "No.2 Mist Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_mist_fan_auto_mode", "key": "device_status_2_indicator_14", "svg_id": "device_status_2_indicator_14", "label": "No.2 Mist Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_mist_fan_abnormal_trip", "key": "device_status_2_indicator_15", "svg_id": "device_status_2_indicator_15", "label": "No.2 Mist Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_mist_fan_auto_start", "key": "device_status_2_indicator_16", "svg_id": "device_status_2_indicator_16", "label": "No.1 Mist Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_mist_fan_auto_stop", "key": "device_status_2_indicator_17", "svg_id": "device_status_2_indicator_17", "label": "No.1 Mist Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_mist_fan_auto_mode", "key": "device_status_2_indicator_18", "svg_id": "device_status_2_indicator_18", "label": "No.1 Mist Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_mist_fan_running", "key": "device_status_2_indicator_19", "svg_id": "device_status_2_indicator_19", "label": "No.1 Mist Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_mist_fan_abnormal_trip", "key": "device_status_2_indicator_20", "svg_id": "device_status_2_indicator_20", "label": "No.1 Mist Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_outlet_fan_auto_start", "key": "device_status_2_indicator_21", "svg_id": "device_status_2_indicator_21", "label": "No.4 Outlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_outlet_fan_auto_stop", "key": "device_status_2_indicator_22", "svg_id": "device_status_2_indicator_22", "label": "No.4 Outlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_outlet_fan_running", "key": "device_status_2_indicator_23", "svg_id": "device_status_2_indicator_23", "label": "No.4 Outlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_outlet_fan_auto_mode", "key": "device_status_2_indicator_24", "svg_id": "device_status_2_indicator_24", "label": "No.4 Outlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_outlet_fan_abnormal_trip", "key": "device_status_2_indicator_25", "svg_id": "device_status_2_indicator_25", "label": "No.4 Outlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_outlet_fan_auto_start", "key": "device_status_2_indicator_26", "svg_id": "device_status_2_indicator_26", "label": "No.5 Outlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_outlet_fan_auto_stop", "key": "device_status_2_indicator_27", "svg_id": "device_status_2_indicator_27", "label": "No.5 Outlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_outlet_fan_running", "key": "device_status_2_indicator_28", "svg_id": "device_status_2_indicator_28", "label": "No.5 Outlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_outlet_fan_auto_mode", "key": "device_status_2_indicator_29", "svg_id": "device_status_2_indicator_29", "label": "No.5 Outlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_outlet_fan_abnormal_trip", "key": "device_status_2_indicator_30", "svg_id": "device_status_2_indicator_30", "label": "No.5 Outlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_outlet_fan_auto_stop", "key": "device_status_2_indicator_31", "svg_id": "device_status_2_indicator_31", "label": "No.3 Outlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_outlet_fan_auto_start", "key": "device_status_2_indicator_32", "svg_id": "device_status_2_indicator_32", "label": "No.3 Outlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_outlet_fan_auto_mode", "key": "device_status_2_indicator_33", "svg_id": "device_status_2_indicator_33", "label": "No.3 Outlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_outlet_fan_running", "key": "device_status_2_indicator_34", "svg_id": "device_status_2_indicator_34", "label": "No.3 Outlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_outlet_fan_abnormal_trip", "key": "device_status_2_indicator_35", "svg_id": "device_status_2_indicator_35", "label": "No.3 Outlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_outlet_fan_auto_start", "key": "device_status_2_indicator_36", "svg_id": "device_status_2_indicator_36", "label": "No.2 Outlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_outlet_fan_auto_stop", "key": "device_status_2_indicator_37", "svg_id": "device_status_2_indicator_37", "label": "No.2 Outlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_outlet_fan_auto_mode", "key": "device_status_2_indicator_38", "svg_id": "device_status_2_indicator_38", "label": "No.2 Outlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_outlet_fan_running", "key": "device_status_2_indicator_39", "svg_id": "device_status_2_indicator_39", "label": "No.2 Outlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_outlet_fan_abnormal_trip", "key": "device_status_2_indicator_40", "svg_id": "device_status_2_indicator_40", "label": "No.2 Outlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_outlet_fan_auto_stop", "key": "device_status_2_indicator_41", "svg_id": "device_status_2_indicator_41", "label": "No.1 Outlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_outlet_fan_auto_start", "key": "device_status_2_indicator_42", "svg_id": "device_status_2_indicator_42", "label": "No.1 Outlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_outlet_fan_auto_mode", "key": "device_status_2_indicator_43", "svg_id": "device_status_2_indicator_43", "label": "No.1 Outlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_outlet_fan_running", "key": "device_status_2_indicator_44", "svg_id": "device_status_2_indicator_44", "label": "No.1 Outlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_outlet_fan_abnormal_trip", "key": "device_status_2_indicator_45", "svg_id": "device_status_2_indicator_45", "label": "No.1 Outlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_inlet_fan_auto_stop", "key": "device_status_2_indicator_46", "svg_id": "device_status_2_indicator_46", "label": "No.5 Inlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_inlet_fan_auto_start", "key": "device_status_2_indicator_47", "svg_id": "device_status_2_indicator_47", "label": "No.5 Inlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_inlet_fan_auto_mode", "key": "device_status_2_indicator_48", "svg_id": "device_status_2_indicator_48", "label": "No.5 Inlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_inlet_fan_running", "key": "device_status_2_indicator_49", "svg_id": "device_status_2_indicator_49", "label": "No.5 Inlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_5_inlet_fan_abnormal_trip", "key": "device_status_2_indicator_50", "svg_id": "device_status_2_indicator_50", "label": "No.5 Inlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_inlet_fan_auto_stop", "key": "device_status_2_indicator_51", "svg_id": "device_status_2_indicator_51", "label": "No.4 Inlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_inlet_fan_auto_start", "key": "device_status_2_indicator_52", "svg_id": "device_status_2_indicator_52", "label": "No.4 Inlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_inlet_fan_auto_mode", "key": "device_status_2_indicator_53", "svg_id": "device_status_2_indicator_53", "label": "No.4 Inlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_inlet_fan_running", "key": "device_status_2_indicator_54", "svg_id": "device_status_2_indicator_54", "label": "No.4 Inlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_4_inlet_fan_abnormal_trip", "key": "device_status_2_indicator_55", "svg_id": "device_status_2_indicator_55", "label": "No.4 Inlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_inlet_fan_auto_stop", "key": "device_status_2_indicator_56", "svg_id": "device_status_2_indicator_56", "label": "No.3 Inlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_inlet_fan_auto_start", "key": "device_status_2_indicator_57", "svg_id": "device_status_2_indicator_57", "label": "No.3 Inlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_inlet_fan_auto_mode", "key": "device_status_2_indicator_58", "svg_id": "device_status_2_indicator_58", "label": "No.3 Inlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_inlet_fan_running", "key": "device_status_2_indicator_59", "svg_id": "device_status_2_indicator_59", "label": "No.3 Inlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_3_inlet_fan_abnormal_trip", "key": "device_status_2_indicator_60", "svg_id": "device_status_2_indicator_60", "label": "No.3 Inlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_inlet_fan_auto_stop", "key": "device_status_2_indicator_61", "svg_id": "device_status_2_indicator_61", "label": "No.2 Inlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_inlet_fan_auto_start", "key": "device_status_2_indicator_62", "svg_id": "device_status_2_indicator_62", "label": "No.2 Inlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_inlet_fan_auto_mode", "key": "device_status_2_indicator_63", "svg_id": "device_status_2_indicator_63", "label": "No.2 Inlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_inlet_fan_running", "key": "device_status_2_indicator_64", "svg_id": "device_status_2_indicator_64", "label": "No.2 Inlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_2_inlet_fan_abnormal_trip", "key": "device_status_2_indicator_65", "svg_id": "device_status_2_indicator_65", "label": "No.2 Inlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_inlet_fan_auto_stop", "key": "device_status_2_indicator_66", "svg_id": "device_status_2_indicator_66", "label": "No.1 Inlet Fan Auto Stop", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_inlet_fan_auto_start", "key": "device_status_2_indicator_67", "svg_id": "device_status_2_indicator_67", "label": "No.1 Inlet Fan Auto Start", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_inlet_fan_auto_mode", "key": "device_status_2_indicator_68", "svg_id": "device_status_2_indicator_68", "label": "No.1 Inlet Fan Auto Mode", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_inlet_fan_running", "key": "device_status_2_indicator_69", "svg_id": "device_status_2_indicator_69", "label": "No.1 Inlet Fan Running", "on_color": "#22c55e", "off_color": "#D9D9D9"},
-      {"signal": "devices.no_1_inlet_fan_abnormal_trip", "key": "device_status_2_indicator_70", "svg_id": "device_status_2_indicator_70", "label": "No.1 Inlet Fan Abnormal Trip", "on_color": "#ef4444", "off_color": "#D9D9D9"}
     ]
   },
   "pid": {
@@ -1156,6 +999,1173 @@
       {"signal": "devices.engine_3_do_ho_outlet_changeover_valve_energized", "key": "outlet_change_valve_3_signal", "label": "outlet_change_valve_3_signal"},
       {"signal": "devices.engine_4_do_ho_inlet_changeover_valve_energized", "key": "inlet_change_valve_4_signal", "label": "inlet_change_valve_4_signal"},
       {"signal": "devices.engine_4_do_ho_outlet_changeover_valve_energized", "key": "outlet_change_valve_4_signal", "label": "outlet_change_valve_4_signal"}
+    ]
+  },
+  "device_status": {
+    "groups": [
+      {
+        "key": "generators",
+        "title": "Generators",
+        "sections": [
+          {
+            "title": "D/G No.1",
+            "devices": [
+              {
+                "name": "VCB",
+                "states": [
+                  {"signal": "engine_1.vcb_status_open", "role": "stop", "text": "OPEN"},
+                  {"signal": "engine_1.vcb_status_close", "role": "run", "text": "CLOSE"},
+                  {"signal": "engine_1.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                ]
+              },
+              {
+                "name": "Alternator bearing thermal switch",
+                "states": [
+                  {"signal": "engine_1.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
+                  {"signal": "engine_1.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
+                ]
+              },
+              {
+                "name": "Change over valve limit switch",
+                "states": [
+                  {"signal": "alarm.engine_1_signal_44", "role": "switch", "text": "LS1"},
+                  {"signal": "engine_1.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"}
+                ]
+              },
+              {
+                "name": "DO service tank level switch",
+                "states": [
+                  {"signal": "pid.do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                  {"signal": "pid.do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                ]
+              },
+              {
+                "name": "No.1 turning motor",
+                "states": [
+                  {"signal": "devices.engine_1_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                  {"signal": "devices.engine_1_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                  {"signal": "devices.engine_1_turning_motor_rev_running", "role": "run", "text": "REV"},
+                  {"signal": "devices.engine_1_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 LO priming pump",
+                "states": [
+                  {"signal": "devices.engine_1_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_1_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_1_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_1_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_1_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 mist fan",
+                "states": [
+                  {"signal": "devices.no_1_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_mist_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_mist_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_1_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 DO/HO inlet change valve",
+                "states": [
+                  {"signal": "devices.engine_1_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.1 DO/HO out change valve",
+                "states": [
+                  {"signal": "devices.engine_1_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.1 alternator space heater",
+                "states": [
+                  {"signal": "devices.engine_1_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_1_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_1_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_1_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_1_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 HT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_1_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_1_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 LT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_1_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_1_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 LO purifier heater",
+                "states": [
+                  {"signal": "devices.engine_1_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_1_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 LO purifier pump",
+                "states": [
+                  {"signal": "devices.engine_1_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_1_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "D/G No.2",
+            "devices": [
+              {
+                "name": "VCB",
+                "states": [
+                  {"signal": "engine_2.vcb_status_open", "role": "stop", "text": "OPEN"},
+                  {"signal": "engine_2.vcb_status_close", "role": "run", "text": "CLOSE"},
+                  {"signal": "engine_2.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                ]
+              },
+              {
+                "name": "Alternator bearing thermal switch",
+                "states": [
+                  {"signal": "engine_2.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
+                  {"signal": "engine_2.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
+                ]
+              },
+              {
+                "name": "Change over valve limit switch",
+                "states": [
+                  {"signal": "alarm.engine_2_signal_44", "role": "switch", "text": "LS1"},
+                  {"signal": "engine_2.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
+                  {"signal": "engine_2.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
+                  {"signal": "engine_2.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
+                ]
+              },
+              {
+                "name": "DO service tank level switch",
+                "states": [
+                  {"signal": "engine_2.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                  {"signal": "engine_2.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                ]
+              },
+              {
+                "name": "No.2 turning motor",
+                "states": [
+                  {"signal": "devices.engine_2_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                  {"signal": "devices.engine_2_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                  {"signal": "devices.engine_2_turning_motor_rev_running", "role": "run", "text": "REV"},
+                  {"signal": "devices.engine_2_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 LO priming pump",
+                "states": [
+                  {"signal": "devices.engine_2_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_2_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_2_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_2_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_2_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 mist fan",
+                "states": [
+                  {"signal": "devices.no_2_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_mist_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_mist_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_2_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 DO/HO inlet change valve",
+                "states": [
+                  {"signal": "devices.engine_2_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.2 DO/HO out change valve",
+                "states": [
+                  {"signal": "devices.engine_2_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.2 alternator space heater",
+                "states": [
+                  {"signal": "devices.engine_2_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_2_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_2_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_2_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_2_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 HT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_2_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_2_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 LT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_2_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_2_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 LO purifier heater",
+                "states": [
+                  {"signal": "devices.engine_2_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_2_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 LO purifier pump",
+                "states": [
+                  {"signal": "devices.engine_2_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_2_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "D/G No.3",
+            "devices": [
+              {
+                "name": "VCB",
+                "states": [
+                  {"signal": "engine_3.vcb_status_open", "role": "stop", "text": "OPEN"},
+                  {"signal": "engine_3.vcb_status_close", "role": "run", "text": "CLOSE"},
+                  {"signal": "engine_3.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                ]
+              },
+              {
+                "name": "Alternator bearing thermal switch",
+                "states": [
+                  {"signal": "engine_3.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
+                  {"signal": "engine_3.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
+                ]
+              },
+              {
+                "name": "Change over valve limit switch",
+                "states": [
+                  {"signal": "alarm.engine_3_signal_44", "role": "switch", "text": "LS1"},
+                  {"signal": "engine_3.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
+                  {"signal": "engine_3.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
+                  {"signal": "engine_3.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
+                ]
+              },
+              {
+                "name": "DO service tank level switch",
+                "states": [
+                  {"signal": "engine_3.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                  {"signal": "engine_3.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                ]
+              },
+              {
+                "name": "No.3 turning motor",
+                "states": [
+                  {"signal": "devices.engine_3_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                  {"signal": "devices.engine_3_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                  {"signal": "devices.engine_3_turning_motor_rev_running", "role": "run", "text": "REV"},
+                  {"signal": "devices.engine_3_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 LO priming pump",
+                "states": [
+                  {"signal": "devices.engine_3_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_3_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_3_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_3_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_3_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 mist fan",
+                "states": [
+                  {"signal": "devices.no_3_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_3_mist_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_3_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_3_mist_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_3_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 DO/HO inlet change valve",
+                "states": [
+                  {"signal": "devices.engine_3_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.3 DO/HO out change valve",
+                "states": [
+                  {"signal": "devices.engine_3_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.3 alternator space heater",
+                "states": [
+                  {"signal": "devices.engine_3_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_3_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_3_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_3_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_3_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 HT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_3_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_3_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 LT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_3_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_3_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 LO purifier heater",
+                "states": [
+                  {"signal": "devices.engine_3_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_3_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 LO purifier pump",
+                "states": [
+                  {"signal": "devices.engine_3_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_3_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "D/G No.4",
+            "devices": [
+              {
+                "name": "VCB",
+                "states": [
+                  {"signal": "engine_4.vcb_status_open", "role": "stop", "text": "OPEN"},
+                  {"signal": "engine_4.vcb_status_close", "role": "run", "text": "CLOSE"},
+                  {"signal": "engine_4.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                ]
+              },
+              {
+                "name": "Alternator bearing thermal switch",
+                "states": [
+                  {"signal": "engine_4.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
+                  {"signal": "engine_4.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
+                ]
+              },
+              {
+                "name": "Change over valve limit switch",
+                "states": [
+                  {"signal": "alarm.engine_4_signal_44", "role": "switch", "text": "LS1"},
+                  {"signal": "engine_4.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
+                  {"signal": "engine_4.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
+                  {"signal": "engine_4.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
+                ]
+              },
+              {
+                "name": "DO service tank level switch",
+                "states": [
+                  {"signal": "engine_4.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                  {"signal": "engine_4.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                ]
+              },
+              {
+                "name": "No.4 turning motor",
+                "states": [
+                  {"signal": "devices.engine_4_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                  {"signal": "devices.engine_4_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                  {"signal": "devices.engine_4_turning_motor_rev_running", "role": "run", "text": "REV"},
+                  {"signal": "devices.engine_4_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 LO priming pump",
+                "states": [
+                  {"signal": "devices.engine_4_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_4_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_4_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_4_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_4_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 mist fan",
+                "states": [
+                  {"signal": "devices.no_4_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_4_mist_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_4_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_4_mist_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_4_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 DO/HO inlet change valve",
+                "states": [
+                  {"signal": "devices.engine_4_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.4 DO/HO out change valve",
+                "states": [
+                  {"signal": "devices.engine_4_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.4 alternator space heater",
+                "states": [
+                  {"signal": "devices.engine_4_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_4_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_4_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_4_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_4_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 HT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_4_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_4_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 LT radiator fan motor",
+                "states": [
+                  {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.engine_4_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_4_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 LO purifier heater",
+                "states": [
+                  {"signal": "devices.engine_4_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_4_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 LO purifier pump",
+                "states": [
+                  {"signal": "devices.engine_4_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.engine_4_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "fuel",
+        "title": "Fuel oil",
+        "sections": [
+          {
+            "title": "Diesel oil",
+            "devices": [
+              {
+                "name": "No.1 DO transfer pump",
+                "states": [
+                  {"signal": "devices.no_1_do_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_do_transfer_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_do_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_do_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 DO transfer pump",
+                "states": [
+                  {"signal": "devices.no_2_do_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_do_transfer_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_do_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_do_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 DO feed pump",
+                "states": [
+                  {"signal": "devices.no_1_do_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_do_feed_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_do_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_do_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 DO feed pump",
+                "states": [
+                  {"signal": "devices.no_2_do_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_do_feed_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_do_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_do_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "DO unloading pump",
+                "states": [
+                  {"signal": "devices.do_unloading_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Heavy oil",
+            "devices": [
+              {
+                "name": "No.1 HO transfer pump",
+                "states": [
+                  {"signal": "devices.no_1_ho_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_ho_transfer_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_ho_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_ho_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 HO transfer pump",
+                "states": [
+                  {"signal": "devices.no_2_ho_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_ho_transfer_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_ho_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_ho_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 HO pressure pump",
+                "states": [
+                  {"signal": "devices.no_1_ho_pressure_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_ho_pressure_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_ho_pressure_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_ho_pressure_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 HO pressure pump",
+                "states": [
+                  {"signal": "devices.no_2_ho_pressure_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_ho_pressure_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_ho_pressure_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_ho_pressure_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 HO feed pump",
+                "states": [
+                  {"signal": "devices.no_1_ho_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_ho_feed_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_ho_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_ho_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 HO feed pump",
+                "states": [
+                  {"signal": "devices.no_2_ho_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_ho_feed_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_ho_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_ho_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 HO purifier pump",
+                "states": [
+                  {"signal": "devices.no_1_ho_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 HO purifier pump",
+                "states": [
+                  {"signal": "devices.no_2_ho_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "HO unloading pump",
+                "states": [
+                  {"signal": "devices.ho_unloading_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "HO back wash filter",
+                "states": [
+                  {"signal": "devices.ho_back_wash_filter_fault", "role": "trip", "text": "FAULT"}
+                ]
+              },
+              {
+                "name": "Back wash filter pressure switch",
+                "states": [
+                  {"signal": "devices.pressure_switch_for_auto_back_wash_filter", "role": "alarm", "text": "ACTIVE"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Fuel oil drain",
+            "devices": [
+              {
+                "name": "No.1 FO drain pump",
+                "states": [
+                  {"signal": "devices.no_1_fo_drain_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_fo_drain_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_fo_drain_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_fo_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 FO drain pump",
+                "states": [
+                  {"signal": "devices.no_2_fo_drain_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_fo_drain_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_fo_drain_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_fo_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "heaters",
+        "title": "Heaters",
+        "sections": [
+          {
+            "title": "Heaters",
+            "devices": [
+              {
+                "name": "Inline heater",
+                "states": [
+                  {"signal": "devices.inline_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.inline_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.inline_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.inline_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.inline_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "HO settling tank heater",
+                "states": [
+                  {"signal": "devices.ho_settling_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.ho_settling_tank_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.ho_settling_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.ho_settling_tank_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.ho_settling_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 HO service tank heater",
+                "states": [
+                  {"signal": "devices.no_1_ho_service_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_ho_service_tank_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_ho_service_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_ho_service_tank_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_1_ho_service_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 HO service tank heater",
+                "states": [
+                  {"signal": "devices.no_2_ho_service_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_ho_service_tank_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_ho_service_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_ho_service_tank_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_2_ho_service_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "HO line heater",
+                "states": [
+                  {"signal": "devices.ho_line_heater_fault", "role": "trip", "text": "FAULT"}
+                ]
+              },
+              {
+                "name": "No.1 FO drain tank heater",
+                "states": [
+                  {"signal": "devices.no_1_fo_drain_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_fo_drain_tank_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_fo_drain_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_fo_drain_tank_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_1_fo_drain_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 FO drain tank heater",
+                "states": [
+                  {"signal": "devices.no_2_fo_drain_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_fo_drain_tank_heater_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_fo_drain_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_fo_drain_tank_heater_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_2_fo_drain_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Thermostat switches",
+            "devices": [
+              {
+                "name": "Line heater thermostat",
+                "states": [
+                  {"signal": "devices.thermostat_switch_for_line_heater", "role": "switch", "text": "TS1"},
+                  {"signal": "devices.thermostat_switch_for_line_heater_2", "role": "switch", "text": "TS2"}
+                ]
+              },
+              {
+                "name": "HO engine inlet thermostat",
+                "states": [
+                  {"signal": "devices.thermostat_switch_for_ho_engine_inlet", "role": "switch", "text": "TS1"},
+                  {"signal": "devices.thermostat_switch_for_ho_engine_inlet_2", "role": "switch", "text": "TS2"}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "air",
+        "title": "Ventilation & air",
+        "sections": [
+          {
+            "title": "Engine room fans",
+            "devices": [
+              {
+                "name": "No.1 inlet fan",
+                "states": [
+                  {"signal": "devices.no_1_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_inlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_inlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_1_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 inlet fan",
+                "states": [
+                  {"signal": "devices.no_2_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_inlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_inlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_2_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 inlet fan",
+                "states": [
+                  {"signal": "devices.no_3_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_3_inlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_3_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_3_inlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_3_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 inlet fan",
+                "states": [
+                  {"signal": "devices.no_4_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_4_inlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_4_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_4_inlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_4_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.5 inlet fan",
+                "states": [
+                  {"signal": "devices.no_5_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_5_inlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_5_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_5_inlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_5_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 outlet fan",
+                "states": [
+                  {"signal": "devices.no_1_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_1_outlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_1_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_1_outlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_1_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 outlet fan",
+                "states": [
+                  {"signal": "devices.no_2_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_2_outlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_2_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_2_outlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_2_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.3 outlet fan",
+                "states": [
+                  {"signal": "devices.no_3_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_3_outlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_3_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_3_outlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_3_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.4 outlet fan",
+                "states": [
+                  {"signal": "devices.no_4_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_4_outlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_4_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_4_outlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_4_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.5 outlet fan",
+                "states": [
+                  {"signal": "devices.no_5_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.no_5_outlet_fan_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.no_5_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.no_5_outlet_fan_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_5_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Compressed air",
+            "devices": [
+              {
+                "name": "No.1 air compressor",
+                "states": [
+                  {"signal": "devices.air_compressor_1_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.air_compressor_1_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.air_compressor_1_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.air_compressor_1_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.air_compressor_1_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 air compressor",
+                "states": [
+                  {"signal": "devices.air_compressor_2_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.air_compressor_2_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.air_compressor_2_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.air_compressor_2_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.air_compressor_2_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "Air receiver",
+                "states": [
+                  {"signal": "devices.air_receiver_pressure_switch_below_2_16mpa", "role": "alarm", "text": "< 2.16 MPa"},
+                  {"signal": "devices.air_receiver_pressure_switch_below_1_77mpa", "role": "alarm", "text": "< 1.77 MPa"}
+                ]
+              },
+              {
+                "name": "Air receiver pressure sensors",
+                "states": [
+                  {"signal": "plant.pressure_sensor_for_air_receiver", "role": "value", "text": "P1", "unit": "MPa", "precision": 2},
+                  {"signal": "plant.pressure_sensor_for_air_receiver_2", "role": "value", "text": "P2", "unit": "MPa", "precision": 2},
+                  {"signal": "plant.pressure_sensor_for_air_receiver_3", "role": "value", "text": "P3", "unit": "MPa", "precision": 2}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Air conditioning",
+            "devices": [
+              {
+                "name": "Air conditioner",
+                "states": [
+                  {"signal": "devices.air_conditioner_fault", "role": "trip", "text": "FAULT"}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "water",
+        "title": "Water & drain",
+        "sections": [
+          {
+            "title": "Pumps",
+            "devices": [
+              {
+                "name": "LO makeup pump",
+                "states": [
+                  {"signal": "devices.lo_makeup_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.lo_makeup_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "Drain discharge pump",
+                "states": [
+                  {"signal": "devices.drain_discharge_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.drain_discharge_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "Make up water pump",
+                "states": [
+                  {"signal": "devices.make_up_water_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.make_up_water_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "Sludge transfer pump",
+                "states": [
+                  {"signal": "devices.sludge_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.sludge_transfer_pump_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.sludge_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.sludge_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.1 oily water drain pump",
+                "states": [
+                  {"signal": "devices.no_1_oily_water_drain_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_1_oily_water_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "No.2 oily water drain pump",
+                "states": [
+                  {"signal": "devices.no_2_oily_water_drain_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.no_2_oily_water_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "Water supply pump",
+                "states": [
+                  {"signal": "devices.water_supply_pump_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.water_supply_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "heat_trace",
+        "title": "Heat trace & general",
+        "sections": [
+          {
+            "title": "Heat trace",
+            "compact": true,
+            "devices": [
+              {
+                "name": "No.1",
+                "states": [
+                  {"signal": "devices.heat_trace_no_1", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.2",
+                "states": [
+                  {"signal": "devices.heat_trace_no_2", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.3",
+                "states": [
+                  {"signal": "devices.heat_trace_no_3", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.4",
+                "states": [
+                  {"signal": "devices.heat_trace_no_4", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.5",
+                "states": [
+                  {"signal": "devices.heat_trace_no_5", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.6",
+                "states": [
+                  {"signal": "devices.heat_trace_no_6", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.7",
+                "states": [
+                  {"signal": "devices.heat_trace_no_7", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.8",
+                "states": [
+                  {"signal": "devices.heat_trace_no_8", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.9",
+                "states": [
+                  {"signal": "devices.heat_trace_no_9", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.10",
+                "states": [
+                  {"signal": "devices.heat_trace_no_10", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.11",
+                "states": [
+                  {"signal": "devices.heat_trace_no_11", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.12",
+                "states": [
+                  {"signal": "devices.heat_trace_no_12", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.13",
+                "states": [
+                  {"signal": "devices.heat_trace_no_13", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.14",
+                "states": [
+                  {"signal": "devices.heat_trace_no_14", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.15",
+                "states": [
+                  {"signal": "devices.heat_trace_no_15", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.16",
+                "states": [
+                  {"signal": "devices.heat_trace_no_16", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.17",
+                "states": [
+                  {"signal": "devices.heat_trace_no_17", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.18",
+                "states": [
+                  {"signal": "devices.heat_trace_no_18", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.19",
+                "states": [
+                  {"signal": "devices.heat_trace_no_19", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.20",
+                "states": [
+                  {"signal": "devices.heat_trace_no_20", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.21",
+                "states": [
+                  {"signal": "devices.heat_trace_no_21", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.22",
+                "states": [
+                  {"signal": "devices.heat_trace_no_22", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.23",
+                "states": [
+                  {"signal": "devices.heat_trace_no_23", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "No.24",
+                "states": [
+                  {"signal": "devices.heat_trace_no_24", "role": "switch", "text": "ON"}
+                ]
+              }
+            ]
+          },
+          {
+            "title": "General",
+            "devices": [
+              {
+                "name": "Overhead crane",
+                "states": [
+                  {"signal": "devices.overhead_crane_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.overhead_crane_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "Spare",
+                "states": [
+                  {"signal": "devices.spare_auto_mode", "role": "auto", "text": "AUTO"},
+                  {"signal": "devices.spare_auto_start", "role": "start", "text": "START"},
+                  {"signal": "devices.spare_auto_stop", "role": "stop", "text": "STOP"},
+                  {"signal": "devices.spare_running", "role": "run", "text": "RUN"},
+                  {"signal": "devices.spare_abnormal_trip", "role": "trip", "text": "TRIP"}
+                ]
+              },
+              {
+                "name": "Lighting for engine room",
+                "states": [
+                  {"signal": "devices.lighting_for_engine_room", "role": "switch", "text": "ON"}
+                ]
+              },
+              {
+                "name": "Control panel",
+                "states": [
+                  {"signal": "devices.control_panel", "role": "switch", "text": "ON"}
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 }

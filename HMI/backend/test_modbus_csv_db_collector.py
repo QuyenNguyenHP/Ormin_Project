@@ -10,7 +10,7 @@ from pathlib import Path
 
 import config_store
 from data_collector.modbus_csv_db_collector import (
-    import_rows_to_database, parse_points, collection_config,
+    import_rows_to_database, parse_points, collection_config, HistoryRow, CSV_COLUMNS,
     run_collection,
 )
 
@@ -22,6 +22,8 @@ class EngineStatusCollectorTests(unittest.TestCase):
         collector = collection_config(backend)
         points = parse_points(collector)
         for signal_id, signal in backend["signals"].items():
+            if not signal.get("history", {}).get("enabled", True):
+                continue  # a second signal on an already recorded address
             if signal["source_type"] == "discrete_input":
                 self.assertTrue(any(p.get("signal_id") == signal_id for p in collector["points"]))
             else:
@@ -37,14 +39,22 @@ class EngineStatusCollectorTests(unittest.TestCase):
 
             def snapshot(modbus, selected):
                 timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-                return [(p.engine, p.channel_description, timestamp, 1.0, p.unit) for p in selected]
+                return [HistoryRow(p.engine, p.address, p.channel_description, timestamp, 1.0, p.unit) for p in selected]
 
             with patch("data_collector.modbus_csv_db_collector.read_snapshot", side_effect=snapshot):
                 run_collection(config_path, once=True)
-            with (next((root / "csv").glob("*.csv"))).open() as file:
-                self.assertEqual(len(list(csv.DictReader(file))), len(points))
+            with (next((root / "csv").glob("*.csv"))).open(encoding="utf-8-sig") as file:
+                reader = csv.DictReader(file)
+                csv_rows = list(reader)
+            self.assertEqual(reader.fieldnames, CSV_COLUMNS)
+            self.assertEqual(len(csv_rows), len(points))
+            power = next(row for row in csv_rows if row["Engine"] == "1" and row["Channel Description"] == "Engine power")
+            self.assertEqual(power["Address"], "40038")
             with closing(sqlite3.connect(root / "history.db")) as connection:
                 self.assertEqual(connection.execute('SELECT COUNT(*) FROM "database"').fetchone()[0], len(points))
+                self.assertEqual(connection.execute(
+                    'SELECT "Address" FROM "database" WHERE "Engine" = 1 AND "Channel Description" = ?', ("Engine power",)
+                ).fetchone()[0], 40038)
 
     def test_signals_are_collected_without_a_separate_point_list(self):
         backend = {
@@ -77,8 +87,8 @@ class EngineStatusCollectorTests(unittest.TestCase):
             old = (now - timedelta(days=61)).isoformat(sep=" ", timespec="seconds")
             recent = now.isoformat(sep=" ", timespec="seconds")
             rows = [
-                (1, "Old status", old, 0.0, "state"),
-                (1, "Recent status", recent, 1.0, "state"),
+                HistoryRow(1, 10001, "Old status", old, 0.0, "state"),
+                HistoryRow(1, 10002, "Recent status", recent, 1.0, "state"),
             ]
 
             import_rows_to_database(database, "database", rows, retention_days=60)
@@ -88,6 +98,24 @@ class EngineStatusCollectorTests(unittest.TestCase):
                     'SELECT "Channel Description" FROM "database"'
                 )]
             self.assertEqual(channels, ["Recent status"])
+
+    def test_existing_database_gets_the_address_column(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            database = Path(temporary_directory) / "history.sqlite3"
+            with closing(sqlite3.connect(database)) as connection, connection:
+                connection.execute(
+                    'CREATE TABLE "database" ("Engine" INTEGER NOT NULL, "Channel Description" TEXT NOT NULL, '
+                    '"Timestamp" DATETIME NOT NULL, "Value" REAL NOT NULL, "Unit" TEXT NOT NULL, '
+                    'UNIQUE ("Engine", "Channel Description", "Timestamp"))'
+                )
+                connection.execute('INSERT INTO "database" VALUES (1, "Engine power", "2026-01-01 00:00:00", 5, "kW")')
+            now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+            import_rows_to_database(database, "database", [HistoryRow(1, 40038, "Engine power", now, 6.0, "kW")], retention_days=None)
+            with closing(sqlite3.connect(database)) as connection:
+                stored = connection.execute(
+                    'SELECT "Address", "Value" FROM "database" ORDER BY "Timestamp"'
+                ).fetchall()
+            self.assertEqual(stored, [(None, 5.0), (40038, 6.0)])
 
 
 if __name__ == "__main__":

@@ -45,6 +45,8 @@ def resolve_signals(node: Any, signals: dict[str, Any]) -> Any:
             if not isinstance(definition, dict) or not {"source_type", "address"} <= definition.keys():
                 raise ValueError(f"Incomplete signal definition: {signal_id}")
             return {
+                # The signal label is the default display text; a page may still set its own.
+                **({"label": definition["label"]} if "label" in definition else {}),
                 **{key: value for key, value in definition.items() if key in SIGNAL_FIELDS},
                 **{key: value for key, value in node.items() if key != "signal"},
             }

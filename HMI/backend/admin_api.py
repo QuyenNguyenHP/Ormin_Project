@@ -154,10 +154,12 @@ def update_modbus_config() -> Any:
 
 def address_rows(config):
     usages = {}
+    signals = config.get("signals", {})
     for path, node in reference_nodes(config.get("pages", {})):
+        default_label = signals.get(node["signal"], {}).get("label", node.get("key", ""))
         usages.setdefault(node["signal"], []).append({
             "path": path, "page": path.split("/")[1],
-            "label": node.get("label", node.get("key", "")), "key": node.get("key", ""),
+            "label": node.get("label", default_label), "key": node.get("key", ""),
         })
     rows = []
     for path, node in editable_address_nodes(config):

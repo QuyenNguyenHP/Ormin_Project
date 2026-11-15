@@ -1,0 +1,761 @@
+﻿Engine,Address,Channel Description,Timestamp,Value,Unit
+1,10001,Over speed,2026-11-15 16:22:23,0.0,state
+1,10030,T/C LO filter differential pressure switch,2026-11-15 16:22:23,1.0,state
+1,10018,Light fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+1,10019,Light fault of oil mist detector system failure,2026-11-15 16:22:23,0.0,state
+1,10020,LO pressure switch for engine (1st),2026-11-15 16:22:23,0.0,state
+1,10021,LO pressure switch for priming,2026-11-15 16:22:23,0.0,state
+1,10022,Cooler water pressure switch,2026-11-15 16:22:23,0.0,state
+1,10023,LO pressure switch for turbocharger (1st),2026-11-15 16:22:23,1.0,state
+1,10024,Jacket water thermal switch (1st),2026-11-15 16:22:23,0.0,state
+1,10025,Cooler water thermal switch,2026-11-15 16:22:23,0.0,state
+1,10026,LO thermal switch,2026-11-15 16:22:23,0.0,state
+1,10002,Engine start failure,2026-11-15 16:22:23,1.0,state
+1,10027,LO sump tank level switch,2026-11-15 16:22:23,0.0,state
+1,10028,Jacket water pressure switch (1st),2026-11-15 16:22:23,0.0,state
+1,10029,LO filter differential pressure switch,2026-11-15 16:22:23,0.0,state
+1,10031,FO leak tank level switch,2026-11-15 16:22:23,0.0,state
+1,10032,Cooler water flow relay,2026-11-15 16:22:23,0.0,state
+1,10033,Level switch for CW expansion tank (1),2026-11-15 16:22:23,0.0,state
+1,10034,Level switch for CW expansion tank (2),2026-11-15 16:22:23,0.0,state
+1,10035,Level switch for JW expansion tank (1),2026-11-15 16:22:23,0.0,state
+1,10036,Level switch for JW expansion tank (2),2026-11-15 16:22:23,0.0,state
+1,10003,Turbocharger gas outlet temp switch (2nd),2026-11-15 16:22:23,0.0,state
+1,10039,FO pressure switch,2026-11-15 16:22:23,0.0,state
+1,10045,Over speed (mechanical side),2026-11-15 16:22:23,0.0,state
+1,10048,Rated speed,2026-11-15 16:22:23,0.0,state
+1,10049,Low speed,2026-11-15 16:22:23,0.0,state
+1,10050,Starting solenoid valve,2026-11-15 16:22:23,0.0,state
+1,10051,Fuel shut down device,2026-11-15 16:22:23,1.0,state
+1,10052,Fuel control piston magnetic valve,2026-11-15 16:22:23,0.0,state
+1,10004,Heavy fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+1,10053,Fuel oil cut piston magnetic valve,2026-11-15 16:22:23,0.0,state
+1,10054,Governor handle switch,2026-11-15 16:22:23,0.0,state
+1,10055,Turning handle position switch (on at turning device out),2026-11-15 16:22:23,0.0,state
+1,10056,Turbocharger gas outlet temp switch (1st),2026-11-15 16:22:23,0.0,state
+1,10057,Limit switch for change over valve (1),2026-11-15 16:22:23,0.0,state
+1,10005,LO pressure switch for engine (2nd),2026-11-15 16:22:23,0.0,state
+1,10006,Jacket water thermal switch (2nd),2026-11-15 16:22:23,0.0,state
+1,10007,LO pressure switch for turbocharger (2nd),2026-11-15 16:22:23,0.0,state
+1,10008,Jacket water pressure switch (2nd),2026-11-15 16:22:23,0.0,state
+1,10012,Jacket water flow relay,2026-11-15 16:22:23,0.0,state
+2,10401,Over speed,2026-11-15 16:22:23,1.0,state
+2,10430,T/C LO filter differential pressure switch,2026-11-15 16:22:23,0.0,state
+2,10418,Light fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+2,10419,Light fault of oil mist detector system failure,2026-11-15 16:22:23,0.0,state
+2,10420,LO pressure switch for engine (1st),2026-11-15 16:22:23,0.0,state
+2,10421,LO pressure switch for priming,2026-11-15 16:22:23,0.0,state
+2,10422,Cooler water pressure switch,2026-11-15 16:22:23,1.0,state
+2,10423,LO pressure switch for turbocharger (1st),2026-11-15 16:22:23,0.0,state
+2,10424,Jacket water thermal switch (1st),2026-11-15 16:22:23,0.0,state
+2,10425,Cooler water thermal switch,2026-11-15 16:22:23,0.0,state
+2,10426,LO thermal switch,2026-11-15 16:22:23,0.0,state
+2,10402,Engine start failure,2026-11-15 16:22:23,0.0,state
+2,10427,LO sump tank level switch,2026-11-15 16:22:23,0.0,state
+2,10428,Jacket water pressure switch (1st),2026-11-15 16:22:23,0.0,state
+2,10429,LO filter differential pressure switch,2026-11-15 16:22:23,1.0,state
+2,10431,FO leak tank level switch,2026-11-15 16:22:23,0.0,state
+2,10432,Cooler water flow relay,2026-11-15 16:22:23,0.0,state
+2,10433,Level switch for CW expansion tank (1),2026-11-15 16:22:23,0.0,state
+2,10434,Level switch for CW expansion tank (2),2026-11-15 16:22:23,0.0,state
+2,10435,Level switch for JW expansion tank (1),2026-11-15 16:22:23,0.0,state
+2,10436,Level switch for JW expansion tank (2),2026-11-15 16:22:23,1.0,state
+2,10403,Turbocharger gas outlet temp switch (2nd),2026-11-15 16:22:23,0.0,state
+2,10439,FO pressure switch,2026-11-15 16:22:23,0.0,state
+2,10445,Over speed (mechanical side),2026-11-15 16:22:23,0.0,state
+2,10448,Rated speed,2026-11-15 16:22:23,0.0,state
+2,10449,Low speed,2026-11-15 16:22:23,0.0,state
+2,10450,Starting solenoid valve,2026-11-15 16:22:23,1.0,state
+2,10451,Fuel shut down device,2026-11-15 16:22:23,0.0,state
+2,10452,Fuel control piston magnetic valve,2026-11-15 16:22:23,0.0,state
+2,10404,Heavy fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+2,10453,Fuel oil cut piston magnetic valve,2026-11-15 16:22:23,0.0,state
+2,10454,Governor handle switch,2026-11-15 16:22:23,0.0,state
+2,10455,Turning handle position switch (on at turning device out),2026-11-15 16:22:23,0.0,state
+2,10456,Turbocharger gas outlet temp switch (1st),2026-11-15 16:22:23,0.0,state
+2,10457,Limit switch for change over valve (1),2026-11-15 16:22:23,1.0,state
+2,10405,LO pressure switch for engine (2nd),2026-11-15 16:22:23,0.0,state
+2,10406,Jacket water thermal switch (2nd),2026-11-15 16:22:23,0.0,state
+2,10407,LO pressure switch for turbocharger (2nd),2026-11-15 16:22:23,0.0,state
+2,10408,Jacket water pressure switch (2nd),2026-11-15 16:22:23,1.0,state
+2,10412,Jacket water flow relay,2026-11-15 16:22:23,0.0,state
+3,10801,Over speed,2026-11-15 16:22:23,0.0,state
+3,10830,T/C LO filter differential pressure switch,2026-11-15 16:22:23,0.0,state
+3,10818,Light fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+3,10819,Light fault of oil mist detector system failure,2026-11-15 16:22:23,0.0,state
+3,10820,LO pressure switch for engine (1st),2026-11-15 16:22:23,0.0,state
+3,10821,LO pressure switch for priming,2026-11-15 16:22:23,1.0,state
+3,10822,Cooler water pressure switch,2026-11-15 16:22:23,0.0,state
+3,10823,LO pressure switch for turbocharger (1st),2026-11-15 16:22:23,0.0,state
+3,10824,Jacket water thermal switch (1st),2026-11-15 16:22:23,0.0,state
+3,10825,Cooler water thermal switch,2026-11-15 16:22:23,0.0,state
+3,10826,LO thermal switch,2026-11-15 16:22:23,0.0,state
+3,10802,Engine start failure,2026-11-15 16:22:23,0.0,state
+3,10827,LO sump tank level switch,2026-11-15 16:22:23,0.0,state
+3,10828,Jacket water pressure switch (1st),2026-11-15 16:22:23,1.0,state
+3,10829,LO filter differential pressure switch,2026-11-15 16:22:23,0.0,state
+3,10831,FO leak tank level switch,2026-11-15 16:22:23,0.0,state
+3,10832,Cooler water flow relay,2026-11-15 16:22:23,0.0,state
+3,10833,Level switch for CW expansion tank (1),2026-11-15 16:22:23,0.0,state
+3,10834,Level switch for CW expansion tank (2),2026-11-15 16:22:23,0.0,state
+3,10835,Level switch for JW expansion tank (1),2026-11-15 16:22:23,1.0,state
+3,10836,Level switch for JW expansion tank (2),2026-11-15 16:22:23,0.0,state
+3,10803,Turbocharger gas outlet temp switch (2nd),2026-11-15 16:22:23,0.0,state
+3,10839,FO pressure switch,2026-11-15 16:22:23,0.0,state
+3,10845,Over speed (mechanical side),2026-11-15 16:22:23,0.0,state
+3,10848,Rated speed,2026-11-15 16:22:23,0.0,state
+3,10849,Low speed,2026-11-15 16:22:23,1.0,state
+3,10850,Starting solenoid valve,2026-11-15 16:22:23,0.0,state
+3,10851,Fuel shut down device,2026-11-15 16:22:23,0.0,state
+3,10852,Fuel control piston magnetic valve,2026-11-15 16:22:23,0.0,state
+3,10804,Heavy fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+3,10853,Fuel oil cut piston magnetic valve,2026-11-15 16:22:23,0.0,state
+3,10854,Governor handle switch,2026-11-15 16:22:23,0.0,state
+3,10855,Turning handle position switch (on at turning device out),2026-11-15 16:22:23,0.0,state
+3,10856,Turbocharger gas outlet temp switch (1st),2026-11-15 16:22:23,1.0,state
+3,10857,Limit switch for change over valve (1),2026-11-15 16:22:23,0.0,state
+3,10805,LO pressure switch for engine (2nd),2026-11-15 16:22:23,0.0,state
+3,10806,Jacket water thermal switch (2nd),2026-11-15 16:22:23,0.0,state
+3,10807,LO pressure switch for turbocharger (2nd),2026-11-15 16:22:23,1.0,state
+3,10808,Jacket water pressure switch (2nd),2026-11-15 16:22:23,0.0,state
+3,10812,Jacket water flow relay,2026-11-15 16:22:23,0.0,state
+4,11201,Over speed,2026-11-15 16:22:23,0.0,state
+4,11218,Light fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+4,11219,Light fault of oil mist detector system failure,2026-11-15 16:22:23,0.0,state
+4,11220,LO pressure switch for engine (1st),2026-11-15 16:22:23,1.0,state
+4,11221,LO pressure switch for priming,2026-11-15 16:22:23,0.0,state
+4,11222,Cooler water pressure switch,2026-11-15 16:22:23,0.0,state
+4,11223,LO pressure switch for turbocharger (1st),2026-11-15 16:22:23,0.0,state
+4,11224,Jacket water thermal switch (1st),2026-11-15 16:22:23,0.0,state
+4,11225,Cooler water thermal switch,2026-11-15 16:22:23,0.0,state
+4,11226,LO thermal switch,2026-11-15 16:22:23,0.0,state
+4,11227,LO sump tank level switch,2026-11-15 16:22:23,1.0,state
+4,11202,Engine start failure,2026-11-15 16:22:23,0.0,state
+4,11228,Jacket water pressure switch (1st),2026-11-15 16:22:23,0.0,state
+4,11229,LO filter differential pressure switch,2026-11-15 16:22:23,0.0,state
+4,11230,T/C LO filter differential pressure switch,2026-11-15 16:22:23,0.0,state
+4,11231,FO leak tank level switch,2026-11-15 16:22:23,0.0,state
+4,11232,Cooler water flow relay,2026-11-15 16:22:23,0.0,state
+4,11233,Level switch for CW expansion tank (1),2026-11-15 16:22:23,0.0,state
+4,11234,Level switch for CW expansion tank (2),2026-11-15 16:22:23,1.0,state
+4,11235,Level switch for JW expansion tank (1),2026-11-15 16:22:23,0.0,state
+4,11236,Level switch for JW expansion tank (2),2026-11-15 16:22:23,0.0,state
+4,11203,Turbocharger gas outlet temp switch (2nd),2026-11-15 16:22:23,0.0,state
+4,11239,FO pressure switch,2026-11-15 16:22:23,0.0,state
+4,11245,Over speed (mechanical side),2026-11-15 16:22:23,0.0,state
+4,11248,Rated speed,2026-11-15 16:22:23,1.0,state
+4,11249,Low speed,2026-11-15 16:22:23,0.0,state
+4,11250,Starting solenoid valve,2026-11-15 16:22:23,0.0,state
+4,11251,Fuel shut down device,2026-11-15 16:22:23,0.0,state
+4,11252,Fuel control piston magnetic valve,2026-11-15 16:22:23,0.0,state
+4,11204,Heavy fault of oil mist detector,2026-11-15 16:22:23,0.0,state
+4,11253,Fuel oil cut piston magnetic valve,2026-11-15 16:22:23,0.0,state
+4,11254,Governor handle switch,2026-11-15 16:22:23,0.0,state
+4,11255,Turning handle position switch (on at turning device out),2026-11-15 16:22:23,1.0,state
+4,11256,Turbocharger gas outlet temp switch (1st),2026-11-15 16:22:23,0.0,state
+4,11257,Limit switch for change over valve (1),2026-11-15 16:22:23,0.0,state
+4,11205,LO pressure switch for engine (2nd),2026-11-15 16:22:23,0.0,state
+4,11206,Jacket water thermal switch (2nd),2026-11-15 16:22:23,1.0,state
+4,11207,LO pressure switch for turbocharger (2nd),2026-11-15 16:22:23,0.0,state
+4,11208,Jacket water pressure switch (2nd),2026-11-15 16:22:23,0.0,state
+4,11212,Jacket water flow relay,2026-11-15 16:22:23,0.0,state
+0,11638,No.1 air compressor - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11616,No.1 air compressor - auto mode,2026-11-15 16:22:23,0.0,state
+0,11636,No.1 air compressor - auto start,2026-11-15 16:22:23,0.0,state
+0,11637,No.1 air compressor - auto stop,2026-11-15 16:22:23,0.0,state
+0,11639,No.1 air compressor - running,2026-11-15 16:22:23,0.0,state
+0,11643,Air compressor 2 abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11645,No.2 air compressor - auto mode,2026-11-15 16:22:23,0.0,state
+0,11617,No.2 air compressor - auto start,2026-11-15 16:22:23,0.0,state
+0,11642,No.2 air compressor - auto stop,2026-11-15 16:22:23,0.0,state
+0,11644,No.2 air compressor - running,2026-11-15 16:22:23,0.0,state
+0,11758,Air conditioner - fault,2026-11-15 16:22:23,0.0,state
+0,11604,Air receiver pressure switch (below 1.77MPa),2026-11-15 16:22:23,0.0,state
+0,11601,Air receiver pressure switch (below 2.16MPa),2026-11-15 16:22:23,0.0,state
+0,11841,Control panel,2026-11-15 16:22:23,0.0,state
+0,11762,DO unloading pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11804,Drain discharge pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11805,Drain discharge pump - running,2026-11-15 16:22:23,0.0,state
+0,10091,No.1 alternator space heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10093,No.1 alternator space heater - auto mode,2026-11-15 16:22:23,1.0,state
+0,10089,No.1 alternator space heater - auto start,2026-11-15 16:22:23,0.0,state
+0,10090,No.1 alternator space heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,10092,No.1 alternator space heater - running,2026-11-15 16:22:23,0.0,state
+0,10085,No.1 DO/HO inlet change valve - energize,2026-11-15 16:22:23,0.0,state
+0,10087,No.1 DO/HO out change valve - energize,2026-11-15 16:22:23,0.0,state
+1,10096,No.1 HT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+1,10098,No.1 HT radiator fan motor - auto mode,2026-11-15 16:22:23,0.0,state
+1,10094,No.1 HT radiator fan motor - auto start,2026-11-15 16:22:23,0.0,state
+1,10095,No.1 HT radiator fan motor - auto stop,2026-11-15 16:22:23,0.0,state
+1,10097,No.1 HT radiator fan motor - running,2026-11-15 16:22:23,0.0,state
+0,10075,No.1 LO priming pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10077,No.1 LO priming pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,10073,No.1 LO priming pump - auto start,2026-11-15 16:22:23,0.0,state
+0,10074,No.1 LO priming pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,10076,No.1 LO priming pump - running,2026-11-15 16:22:23,0.0,state
+1,10104,No.1 LO purifier heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+1,10105,No.1 LO purifier heater - running,2026-11-15 16:22:23,0.0,state
+1,10106,No.1 LO purifier pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+1,10107,No.1 LO purifier pump - running,2026-11-15 16:22:23,1.0,state
+1,10101,No.1 LT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+1,10103,No.1 LT radiator fan motor - auto mode,2026-11-15 16:22:23,0.0,state
+1,10099,No.1 LT radiator fan motor - auto start,2026-11-15 16:22:23,0.0,state
+1,10100,No.1 LT radiator fan motor - auto stop,2026-11-15 16:22:23,1.0,state
+1,10102,No.1 LT radiator fan motor - running,2026-11-15 16:22:23,0.0,state
+0,10069,No.1 turning motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10070,No.1 turning motor - FWD running,2026-11-15 16:22:23,0.0,state
+0,10072,No.1 turning motor - remote mode,2026-11-15 16:22:23,1.0,state
+0,10071,No.1 turning motor - rev running,2026-11-15 16:22:23,0.0,state
+0,10491,No.2 alternator space heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10493,No.2 alternator space heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,10489,No.2 alternator space heater - auto start,2026-11-15 16:22:23,0.0,state
+0,10490,No.2 alternator space heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,10492,No.2 alternator space heater - running,2026-11-15 16:22:23,1.0,state
+0,10485,No.2 DO/HO inlet change valve - energize,2026-11-15 16:22:23,1.0,state
+0,10487,No.2 DO/HO out change valve - energize,2026-11-15 16:22:23,0.0,state
+2,10496,No.2 HT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+2,10498,No.2 HT radiator fan motor - auto mode,2026-11-15 16:22:23,0.0,state
+2,10494,No.2 HT radiator fan motor - auto start,2026-11-15 16:22:23,0.0,state
+2,10495,No.2 HT radiator fan motor - auto stop,2026-11-15 16:22:23,0.0,state
+2,10497,No.2 HT radiator fan motor - running,2026-11-15 16:22:23,0.0,state
+0,10475,No.2 LO priming pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10477,No.2 LO priming pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,10473,No.2 LO priming pump - auto start,2026-11-15 16:22:23,0.0,state
+0,10474,No.2 LO priming pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,10476,No.2 LO priming pump - running,2026-11-15 16:22:23,0.0,state
+2,10504,No.2 LO purifier heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+2,10505,No.2 LO purifier heater - running,2026-11-15 16:22:23,0.0,state
+2,10506,No.2 LO purifier pump - abnormal trip,2026-11-15 16:22:23,1.0,state
+2,10507,No.2 LO purifier pump - running,2026-11-15 16:22:23,0.0,state
+2,10501,No.2 LT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+2,10503,No.2 LT radiator fan motor - auto mode,2026-11-15 16:22:23,0.0,state
+2,10499,No.2 LT radiator fan motor - auto start,2026-11-15 16:22:23,1.0,state
+2,10500,No.2 LT radiator fan motor - auto stop,2026-11-15 16:22:23,0.0,state
+2,10502,No.2 LT radiator fan motor - running,2026-11-15 16:22:23,0.0,state
+0,10469,No.2 turning motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10470,No.2 turning motor - FWD running,2026-11-15 16:22:23,0.0,state
+0,10472,No.2 turning motor - remote mode,2026-11-15 16:22:23,0.0,state
+0,10471,No.2 turning motor - rev running,2026-11-15 16:22:23,1.0,state
+0,10891,No.3 alternator space heater - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,10893,No.3 alternator space heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,10889,No.3 alternator space heater - auto start,2026-11-15 16:22:23,0.0,state
+0,10890,No.3 alternator space heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,10892,No.3 alternator space heater - running,2026-11-15 16:22:23,0.0,state
+0,10885,No.3 DO/HO inlet change valve - energize,2026-11-15 16:22:23,0.0,state
+0,10887,No.3 DO/HO out change valve - energize,2026-11-15 16:22:23,0.0,state
+3,10896,No.3 HT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+3,10898,No.3 HT radiator fan motor - auto mode,2026-11-15 16:22:23,1.0,state
+3,10894,No.3 HT radiator fan motor - auto start,2026-11-15 16:22:23,0.0,state
+3,10895,No.3 HT radiator fan motor - auto stop,2026-11-15 16:22:23,0.0,state
+3,10897,No.3 HT radiator fan motor - running,2026-11-15 16:22:23,0.0,state
+0,10875,No.3 LO priming pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10877,No.3 LO priming pump - auto mode,2026-11-15 16:22:23,1.0,state
+0,10873,No.3 LO priming pump - auto start,2026-11-15 16:22:23,0.0,state
+0,10874,No.3 LO priming pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,10876,No.3 LO priming pump - running,2026-11-15 16:22:23,0.0,state
+3,10904,No.3 LO purifier heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+3,10905,No.3 LO purifier heater - running,2026-11-15 16:22:23,1.0,state
+3,10906,No.3 LO purifier pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+3,10907,No.3 LO purifier pump - running,2026-11-15 16:22:23,0.0,state
+3,10901,No.3 LT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+3,10903,No.3 LT radiator fan motor - auto mode,2026-11-15 16:22:23,0.0,state
+3,10899,No.3 LT radiator fan motor - auto start,2026-11-15 16:22:23,0.0,state
+3,10900,No.3 LT radiator fan motor - auto stop,2026-11-15 16:22:23,0.0,state
+3,10902,No.3 LT radiator fan motor - running,2026-11-15 16:22:23,0.0,state
+0,10869,No.3 turning motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10870,No.3 turning motor - FWD running,2026-11-15 16:22:23,1.0,state
+0,10872,No.3 turning motor - remote mode,2026-11-15 16:22:23,0.0,state
+0,10871,No.3 turning motor - rev running,2026-11-15 16:22:23,0.0,state
+0,11291,No.4 alternator space heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11293,No.4 alternator space heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,11289,No.4 alternator space heater - auto start,2026-11-15 16:22:23,0.0,state
+0,11290,No.4 alternator space heater - auto stop,2026-11-15 16:22:23,1.0,state
+0,11292,No.4 alternator space heater - running,2026-11-15 16:22:23,0.0,state
+0,11285,No.4 DO/HO inlet change valve - energize,2026-11-15 16:22:23,0.0,state
+0,11287,No.4 DO/HO out change valve - energize,2026-11-15 16:22:23,0.0,state
+4,11296,No.4 HT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+4,11298,No.4 HT radiator fan motor - auto mode,2026-11-15 16:22:23,0.0,state
+4,11294,No.4 HT radiator fan motor - auto start,2026-11-15 16:22:23,0.0,state
+4,11295,No.4 HT radiator fan motor - auto stop,2026-11-15 16:22:23,0.0,state
+4,11297,No.4 HT radiator fan motor - running,2026-11-15 16:22:23,1.0,state
+0,11275,No.4 LO priming pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11277,No.4 LO priming pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11273,No.4 LO priming pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11274,No.4 LO priming pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11276,No.4 LO priming pump - running,2026-11-15 16:22:23,1.0,state
+4,11304,No.4 LO purifier heater - abnormal trip,2026-11-15 16:22:23,1.0,state
+4,11305,No.4 LO purifier heater - running,2026-11-15 16:22:23,0.0,state
+4,11306,No.4 LO purifier pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+4,11307,No.4 LO purifier pump - running,2026-11-15 16:22:23,0.0,state
+4,11301,No.4 LT radiator fan motor - abnormal trip,2026-11-15 16:22:23,0.0,state
+4,11303,No.4 LT radiator fan motor - auto mode,2026-11-15 16:22:23,0.0,state
+4,11299,No.4 LT radiator fan motor - auto start,2026-11-15 16:22:23,0.0,state
+4,11300,No.4 LT radiator fan motor - auto stop,2026-11-15 16:22:23,0.0,state
+4,11302,No.4 LT radiator fan motor - running,2026-11-15 16:22:23,0.0,state
+0,11269,No.4 turning motor - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11270,No.4 turning motor - FWD running,2026-11-15 16:22:23,0.0,state
+0,11272,No.4 turning motor - remote mode,2026-11-15 16:22:23,0.0,state
+0,11271,No.4 turning motor - rev running,2026-11-15 16:22:23,0.0,state
+0,11846,Heat trace No.1,2026-11-15 16:22:23,0.0,state
+0,11855,Heat trace No.10,2026-11-15 16:22:23,0.0,state
+0,11856,Heat trace No.11,2026-11-15 16:22:23,0.0,state
+0,11857,Heat trace No.12,2026-11-15 16:22:23,1.0,state
+0,11858,Heat trace No.13,2026-11-15 16:22:23,0.0,state
+0,11859,Heat trace No.14,2026-11-15 16:22:23,0.0,state
+0,11860,Heat trace No.15,2026-11-15 16:22:23,0.0,state
+0,11861,Heat trace No.16,2026-11-15 16:22:23,0.0,state
+0,11862,Heat trace No.17,2026-11-15 16:22:23,0.0,state
+0,11863,Heat trace No.18,2026-11-15 16:22:23,0.0,state
+0,11864,Heat trace No.19,2026-11-15 16:22:23,1.0,state
+0,11847,Heat trace No.2,2026-11-15 16:22:23,0.0,state
+0,11865,Heat trace No.20,2026-11-15 16:22:23,0.0,state
+0,11866,Heat trace No.21,2026-11-15 16:22:23,0.0,state
+0,11867,Heat trace No.22,2026-11-15 16:22:23,0.0,state
+0,11868,Heat trace No.23,2026-11-15 16:22:23,0.0,state
+0,11869,Heat trace No.24,2026-11-15 16:22:23,0.0,state
+0,11848,Heat trace No.3,2026-11-15 16:22:23,0.0,state
+0,11849,Heat trace No.4,2026-11-15 16:22:23,0.0,state
+0,11850,Heat trace No.5,2026-11-15 16:22:23,1.0,state
+0,11851,Heat trace No.6,2026-11-15 16:22:23,0.0,state
+0,11852,Heat trace No.7,2026-11-15 16:22:23,0.0,state
+0,11853,Heat trace No.8,2026-11-15 16:22:23,0.0,state
+0,11854,Heat trace No.9,2026-11-15 16:22:23,0.0,state
+0,11793,HO back wash filter - fault,2026-11-15 16:22:23,0.0,state
+0,11792,HO line heater - fault,2026-11-15 16:22:23,0.0,state
+0,11773,HO settling tank heater - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11775,HO settling tank heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,11771,HO settling tank heater - auto start,2026-11-15 16:22:23,0.0,state
+0,11772,HO settling tank heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,11774,HO settling tank heater - running,2026-11-15 16:22:23,0.0,state
+0,11764,HO unloading pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11768,Inline heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11770,Inline heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,11766,Inline heater - auto start,2026-11-15 16:22:23,1.0,state
+0,11767,Inline heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,11769,Inline heater - running,2026-11-15 16:22:23,0.0,state
+0,11840,Lighting for engine room,2026-11-15 16:22:23,0.0,state
+0,11760,LO makeup pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11761,LO makeup pump - running,2026-11-15 16:22:23,0.0,state
+0,11806,Make up water pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11807,Make up water pump - running,2026-11-15 16:22:23,0.0,state
+0,11658,No.1 DO feed pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11660,No.1 DO feed pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11656,No.1 DO feed pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11657,No.1 DO feed pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11648,No.1 DO transfer pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11650,No.1 DO transfer pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11646,No.1 DO transfer pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11647,No.1 DO transfer pump - auto stop,2026-11-15 16:22:23,1.0,state
+0,11698,No.1 FO drain pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11700,No.1 FO drain pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11696,No.1 FO drain pump - auto start,2026-11-15 16:22:23,1.0,state
+0,11697,No.1 FO drain pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11796,No.1 FO drain tank heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11798,No.1 FO drain tank heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,11794,No.1 FO drain tank heater - auto start,2026-11-15 16:22:23,1.0,state
+0,11795,No.1 FO drain tank heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,11797,No.1 FO drain tank heater - running,2026-11-15 16:22:23,0.0,state
+0,11688,No.1 HO feed pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11690,No.1 HO feed pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11686,No.1 HO feed pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11687,No.1 HO feed pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11678,No.1 HO pressure pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11680,No.1 HO pressure pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11676,No.1 HO pressure pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11677,No.1 HO pressure pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11778,No.1 HO purifier pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11784,No.1 HO service tank heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11786,No.1 HO service tank heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,11782,No.1 HO service tank heater - auto start,2026-11-15 16:22:23,0.0,state
+0,11783,No.1 HO service tank heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,11785,No.1 HO service tank heater - running,2026-11-15 16:22:23,0.0,state
+0,11668,No.1 HO transfer pump - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11670,No.1 HO transfer pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11666,No.1 HO transfer pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11667,No.1 HO transfer pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11708,No.1 inlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11710,No.1 inlet fan - auto mode,2026-11-15 16:22:23,1.0,state
+0,11706,No.1 inlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11707,No.1 inlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11709,No.1 inlet fan - running,2026-11-15 16:22:23,0.0,state
+0,10082,No.1 mist fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10084,No.1 mist fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,10080,No.1 mist fan - auto start,2026-11-15 16:22:23,0.0,state
+0,10081,No.1 mist fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,10083,No.1 mist fan - running,2026-11-15 16:22:23,0.0,state
+0,11834,No.1 oily water drain pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11835,No.1 oily water drain pump - running,2026-11-15 16:22:23,0.0,state
+0,11733,No.1 outlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11735,No.1 outlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11731,No.1 outlet fan - auto start,2026-11-15 16:22:23,1.0,state
+0,11732,No.1 outlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11734,No.1 outlet fan - running,2026-11-15 16:22:23,0.0,state
+0,11663,No.2 DO feed pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11665,No.2 DO feed pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11661,No.2 DO feed pump - auto start,2026-11-15 16:22:23,1.0,state
+0,11662,No.2 DO feed pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11653,No.2 DO transfer pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11655,No.2 DO transfer pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11651,No.2 DO transfer pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11652,No.2 DO transfer pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11703,No.2 FO drain pump - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11705,No.2 FO drain pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11701,No.2 FO drain pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11702,No.2 FO drain pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11801,No.2 FO drain tank heater - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11803,No.2 FO drain tank heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,11799,No.2 FO drain tank heater - auto start,2026-11-15 16:22:23,0.0,state
+0,11800,No.2 FO drain tank heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,11802,No.2 FO drain tank heater - running,2026-11-15 16:22:23,0.0,state
+0,11693,No.2 HO feed pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11695,No.2 HO feed pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11691,No.2 HO feed pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11692,No.2 HO feed pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11683,No.2 HO pressure pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11685,No.2 HO pressure pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11681,No.2 HO pressure pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11682,No.2 HO pressure pump - auto stop,2026-11-15 16:22:23,1.0,state
+0,11780,No.2 HO purifier pump - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11789,No.2 HO service tank heater - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11791,No.2 HO service tank heater - auto mode,2026-11-15 16:22:23,0.0,state
+0,11787,No.2 HO service tank heater - auto start,2026-11-15 16:22:23,1.0,state
+0,11788,No.2 HO service tank heater - auto stop,2026-11-15 16:22:23,0.0,state
+0,11790,No.2 HO service tank heater - running,2026-11-15 16:22:23,0.0,state
+0,11673,No.2 HO transfer pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11675,No.2 HO transfer pump - auto mode,2026-11-15 16:22:23,1.0,state
+0,11671,No.2 HO transfer pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11672,No.2 HO transfer pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11713,No.2 inlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11715,No.2 inlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11711,No.2 inlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11712,No.2 inlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11714,No.2 inlet fan - running,2026-11-15 16:22:23,0.0,state
+0,10482,No.2 mist fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10484,No.2 mist fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,10480,No.2 mist fan - auto start,2026-11-15 16:22:23,0.0,state
+0,10481,No.2 mist fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,10483,No.2 mist fan - running,2026-11-15 16:22:23,0.0,state
+0,11836,No.2 oily water drain pump - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11837,No.2 oily water drain pump - running,2026-11-15 16:22:23,0.0,state
+0,11738,No.2 outlet fan - abnormal trip,2026-11-15 16:22:23,1.0,state
+0,11740,No.2 outlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11736,No.2 outlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11737,No.2 outlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11739,No.2 outlet fan - running,2026-11-15 16:22:23,0.0,state
+0,11718,No.3 inlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11720,No.3 inlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11716,No.3 inlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11717,No.3 inlet fan - auto stop,2026-11-15 16:22:23,1.0,state
+0,11719,No.3 inlet fan - running,2026-11-15 16:22:23,0.0,state
+0,10882,No.3 mist fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,10884,No.3 mist fan - auto mode,2026-11-15 16:22:23,1.0,state
+0,10880,No.3 mist fan - auto start,2026-11-15 16:22:23,0.0,state
+0,10881,No.3 mist fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,10883,No.3 mist fan - running,2026-11-15 16:22:23,0.0,state
+0,11743,No.3 outlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11745,No.3 outlet fan - auto mode,2026-11-15 16:22:23,1.0,state
+0,11741,No.3 outlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11742,No.3 outlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11744,No.3 outlet fan - running,2026-11-15 16:22:23,0.0,state
+0,11723,No.4 inlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11725,No.4 inlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11721,No.4 inlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11722,No.4 inlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11724,No.4 inlet fan - running,2026-11-15 16:22:23,1.0,state
+0,11282,No.4 mist fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11284,No.4 mist fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11280,No.4 mist fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11281,No.4 mist fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11283,No.4 mist fan - running,2026-11-15 16:22:23,1.0,state
+0,11748,No.4 outlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11750,No.4 outlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11746,No.4 outlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11747,No.4 outlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11749,No.4 outlet fan - running,2026-11-15 16:22:23,0.0,state
+0,11728,No.5 inlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11730,No.5 inlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11726,No.5 inlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11727,No.5 inlet fan - auto stop,2026-11-15 16:22:23,0.0,state
+0,11729,No.5 inlet fan - running,2026-11-15 16:22:23,0.0,state
+0,11753,No.5 outlet fan - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11755,No.5 outlet fan - auto mode,2026-11-15 16:22:23,0.0,state
+0,11751,No.5 outlet fan - auto start,2026-11-15 16:22:23,0.0,state
+0,11752,No.5 outlet fan - auto stop,2026-11-15 16:22:23,1.0,state
+0,11754,No.5 outlet fan - running,2026-11-15 16:22:23,0.0,state
+0,11756,Overhead crane - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11757,Overhead crane - running,2026-11-15 16:22:23,0.0,state
+0,11614,Pressure switch for auto back wash filter,2026-11-15 16:22:23,0.0,state
+0,11826,Sludge transfer pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11828,Sludge transfer pump - auto mode,2026-11-15 16:22:23,0.0,state
+0,11824,Sludge transfer pump - auto start,2026-11-15 16:22:23,0.0,state
+0,11825,Sludge transfer pump - auto stop,2026-11-15 16:22:23,0.0,state
+0,11813,Spare - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11833,Spare - auto mode,2026-11-15 16:22:23,0.0,state
+0,11829,Spare - auto start,2026-11-15 16:22:23,1.0,state
+0,11812,Spare - auto stop,2026-11-15 16:22:23,0.0,state
+0,11832,Spare - running,2026-11-15 16:22:23,0.0,state
+0,11626,Thermostat switch for HO engine inlet (1),2026-11-15 16:22:23,1.0,state
+0,11627,Thermostat switch for HO engine inlet (2),2026-11-15 16:22:23,0.0,state
+0,11619,Thermostat switch for line heater (1),2026-11-15 16:22:23,1.0,state
+0,11620,Thermostat switch for line heater (2),2026-11-15 16:22:23,0.0,state
+0,11838,Water supply pump - abnormal trip,2026-11-15 16:22:23,0.0,state
+0,11839,Water supply pump - running,2026-11-15 16:22:23,0.0,state
+1,40023,Cooler water inlet temp,2026-11-15 16:22:23,727.0,°C
+1,40024,Cooler water outlet temp,2026-11-15 16:22:23,764.0,°C
+1,40017,Cooler water pressure,2026-11-15 16:22:23,50.5,MPa
+1,40027,Temp sensor for cooler water before LO cooler,2026-11-15 16:22:23,875.0,°C
+1,40008,Cyl 1 exhaust temp,2026-11-15 16:22:23,172.0,°C
+1,40009,Cyl 2 exhaust temp,2026-11-15 16:22:23,209.0,°C
+1,40010,Cyl 3 exhaust temp,2026-11-15 16:22:23,246.0,°C
+1,40011,Cyl 4 exhaust temp,2026-11-15 16:22:23,283.0,°C
+1,40012,Cyl 5 exhaust temp,2026-11-15 16:22:23,320.0,°C
+1,40013,Cyl 6 exhaust temp,2026-11-15 16:22:23,357.0,°C
+1,40006,Bearing temp (fly-wheel side),2026-11-15 16:22:23,98.0,°C
+1,40053,DO engine inlet flow,2026-11-15 16:22:23,54854506.0,L/h
+1,40028,DO engine inlet temp,2026-11-15 16:22:23,912.0,°C
+1,40055,DO engine return flow,2026-11-15 16:22:23,59704244.0,L/h
+1,40029,DO engine return temp,2026-11-15 16:22:23,949.0,°C
+1,40051,DO transfer flow,2026-11-15 16:22:23,50004768.0,L/h
+1,40018,Engine LO pressure,2026-11-15 16:22:23,54.2,MPa
+1,40038,Engine power,2026-11-15 16:22:23,282.0,kW
+1,40063,Engine running hours,2026-11-15 16:22:23,13566196.0,h
+1,40039,Engine speed,2026-11-15 16:22:23,319.0,rpm
+1,40015,Fuel oil pressure,2026-11-15 16:22:23,43.1,MPa
+1,40036,Generator current,2026-11-15 16:22:23,208.0,A
+1,40034,Generator frequency,2026-11-15 16:22:23,13.4,Hz
+1,40035,Power factor,2026-11-15 16:22:23,1.71,-
+1,40033,Generator voltage,2026-11-15 16:22:23,97.0,V
+1,40059,HO engine inlet flow,2026-11-15 16:22:23,3866720.0,L/h
+1,40030,HO engine inlet temp,2026-11-15 16:22:23,986.0,°C
+1,40061,HO engine return flow,2026-11-15 16:22:23,8716458.0,L/h
+1,40031,HO engine return temp,2026-11-15 16:22:23,23.0,°C
+1,40057,HO transfer flow,2026-11-15 16:22:23,64552982.0,L/h
+1,40020,Intake air pressure,2026-11-15 16:22:23,6.16,MPa
+1,40021,Jacket water inlet temp,2026-11-15 16:22:23,653.0,°C
+1,40022,Jacket water outlet temp,2026-11-15 16:22:23,690.0,°C
+1,40016,Jacket water pressure,2026-11-15 16:22:23,46.8,MPa
+1,10058,Limit switch for change over valve (2),2026-11-15 16:22:23,1.0,state
+1,40025,LO cooler inlet temp,2026-11-15 16:22:23,801.0,°C
+1,40026,LO cooler outlet temp,2026-11-15 16:22:23,838.0,°C
+1,40007,Bearing temp (anti-fly-wheel side),2026-11-15 16:22:23,135.0,°C
+1,40002,Oil mist level,2026-11-15 16:22:23,950.0,%
+1,40032,OMD analog output board,2026-11-15 16:22:23,6.0,mA
+1,40003,Stator winding temp U,2026-11-15 16:22:23,987.0,°C
+1,40004,Stator winding temp V,2026-11-15 16:22:23,24.0,°C
+1,40005,Stator winding temp W,2026-11-15 16:22:23,61.0,°C
+1,40014,T/C inlet temp,2026-11-15 16:22:23,394.0,°C
+1,40001,T/C outlet temp,2026-11-15 16:22:23,913.0,°C
+1,10047,Thermal switch for alternator bearing (anti-fly-wheel side),2026-11-15 16:22:23,0.0,state
+1,10046,Thermal switch for alternator bearing (fly-wheel side),2026-11-15 16:22:23,0.0,state
+1,40019,Turbo LO pressure,2026-11-15 16:22:23,57.9,MPa
+1,10065,VCB status: close,2026-11-15 16:22:23,1.0,state
+1,10067,VCB status: fault (non-close)/trip,2026-11-15 16:22:23,0.0,state
+1,10066,VCB status: open,2026-11-15 16:22:23,0.0,state
+2,40123,Cooler water inlet temp,2026-11-15 16:22:23,427.0,°C
+2,40124,Cooler water outlet temp,2026-11-15 16:22:23,464.0,°C
+2,40117,Cooler water pressure,2026-11-15 16:22:23,20.5,MPa
+2,40127,Temp sensor for cooler water before LO cooler,2026-11-15 16:22:23,575.0,°C
+2,40108,Cyl 1 exhaust temp,2026-11-15 16:22:23,872.0,°C
+2,40109,Cyl 2 exhaust temp,2026-11-15 16:22:23,909.0,°C
+2,40110,Cyl 3 exhaust temp,2026-11-15 16:22:23,946.0,°C
+2,40111,Cyl 4 exhaust temp,2026-11-15 16:22:23,983.0,°C
+2,40112,Cyl 5 exhaust temp,2026-11-15 16:22:23,20.0,°C
+2,40113,Cyl 6 exhaust temp,2026-11-15 16:22:23,57.0,°C
+2,40106,Bearing temp (fly-wheel side),2026-11-15 16:22:23,798.0,°C
+2,40153,DO engine inlet flow,2026-11-15 16:22:23,35193406.0,L/h
+2,40128,DO engine inlet temp,2026-11-15 16:22:23,612.0,°C
+2,40155,DO engine return flow,2026-11-15 16:22:23,40043144.0,L/h
+2,40129,DO engine return temp,2026-11-15 16:22:23,649.0,°C
+2,40151,DO transfer flow,2026-11-15 16:22:23,30343668.0,L/h
+2,40118,Engine LO pressure,2026-11-15 16:22:23,24.2,MPa
+2,40138,Engine power,2026-11-15 16:22:23,982.0,kW
+2,40163,Engine running hours,2026-11-15 16:22:23,59442096.0,h
+2,40139,Engine speed,2026-11-15 16:22:23,19.0,rpm
+2,40115,Fuel oil pressure,2026-11-15 16:22:23,13.1,MPa
+2,40136,Generator current,2026-11-15 16:22:23,908.0,A
+2,40134,Generator frequency,2026-11-15 16:22:23,8.34,Hz
+2,40135,Power factor,2026-11-15 16:22:23,8.71,-
+2,40133,Generator voltage,2026-11-15 16:22:23,797.0,V
+2,40159,HO engine inlet flow,2026-11-15 16:22:23,49742620.0,L/h
+2,40130,HO engine inlet temp,2026-11-15 16:22:23,686.0,°C
+2,40161,HO engine return flow,2026-11-15 16:22:23,54592358.0,L/h
+2,40131,HO engine return temp,2026-11-15 16:22:23,723.0,°C
+2,40157,HO transfer flow,2026-11-15 16:22:23,44892882.0,L/h
+2,40120,Intake air pressure,2026-11-15 16:22:23,3.16,MPa
+2,40121,Jacket water inlet temp,2026-11-15 16:22:23,353.0,°C
+2,40122,Jacket water outlet temp,2026-11-15 16:22:23,390.0,°C
+2,40116,Jacket water pressure,2026-11-15 16:22:23,16.8,MPa
+2,10437,Level switch for DO service tank level high,2026-11-15 16:22:23,0.0,state
+2,10438,Level switch for DO service tank level low,2026-11-15 16:22:23,0.0,state
+2,10458,Limit switch for change over valve (2),2026-11-15 16:22:23,0.0,state
+2,10459,Limit switch for change over valve (3),2026-11-15 16:22:23,0.0,state
+2,10460,Limit switch for change over valve (4),2026-11-15 16:22:23,0.0,state
+2,40125,LO cooler inlet temp,2026-11-15 16:22:23,501.0,°C
+2,40126,LO cooler outlet temp,2026-11-15 16:22:23,538.0,°C
+2,40107,Bearing temp (anti-fly-wheel side),2026-11-15 16:22:23,835.0,°C
+2,40102,Oil mist level,2026-11-15 16:22:23,650.0,%
+2,40132,OMD analog output board,2026-11-15 16:22:23,76.0,mA
+2,40103,Stator winding temp U,2026-11-15 16:22:23,687.0,°C
+2,40104,Stator winding temp V,2026-11-15 16:22:23,724.0,°C
+2,40105,Stator winding temp W,2026-11-15 16:22:23,761.0,°C
+2,40114,T/C inlet temp,2026-11-15 16:22:23,94.0,°C
+2,40101,T/C outlet temp,2026-11-15 16:22:23,613.0,°C
+2,10447,Thermal switch for alternator bearing (anti-fly-wheel side),2026-11-15 16:22:23,0.0,state
+2,10446,Thermal switch for alternator bearing (fly-wheel side),2026-11-15 16:22:23,0.0,state
+2,40119,Turbo LO pressure,2026-11-15 16:22:23,27.9,MPa
+2,10465,VCB status: close,2026-11-15 16:22:23,0.0,state
+2,10467,VCB status: fault (non-close)/trip,2026-11-15 16:22:23,0.0,state
+2,10466,VCB status: open,2026-11-15 16:22:23,0.0,state
+3,40223,Cooler water inlet temp,2026-11-15 16:22:23,127.0,°C
+3,40224,Cooler water outlet temp,2026-11-15 16:22:23,164.0,°C
+3,40217,Cooler water pressure,2026-11-15 16:22:23,90.5,MPa
+3,40227,Temp sensor for cooler water before LO cooler,2026-11-15 16:22:23,275.0,°C
+3,40208,Cyl 1 exhaust temp,2026-11-15 16:22:23,572.0,°C
+3,40209,Cyl 2 exhaust temp,2026-11-15 16:22:23,609.0,°C
+3,40210,Cyl 3 exhaust temp,2026-11-15 16:22:23,646.0,°C
+3,40211,Cyl 4 exhaust temp,2026-11-15 16:22:23,683.0,°C
+3,40212,Cyl 5 exhaust temp,2026-11-15 16:22:23,720.0,°C
+3,40213,Cyl 6 exhaust temp,2026-11-15 16:22:23,757.0,°C
+3,40206,Bearing temp (fly-wheel side),2026-11-15 16:22:23,498.0,°C
+3,40253,DO engine inlet flow,2026-11-15 16:22:23,15532306.0,L/h
+3,40228,DO engine inlet temp,2026-11-15 16:22:23,312.0,°C
+3,40255,DO engine return flow,2026-11-15 16:22:23,20382044.0,L/h
+3,40229,DO engine return temp,2026-11-15 16:22:23,349.0,°C
+3,40251,DO transfer flow,2026-11-15 16:22:23,10682568.0,L/h
+3,40218,Engine LO pressure,2026-11-15 16:22:23,94.2,MPa
+3,40238,Engine power,2026-11-15 16:22:23,682.0,kW
+3,40263,Engine running hours,2026-11-15 16:22:23,39780996.0,h
+3,40239,Engine speed,2026-11-15 16:22:23,719.0,rpm
+3,40215,Fuel oil pressure,2026-11-15 16:22:23,83.1,MPa
+3,40236,Generator current,2026-11-15 16:22:23,608.0,A
+3,40234,Generator frequency,2026-11-15 16:22:23,53.4,Hz
+3,40235,Power factor,2026-11-15 16:22:23,5.71,-
+3,40233,Generator voltage,2026-11-15 16:22:23,497.0,V
+3,40259,HO engine inlet flow,2026-11-15 16:22:23,30081520.0,L/h
+3,40230,HO engine inlet temp,2026-11-15 16:22:23,386.0,°C
+3,40261,HO engine return flow,2026-11-15 16:22:23,34931258.0,L/h
+3,40231,HO engine return temp,2026-11-15 16:22:23,423.0,°C
+3,40257,HO transfer flow,2026-11-15 16:22:23,25231782.0,L/h
+3,40220,Intake air pressure,2026-11-15 16:22:23,0.16,MPa
+3,40221,Jacket water inlet temp,2026-11-15 16:22:23,53.0,°C
+3,40222,Jacket water outlet temp,2026-11-15 16:22:23,90.0,°C
+3,40216,Jacket water pressure,2026-11-15 16:22:23,86.8,MPa
+3,10837,Level switch for DO service tank level high,2026-11-15 16:22:23,0.0,state
+3,10838,Level switch for DO service tank level low,2026-11-15 16:22:23,0.0,state
+3,10858,Limit switch for change over valve (2),2026-11-15 16:22:23,0.0,state
+3,10859,Limit switch for change over valve (3),2026-11-15 16:22:23,0.0,state
+3,10860,Limit switch for change over valve (4),2026-11-15 16:22:23,0.0,state
+3,40225,LO cooler inlet temp,2026-11-15 16:22:23,201.0,°C
+3,40226,LO cooler outlet temp,2026-11-15 16:22:23,238.0,°C
+3,40207,Bearing temp (anti-fly-wheel side),2026-11-15 16:22:23,535.0,°C
+3,40202,Oil mist level,2026-11-15 16:22:23,350.0,%
+3,40232,OMD analog output board,2026-11-15 16:22:23,46.0,mA
+3,40203,Stator winding temp U,2026-11-15 16:22:23,387.0,°C
+3,40204,Stator winding temp V,2026-11-15 16:22:23,424.0,°C
+3,40205,Stator winding temp W,2026-11-15 16:22:23,461.0,°C
+3,40214,T/C inlet temp,2026-11-15 16:22:23,794.0,°C
+3,40201,T/C outlet temp,2026-11-15 16:22:23,313.0,°C
+3,10847,Thermal switch for alternator bearing (anti-fly-wheel side),2026-11-15 16:22:23,0.0,state
+3,10846,Thermal switch for alternator bearing (fly-wheel side),2026-11-15 16:22:23,0.0,state
+3,40219,Turbo LO pressure,2026-11-15 16:22:23,97.9,MPa
+3,10865,VCB status: close,2026-11-15 16:22:23,0.0,state
+3,10867,VCB status: fault (non-close)/trip,2026-11-15 16:22:23,0.0,state
+3,10866,VCB status: open,2026-11-15 16:22:23,0.0,state
+4,40323,Cooler water inlet temp,2026-11-15 16:22:23,827.0,°C
+4,40324,Cooler water outlet temp,2026-11-15 16:22:23,864.0,°C
+4,40317,Cooler water pressure,2026-11-15 16:22:23,60.5,MPa
+4,40327,Temp sensor for cooler water before LO cooler,2026-11-15 16:22:23,975.0,°C
+4,40308,Cyl 1 exhaust temp,2026-11-15 16:22:23,272.0,°C
+4,40309,Cyl 2 exhaust temp,2026-11-15 16:22:23,309.0,°C
+4,40310,Cyl 3 exhaust temp,2026-11-15 16:22:23,346.0,°C
+4,40311,Cyl 4 exhaust temp,2026-11-15 16:22:23,383.0,°C
+4,40312,Cyl 5 exhaust temp,2026-11-15 16:22:23,420.0,°C
+4,40313,Cyl 6 exhaust temp,2026-11-15 16:22:23,457.0,°C
+4,40306,Bearing temp (fly-wheel side),2026-11-15 16:22:23,198.0,°C
+4,40353,DO engine inlet flow,2026-11-15 16:22:23,61408206.0,L/h
+4,40328,DO engine inlet temp,2026-11-15 16:22:23,12.0,°C
+4,40355,DO engine return flow,2026-11-15 16:22:23,720944.0,L/h
+4,40329,DO engine return temp,2026-11-15 16:22:23,49.0,°C
+4,40351,DO transfer flow,2026-11-15 16:22:23,56558468.0,L/h
+4,40318,Engine LO pressure,2026-11-15 16:22:23,64.2,MPa
+4,40338,Engine power,2026-11-15 16:22:23,382.0,kW
+4,40363,Engine running hours,2026-11-15 16:22:23,20119896.0,h
+4,40339,Engine speed,2026-11-15 16:22:23,419.0,rpm
+4,40315,Fuel oil pressure,2026-11-15 16:22:23,53.1,MPa
+4,40336,Generator current,2026-11-15 16:22:23,308.0,A
+4,40334,Generator frequency,2026-11-15 16:22:23,23.4,Hz
+4,40335,Power factor,2026-11-15 16:22:23,2.71,-
+4,40333,Generator voltage,2026-11-15 16:22:23,197.0,V
+4,40359,HO engine inlet flow,2026-11-15 16:22:23,10420420.0,L/h
+4,40330,HO engine inlet temp,2026-11-15 16:22:23,86.0,°C
+4,40361,HO engine return flow,2026-11-15 16:22:23,15270158.0,L/h
+4,40331,HO engine return temp,2026-11-15 16:22:23,123.0,°C
+4,40357,HO transfer flow,2026-11-15 16:22:23,5570682.0,L/h
+4,40320,Intake air pressure,2026-11-15 16:22:23,7.16,MPa
+4,40321,Jacket water inlet temp,2026-11-15 16:22:23,753.0,°C
+4,40322,Jacket water outlet temp,2026-11-15 16:22:23,790.0,°C
+4,40316,Jacket water pressure,2026-11-15 16:22:23,56.8,MPa
+4,11237,Level switch for DO service tank level high,2026-11-15 16:22:23,0.0,state
+4,11238,Level switch for DO service tank level low,2026-11-15 16:22:23,0.0,state
+4,11258,Limit switch for change over valve (2),2026-11-15 16:22:23,0.0,state
+4,11259,Limit switch for change over valve (3),2026-11-15 16:22:23,0.0,state
+4,11260,Limit switch for change over valve (4),2026-11-15 16:22:23,0.0,state
+4,40325,LO cooler inlet temp,2026-11-15 16:22:23,901.0,°C
+4,40326,LO cooler outlet temp,2026-11-15 16:22:23,938.0,°C
+4,40307,Bearing temp (anti-fly-wheel side),2026-11-15 16:22:23,235.0,°C
+4,40302,Oil mist level,2026-11-15 16:22:23,50.0,%
+4,40332,OMD analog output board,2026-11-15 16:22:23,16.0,mA
+4,40303,Stator winding temp U,2026-11-15 16:22:23,87.0,°C
+4,40304,Stator winding temp V,2026-11-15 16:22:23,124.0,°C
+4,40305,Stator winding temp W,2026-11-15 16:22:23,161.0,°C
+4,40314,T/C inlet temp,2026-11-15 16:22:23,494.0,°C
+4,40301,T/C outlet temp,2026-11-15 16:22:23,13.0,°C
+4,11247,Thermal switch for alternator bearing (anti-fly-wheel side),2026-11-15 16:22:23,0.0,state
+4,11246,Thermal switch for alternator bearing (fly-wheel side),2026-11-15 16:22:23,0.0,state
+4,40319,Turbo LO pressure,2026-11-15 16:22:23,67.9,MPa
+4,11265,VCB status: close,2026-11-15 16:22:23,0.0,state
+4,11267,VCB status: fault (non-close)/trip,2026-11-15 16:22:23,0.0,state
+4,11266,VCB status: open,2026-11-15 16:22:23,0.0,state
+0,11629,Pressure switch for DO piping,2026-11-15 16:22:23,0.0,state
+0,11607,Level switch for DO service tank level control,2026-11-15 16:22:23,0.0,state
+0,10037,D/G#1 level switch for DO service tank level high,2026-11-15 16:22:23,1.0,state
+0,10038,D/G#1 level switch for DO service tank level low,2026-11-15 16:22:23,0.0,state
+0,11763,DO unloading pump - running,2026-11-15 16:22:23,0.0,state
+0,11630,Thermostat switch for drain tank,2026-11-15 16:22:23,0.0,state
+0,11631,Thermostat switch for drain tank heater,2026-11-15 16:22:23,0.0,state
+0,11612,Level switch for FO drain tank level control,2026-11-15 16:22:23,1.0,state
+0,11613,Level switch for FO drain tank,2026-11-15 16:22:23,0.0,state
+0,11628,Pressure switch for HO piping,2026-11-15 16:22:23,0.0,state
+0,11633,HO purifier abnormal,2026-11-15 16:22:23,1.0,state
+0,11776,No.1 HO purifier heater - fault,2026-11-15 16:22:23,0.0,state
+0,11777,No.2 HO purifier heater - fault,2026-11-15 16:22:23,0.0,state
+0,11625,Thermostat switch for HO service tank heater (2),2026-11-15 16:22:23,0.0,state
+0,11624,Thermostat switch for HO service tank (upper),2026-11-15 16:22:23,0.0,state
+0,11623,Thermostat switch for HO service tank heater (1),2026-11-15 16:22:23,0.0,state
+0,11611,Level switch for HO service tank level low,2026-11-15 16:22:23,0.0,state
+0,11621,Thermostat sensor for HO settling tank,2026-11-15 16:22:23,0.0,state
+0,11610,Level switch for HO settling tank level control,2026-11-15 16:22:23,0.0,state
+0,11608,Level switch for HO settling tank level high,2026-11-15 16:22:23,0.0,state
+0,11609,Level switch for HO settling tank level low,2026-11-15 16:22:23,0.0,state
+0,11622,Thermostat sensor for HO settling tank heater,2026-11-15 16:22:23,0.0,state
+0,11765,HO unloading pump - running,2026-11-15 16:22:23,0.0,state
+0,11659,No.1 DO feed pump - running,2026-11-15 16:22:23,0.0,state
+0,11649,No.1 DO transfer pump - running,2026-11-15 16:22:23,0.0,state
+0,11699,No.1 FO drain pump - running,2026-11-15 16:22:23,0.0,state
+0,11689,No.1 HO feed pump - running,2026-11-15 16:22:23,1.0,state
+0,11679,No.1 HO pressure pump - running,2026-11-15 16:22:23,0.0,state
+0,11779,No.1 HO purifier pump - running,2026-11-15 16:22:23,0.0,state
+0,11669,No.1 HO transfer pump - running,2026-11-15 16:22:23,0.0,state
+0,11664,No.2 DO feed pump - running,2026-11-15 16:22:23,0.0,state
+0,11654,No.2 DO transfer pump - running,2026-11-15 16:22:23,1.0,state
+0,11704,No.2 FO drain pump - running,2026-11-15 16:22:23,0.0,state
+0,11694,No.2 HO feed pump - running,2026-11-15 16:22:23,0.0,state
+0,11684,No.2 HO pressure pump - running,2026-11-15 16:22:23,0.0,state
+0,11781,No.2 HO purifier pump - running,2026-11-15 16:22:23,0.0,state
+0,11674,No.2 HO transfer pump - running,2026-11-15 16:22:23,0.0,state
+0,11635,Level switch for sludge tank,2026-11-15 16:22:23,0.0,state
+0,11827,Sludge transfer pump - running,2026-11-15 16:22:23,0.0,state
+0,11759,Viscosity controller - fault,2026-11-15 16:22:23,1.0,state
+0,40401,Pressure sensor for air receiver (1),2026-11-15 16:22:23,7.13,MPa
+0,40402,Pressure sensor for air receiver (2),2026-11-15 16:22:23,7.5,MPa
+0,40403,Pressure sensor for air receiver (3),2026-11-15 16:22:23,7.87,MPa

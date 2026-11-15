@@ -56,7 +56,8 @@ HMI/
     collector_admin_api.py  start/stop the data collector and fuel calculation
     sqlite_admin_api.py  database browser, export, backup
     signal_config.py     resolves {"signal": id} references in pages
-    manage.py            set-password, check-config
+    manage.py            set-password, check-config, sync-signals, migrate-history
+    signal_sync.py       CSV -> signals.json sync and history channel renames
     data_collector/      collector script + daily fuel calculation
     test_*.py            backend tests (unittest)
   src/
@@ -89,7 +90,7 @@ affects the pages that use it.
 ### History screens (Pressure/Exhaust trend, Fuel consumption)
 
 The collector (`data_collector/modbus_csv_db_collector.py`) stores every signal in a
-long table `Engine, Channel Description, Timestamp, Value, Unit` (default file
+long table `Engine, Address, Channel Description, Timestamp, Value, Unit` (default file
 `backend/database/database`, 60-day retention). `database_api.py` reads it; each screen
 is configured by one section of `settings.json`:
 
@@ -124,11 +125,36 @@ references the signal picks it up on the next poll. Then validate:
 cd backend && ../.venv/Scripts/python manage.py check-config
 ```
 
+### Sync signals with the PLC data-mapping CSV
+
+The PLC mapping CSV [`Ormin_data_mappingv2.csv`](Ormin_data_mappingv2.csv) (`data_type,address,label,...`) is the reference list of points.
+`sync-signals` gives every signal its CSV label in one style (sentence case, `LO`, `DO`,
+`HO`, `T/C`... kept in capitals; the `D/G#n` prefix dropped for engine signals), adds
+labelled CSV rows that no signal reads yet, and uses the label as the history channel.
+Known CSV mistakes are corrected in `CSV_CORRECTIONS` in `backend/signal_sync.py`.
+
+```bash
+cd backend
+../.venv/Scripts/python manage.py sync-signals --csv ../Ormin_data_mappingv2.csv --dry-run
+../.venv/Scripts/python manage.py sync-signals --csv ../Ormin_data_mappingv2.csv
+```
+
+Renamed history channels are recorded in `backend/config/history_renames.json`. On a
+machine that already has history (the Pi), stop the collector and rename the stored rows
+once so trends and consumption keep their past data (this also fills `Address` on
+rows recorded before that column existed):
+
+```bash
+cd backend && ../.venv/Scripts/python manage.py migrate-history --dry-run
+cd backend && ../.venv/Scripts/python manage.py migrate-history
+```
+
 ### Add a value to a live screen
 
 1. Add the signal to `signals.json` with a stable id, e.g. `"engine_1.new_temp"`.
 2. Reference it from the page in `pages.json`:
-   `{"signal": "engine_1.new_temp", "key": "newTemp", "label": "New Temp", "unit": "°C"}`.
+   `{"signal": "engine_1.new_temp", "key": "newTemp", "unit": "°C"}`. The signal label
+   is shown; add `"label"` only to show different text (P&ID labels are SVG element ids).
 3. Read `payload.sections...` in the page component. The collector stores the
    signal in history automatically (set `"history": {"enabled": false}` to skip it).
 
@@ -160,7 +186,7 @@ Add an entry to `SERIES` in `src/pages/PressureTrend.jsx` or `ExhTempTrend.jsx`.
 
 | Endpoint | Description |
 | --- | --- |
-| `GET /api/<page>` | live page payload (`overview`, `engine`, `alarm`, `device_status_1`, `device_status_2`, `pid`) |
+| `GET /api/<page>` | live page payload (`overview`, `engine`, `alarm`, `device_status`, `pid`) |
 | `GET /api/modbus-status` | PLC connectivity from the last poll |
 | `GET /api/health` | backend and poller health |
 | `GET /api/debug/modbus-snapshot` | raw register/bit values (admin only) |

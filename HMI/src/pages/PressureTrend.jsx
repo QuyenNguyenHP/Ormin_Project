@@ -6,7 +6,7 @@ import { barToMpa } from "../utils/trendData";
 // database; yAxisIndex 0 = pressure axis (left), 1 = load axis (right).
 const SERIES = [
   {
-    channelDescription: "Engine Power",
+    channelDescription: "Engine power",
     dataKey: "enginePower",
     name: "Engine Power",
     color: "#c57e22",
@@ -15,7 +15,7 @@ const SERIES = [
     defaultUnit: "kW",
   },
   {
-    channelDescription: "Fuel Oil Pressure",
+    channelDescription: "Fuel oil pressure",
     dataKey: "fuelOilPressure",
     name: "Fuel Oil Pressure",
     color: "#f97316",
@@ -25,7 +25,7 @@ const SERIES = [
     transformValue: barToMpa,
   },
   {
-    channelDescription: "Engine LO Pressure",
+    channelDescription: "Engine LO pressure",
     dataKey: "engineLoPressure",
     name: "Engine LO Pressure",
     color: "#38bdf8",
@@ -35,7 +35,7 @@ const SERIES = [
     transformValue: barToMpa,
   },
   {
-    channelDescription: "Intake Air Pressure",
+    channelDescription: "Intake air pressure",
     dataKey: "intakeAirPressure",
     name: "Intake Air Pressure",
     color: "#22c55e",
@@ -45,7 +45,7 @@ const SERIES = [
     transformValue: barToMpa,
   },
   {
-    channelDescription: "Cooler Water Pressure",
+    channelDescription: "Cooler water pressure",
     dataKey: "coolerWaterPressure",
     name: "Cooler Water Pressure",
     color: "#e879f9",

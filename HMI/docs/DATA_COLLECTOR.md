@@ -51,7 +51,10 @@ gộp kiểu cũ).
 ## Dữ liệu đầu ra
 
 Mỗi snapshot tạo một CSV mới và ghi cùng các dòng vào SQLite:
-`Engine, Channel Description, Timestamp, Value, Unit`.
+`Engine, Address, Channel Description, Timestamp, Value, Unit`.
+`Address` là địa chỉ Modbus hiển thị (ví dụ 40038, 10001); với int32/uint32 là địa chỉ
+high word. Database tạo trước khi có cột này được tự thêm cột `Address` ở lần ghi đầu;
+chạy `python manage.py migrate-history` để điền địa chỉ cho các dòng cũ.
 Digital lưu 0/1 với đơn vị `state`. Timestamp dùng UTC.
 Database và bảng/index được tạo khi ghi snapshot đầu tiên. SQLite giữ lịch sử
 60 ngày theo cấu hình; CSV không tự xóa theo chính sách này.

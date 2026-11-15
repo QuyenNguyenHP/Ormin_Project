@@ -5,7 +5,7 @@ import { fetchExhTempTrendHistory } from "../services/api";
 // database; yAxisIndex 0 = temperature axis (left), 1 = load axis (right).
 const SERIES = [
   {
-    channelDescription: "Engine Power",
+    channelDescription: "Engine power",
     dataKey: "enginePower",
     name: "Engine Power",
     color: "#c52222",
@@ -14,7 +14,7 @@ const SERIES = [
     defaultUnit: "kW",
   },
   {
-    channelDescription: "T/C Outlet Temp",
+    channelDescription: "T/C outlet temp",
     dataKey: "tcOutletTemp",
     name: "T/C Outlet Temp",
     color: "#f97316",
@@ -23,7 +23,7 @@ const SERIES = [
     defaultUnit: "C",
   },
   {
-    channelDescription: "Cyl 1 Exhaust Temp",
+    channelDescription: "Cyl 1 exhaust temp",
     dataKey: "cyl1ExhaustTemp",
     name: "Cyl 1 Exhaust Temp",
     color: "#38bdf8",
@@ -32,7 +32,7 @@ const SERIES = [
     defaultUnit: "C",
   },
   {
-    channelDescription: "Cyl 2 Exhaust Temp",
+    channelDescription: "Cyl 2 exhaust temp",
     dataKey: "cyl2ExhaustTemp",
     name: "Cyl 2 Exhaust Temp",
     color: "#22c55e",
@@ -41,7 +41,7 @@ const SERIES = [
     defaultUnit: "C",
   },
   {
-    channelDescription: "Cyl 3 Exhaust Temp",
+    channelDescription: "Cyl 3 exhaust temp",
     dataKey: "cyl3ExhaustTemp",
     name: "Cyl 3 Exhaust Temp",
     color: "#e879f9",
@@ -50,7 +50,7 @@ const SERIES = [
     defaultUnit: "C",
   },
   {
-    channelDescription: "Cyl 4 Exhaust Temp",
+    channelDescription: "Cyl 4 exhaust temp",
     dataKey: "cyl4ExhaustTemp",
     name: "Cyl 4 Exhaust Temp",
     color: "#facc15",
@@ -59,7 +59,7 @@ const SERIES = [
     defaultUnit: "C",
   },
   {
-    channelDescription: "Cyl 5 Exhaust Temp",
+    channelDescription: "Cyl 5 exhaust temp",
     dataKey: "cyl5ExhaustTemp",
     name: "Cyl 5 Exhaust Temp",
     color: "#fb7185",
@@ -68,7 +68,7 @@ const SERIES = [
     defaultUnit: "C",
   },
   {
-    channelDescription: "Cyl 6 Exhaust Temp",
+    channelDescription: "Cyl 6 exhaust temp",
     dataKey: "cyl6ExhaustTemp",
     name: "Cyl 6 Exhaust Temp",
     color: "#60a5fa",
@@ -77,7 +77,7 @@ const SERIES = [
     defaultUnit: "C",
   },
   {
-    channelDescription: "T/C Inlet Temp",
+    channelDescription: "T/C inlet temp",
     dataKey: "tcInletTemp",
     name: "T/C Inlet Temp",
     color: "#34d399",

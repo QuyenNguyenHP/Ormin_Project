@@ -16,7 +16,7 @@ import { lazy } from "react";
 const Overview = lazy(() => import("./pages/Overview"));
 const Engine = lazy(() => import("./pages/Engine"));
 const EngineStatus = lazy(() => import("./pages/EngineStatus"));
-const DeviceStatus1 = lazy(() => import("./pages/DeviceStatus1"));
+const DeviceStatus = lazy(() => import("./pages/DeviceStatus"));
 const PAndID = lazy(() => import("./pages/PAndID"));
 const PressureTrend = lazy(() => import("./pages/PressureTrend"));
 const ExhTempTrend = lazy(() => import("./pages/ExhTempTrend"));
@@ -49,12 +49,13 @@ export const routes = [
     description: "Engine status monitoring page.",
   },
   {
-    path: "/device-status-1",
-    element: <DeviceStatus1 />,
+    path: "/device-status",
+    element: <DeviceStatus />,
     label: "Device Status",
     icon: "/device-status.svg",
     title: "Device Status",
-    description: "Device status overview with configurable digital indicators.",
+    description: "Status of every pump, fan, heater and switch reported by the PLC.",
+    aliases: ["/device-status-1"],
   },
   {
     path: "/pid",

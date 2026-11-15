@@ -11,7 +11,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -19,7 +19,18 @@ import config_store  # noqa: E402
 import modbus_core  # noqa: E402
 
 DEFAULT_TIMESTAMP_FORMAT = "%Y-%m-%d %H:%M:%S"
-CSV_COLUMNS = ["Engine", "Channel Description", "Timestamp", "Value", "Unit"]
+CSV_COLUMNS = ["Engine", "Address", "Channel Description", "Timestamp", "Value", "Unit"]
+
+
+class HistoryRow(NamedTuple):
+    """One reading, in CSV column order. Address is the visible Modbus address (40038, 10001)."""
+
+    engine: int
+    address: int
+    channel_description: str
+    timestamp: str
+    value: float
+    unit: str
 
 
 @dataclass(frozen=True)
@@ -114,7 +125,7 @@ def parse_points(config: dict[str, Any]) -> list[PointConfig]:
 def read_snapshot(
     modbus_config: dict[str, Any],
     points: list[PointConfig],
-) -> list[tuple[int, str, str, float, str]]:
+) -> list[HistoryRow]:
     timestamp_format = str(modbus_config.get("timestamp_format", DEFAULT_TIMESTAMP_FORMAT))
     timestamp = datetime.now(timezone.utc).strftime(timestamp_format)
     unit_id = int(modbus_config.get("unit_id", 1))
@@ -126,8 +137,9 @@ def read_snapshot(
         client.close()
 
     return [
-        (
+        HistoryRow(
             point.engine,
+            point.address,
             point.channel_description,
             timestamp,
             float(modbus_core.scale_value(modbus_core.raw_value(point, data), point.scale, point.precision)),
@@ -139,7 +151,7 @@ def read_snapshot(
 
 def write_rows_to_new_csv(
     csv_directory: Path,
-    rows: list[tuple[int, str, str, float, str]],
+    rows: list[HistoryRow],
     filename_prefix: str = "modbus_history",
 ) -> Path:
     csv_directory.mkdir(parents=True, exist_ok=True)
@@ -162,6 +174,7 @@ def create_table(connection: sqlite3.Connection, table_name: str) -> None:
         f"""
         CREATE TABLE IF NOT EXISTS {quoted_table} (
             "Engine" INTEGER NOT NULL,
+            "Address" INTEGER,
             "Channel Description" TEXT NOT NULL,
             "Timestamp" DATETIME NOT NULL,
             "Value" REAL NOT NULL,
@@ -170,6 +183,9 @@ def create_table(connection: sqlite3.Connection, table_name: str) -> None:
         )
         """
     )
+    columns = {row[1] for row in connection.execute(f"PRAGMA table_info({quoted_table})")}
+    if "Address" not in columns:  # databases created before the Address column existed
+        connection.execute(f'ALTER TABLE {quoted_table} ADD COLUMN "Address" INTEGER')
     connection.execute(
         f"""
         CREATE INDEX IF NOT EXISTS {quote_identifier(f'idx_{table_name}_engine_timestamp')}
@@ -181,7 +197,7 @@ def create_table(connection: sqlite3.Connection, table_name: str) -> None:
 def import_rows_to_database(
     database_path: Path,
     table_name: str,
-    rows: list[tuple[int, str, str, float, str]],
+    rows: list[HistoryRow],
     retention_days: int | None = 60,
 ) -> tuple[int, int]:
     ensure_parent_directory(database_path)
@@ -203,32 +219,34 @@ def import_rows_to_database(
                   AND "Channel Description" = ?
                   AND "Timestamp" = ?
                 """,
-                row[:3],
+                (row.engine, row.channel_description, row.timestamp),
             ).fetchone()
 
             cursor.execute(
                 f"""
                 INSERT INTO {quoted_table} (
                     "Engine",
+                    "Address",
                     "Channel Description",
                     "Timestamp",
                     "Value",
                     "Unit"
                 )
-                VALUES (?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?)
                 ON CONFLICT("Engine", "Channel Description", "Timestamp")
                 DO UPDATE SET
+                    "Address" = excluded."Address",
                     "Value" = excluded."Value",
                     "Unit" = excluded."Unit"
                 """,
-                row,
+                tuple(row),
             )
 
             if existing_row is None:
                 inserted_count += 1
                 continue
 
-            if float(existing_row[0]) != row[3] or str(existing_row[1]) != row[4]:
+            if float(existing_row[0]) != row.value or str(existing_row[1]) != row.unit:
                 updated_count += 1
 
         if retention_days is not None and retention_days > 0:
@@ -243,7 +261,7 @@ def import_rows_to_database(
 
 
 def print_snapshot_summary(
-    rows: list[tuple[int, str, str, float, str]],
+    rows: list[HistoryRow],
     inserted_count: int,
     updated_count: int,
     csv_path: Path,
@@ -252,7 +270,7 @@ def print_snapshot_summary(
 ) -> None:
     print(f"Collected rows: {len(rows)}")
     if rows:
-        print(f"Timestamp: {rows[0][2]}")
+        print(f"Timestamp: {rows[0].timestamp}")
     print(f"CSV file: {csv_path}")
     print(f"Database: {database_path}")
     print(f"Table: {table_name}")

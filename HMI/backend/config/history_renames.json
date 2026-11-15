@@ -1,0 +1,5472 @@
+[
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Overspeed [DI 10001]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Over speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "T/C LO Filter Differential Pressure Switch [DI 10030]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "T/C LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Oil Mist Detector Minor Fault [DI 10018]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Light fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Oil Mist Detector System Fault [DI 10019]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Light fault of oil mist detector system failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Engine LO Pressure Switch (1st) [DI 10020]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO pressure switch for engine (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "LO Priming Pressure Switch [DI 10021]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO pressure switch for priming"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "C.W Pressure Switch [DI 10022]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cooler water pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "T/C LO Pressure Switch (1st) [DI 10023]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO pressure switch for turbocharger (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Temp Switch (1st) [DI 10024]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water thermal switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "C.W Temp Switch [DI 10025]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cooler water thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "LO Temp Switch [DI 10026]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Start Failure [DI 10002]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Engine start failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "LO Sump Tank Level Switch [DI 10027]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO sump tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Pressure Switch (1st) [DI 10028]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water pressure switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "LO Filter Differential Pressure Switch [DI 10029]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "FO Leak Tank Level Switch [DI 10031]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "FO leak tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "C.W Flow [DI 10032]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cooler water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "C.W Expansion Tank Level Switch [DI 10033]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Level switch for CW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "C.W Expansion Tank Level Switch [DI 10034]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Level switch for CW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Expansion Tank Level Switch [DI 10035]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Level switch for JW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Expansion Tank Level Switch [DI 10036]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Level switch for JW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "T/C Gas Outlet Temp Switch (2nd) [DI 10003]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Turbocharger gas outlet temp switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "FO Pressure Switch [DI 10039]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "FO pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Mechanical Overspeed [DI 10045]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Over speed (mechanical side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Rated Speed [DI 10048]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Rated speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Low Speed [DI 10049]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Low speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Start Solenoid Valve [DI 10050]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Starting solenoid valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Fuel Shutdown Device [DI 10051]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Fuel shut down device"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Fuel Control Piston Solenoid Valve [DI 10052]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Fuel control piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Oil Mist Detector Major Fault [DI 10004]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Heavy fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Fuel Cutoff Piston Solenoid Valve [DI 10053]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Fuel oil cut piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Governor Handle Switch [DI 10054]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Governor handle switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Turning Handle Out Position Switch [DI 10055]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Turning handle position switch (on at turning device out)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "T/C Gas Outlet Temp Switch (1st) [DI 10056]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Turbocharger gas outlet temp switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Changeover Valve Limit Switch [DI 10057]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Limit switch for change over valve (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Engine LO Pressure Switch (2nd) [DI 10005]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO pressure switch for engine (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Temp Switch (2nd) [DI 10006]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water thermal switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "T/C LO Pressure Switch (2nd) [DI 10007]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO pressure switch for turbocharger (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Pressure Switch (2nd) [DI 10008]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water pressure switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Flow [DI 10012]"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Overspeed [DI 10401]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Over speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "T/C LO Filter Differential Pressure Switch [DI 10430]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "T/C LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Oil Mist Detector Minor Fault [DI 10418]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Light fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Oil Mist Detector System Fault [DI 10419]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Light fault of oil mist detector system failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Engine LO Pressure Switch (1st) [DI 10420]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO pressure switch for engine (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "LO Priming Pressure Switch [DI 10421]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO pressure switch for priming"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "C.W Pressure Switch [DI 10422]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cooler water pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "T/C LO Pressure Switch (1st) [DI 10423]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO pressure switch for turbocharger (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Temp Switch (1st) [DI 10424]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water thermal switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "C.W Temp Switch [DI 10425]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cooler water thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "LO Temp Switch [DI 10426]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Start Failure [DI 10402]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Engine start failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "LO Sump Tank Level Switch [DI 10427]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO sump tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Pressure Switch (1st) [DI 10428]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water pressure switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "LO Filter Differential Pressure Switch [DI 10429]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "FO Leak Tank Level Switch [DI 10431]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "FO leak tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "C.W Flow [DI 10432]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cooler water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "C.W Expansion Tank Level Switch [DI 10433]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Level switch for CW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "C.W Expansion Tank Level Switch [DI 10434]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Level switch for CW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Expansion Tank Level Switch [DI 10435]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Level switch for JW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Expansion Tank Level Switch [DI 10436]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Level switch for JW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "T/C Gas Outlet Temp Switch (2nd) [DI 10403]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Turbocharger gas outlet temp switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "FO Pressure Switch [DI 10439]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "FO pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Mechanical Overspeed [DI 10445]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Over speed (mechanical side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Rated Speed [DI 10448]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Rated speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Low Speed [DI 10449]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Low speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Start Solenoid Valve [DI 10450]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Starting solenoid valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Fuel Shutdown Device [DI 10451]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Fuel shut down device"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Fuel Control Piston Solenoid Valve [DI 10452]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Fuel control piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Oil Mist Detector Major Fault [DI 10404]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Heavy fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Fuel Cutoff Piston Solenoid Valve [DI 10453]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Fuel oil cut piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Governor Handle Switch [DI 10454]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Governor handle switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Turning Handle Out Position Switch [DI 10455]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Turning handle position switch (on at turning device out)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "T/C Gas Outlet Temp Switch (1st) [DI 10456]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Turbocharger gas outlet temp switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Changeover Valve Limit Switch [DI 10457]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Limit switch for change over valve (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Engine LO Pressure Switch (2nd) [DI 10405]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO pressure switch for engine (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Temp Switch (2nd) [DI 10406]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water thermal switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "T/C LO Pressure Switch (2nd) [DI 10407]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO pressure switch for turbocharger (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Pressure Switch (2nd) [DI 10408]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water pressure switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Flow [DI 10412]"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Overspeed [DI 10801]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Over speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "T/C LO Filter Differential Pressure Switch [DI 10830]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "T/C LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Oil Mist Detector Minor Fault [DI 10818]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Light fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Oil Mist Detector System Fault [DI 10819]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Light fault of oil mist detector system failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Engine LO Pressure Switch (1st) [DI 10820]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO pressure switch for engine (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "LO Priming Pressure Switch [DI 10821]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO pressure switch for priming"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "C.W Pressure Switch [DI 10822]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cooler water pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "T/C LO Pressure Switch (1st) [DI 10823]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO pressure switch for turbocharger (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Temp Switch (1st) [DI 10824]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water thermal switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "C.W Temp Switch [DI 10825]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cooler water thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "LO Temp Switch [DI 10826]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Start Failure [DI 10802]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Engine start failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "LO Sump Tank Level Switch [DI 10827]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO sump tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Pressure Switch (1st) [DI 10828]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water pressure switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "LO Filter Differential Pressure Switch [DI 10829]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "FO Leak Tank Level Switch [DI 10831]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "FO leak tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "C.W Flow [DI 10832]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cooler water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "C.W Expansion Tank Level Switch [DI 10833]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Level switch for CW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "C.W Expansion Tank Level Switch [DI 10834]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Level switch for CW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Expansion Tank Level Switch [DI 10835]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Level switch for JW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Expansion Tank Level Switch [DI 10836]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Level switch for JW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "T/C Gas Outlet Temp Switch (2nd) [DI 10803]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Turbocharger gas outlet temp switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "FO Pressure Switch [DI 10839]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "FO pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Mechanical Overspeed [DI 10845]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Over speed (mechanical side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Rated Speed [DI 10848]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Rated speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Low Speed [DI 10849]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Low speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Start Solenoid Valve [DI 10850]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Starting solenoid valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Fuel Shutdown Device [DI 10851]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Fuel shut down device"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Fuel Control Piston Solenoid Valve [DI 10852]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Fuel control piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Oil Mist Detector Major Fault [DI 10804]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Heavy fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Fuel Cutoff Piston Solenoid Valve [DI 10853]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Fuel oil cut piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Governor Handle Switch [DI 10854]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Governor handle switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Turning Handle Out Position Switch [DI 10855]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Turning handle position switch (on at turning device out)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "T/C Gas Outlet Temp Switch (1st) [DI 10856]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Turbocharger gas outlet temp switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Changeover Valve Limit Switch [DI 10857]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Limit switch for change over valve (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Engine LO Pressure Switch (2nd) [DI 10805]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO pressure switch for engine (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Temp Switch (2nd) [DI 10806]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water thermal switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "T/C LO Pressure Switch (2nd) [DI 10807]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO pressure switch for turbocharger (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Pressure Switch (2nd) [DI 10808]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water pressure switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Flow [DI 10812]"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Overspeed [DI 11201]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Over speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Oil Mist Detector Minor Fault [DI 11218]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Light fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Oil Mist Detector System Fault [DI 11219]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Light fault of oil mist detector system failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Engine LO Pressure Switch (1st) [DI 11220]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO pressure switch for engine (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "LO Priming Pressure Switch [DI 11221]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO pressure switch for priming"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "C.W Pressure Switch [DI 11222]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cooler water pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "T/C LO Pressure Switch (1st) [DI 11223]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO pressure switch for turbocharger (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Temp Switch (1st) [DI 11224]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water thermal switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "C.W Temp Switch [DI 11225]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cooler water thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "LO Temp Switch [DI 11226]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO thermal switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "LO Sump Tank Level Switch [DI 11227]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO sump tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Start Failure [DI 11202]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Engine start failure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Pressure Switch (1st) [DI 11228]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water pressure switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "LO Filter Differential Pressure Switch [DI 11229]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "T/C LO Filter Differential Pressure Switch [DI 11230]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "T/C LO filter differential pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "FO Leak Tank Level Switch [DI 11231]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "FO leak tank level switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "C.W Flow [DI 11232]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cooler water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "C.W Expansion Tank Level Switch [DI 11233]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Level switch for CW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "C.W Expansion Tank Level Switch [DI 11234]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Level switch for CW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Expansion Tank Level Switch [DI 11235]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Level switch for JW expansion tank (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Expansion Tank Level Switch [DI 11236]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Level switch for JW expansion tank (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "T/C Gas Outlet Temp Switch (2nd) [DI 11203]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Turbocharger gas outlet temp switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "FO Pressure Switch [DI 11239]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "FO pressure switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Mechanical Overspeed [DI 11245]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Over speed (mechanical side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Rated Speed [DI 11248]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Rated speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Low Speed [DI 11249]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Low speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Start Solenoid Valve [DI 11250]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Starting solenoid valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Fuel Shutdown Device [DI 11251]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Fuel shut down device"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Fuel Control Piston Solenoid Valve [DI 11252]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Fuel control piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Oil Mist Detector Major Fault [DI 11204]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Heavy fault of oil mist detector"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Fuel Cutoff Piston Solenoid Valve [DI 11253]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Fuel oil cut piston magnetic valve"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Governor Handle Switch [DI 11254]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Governor handle switch"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Turning Handle Out Position Switch [DI 11255]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Turning handle position switch (on at turning device out)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "T/C Gas Outlet Temp Switch (1st) [DI 11256]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Turbocharger gas outlet temp switch (1st)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Changeover Valve Limit Switch [DI 11257]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Limit switch for change over valve (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Engine LO Pressure Switch (2nd) [DI 11205]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO pressure switch for engine (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Temp Switch (2nd) [DI 11206]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water thermal switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "T/C LO Pressure Switch (2nd) [DI 11207]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO pressure switch for turbocharger (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Pressure Switch (2nd) [DI 11208]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water pressure switch (2nd)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Flow [DI 11212]"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water flow relay"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 1 Abnormal Trip [devices.air_compressor_1_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 air compressor - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 1 Auto Mode [devices.air_compressor_1_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 air compressor - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 1 Auto Start [devices.air_compressor_1_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 air compressor - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 1 Auto Stop [devices.air_compressor_1_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 air compressor - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 1 Running [devices.air_compressor_1_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 air compressor - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 2 Abnormal Trip [devices.air_compressor_2_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Air compressor 2 abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 2 Auto Mode [devices.air_compressor_2_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 air compressor - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 2 Auto Start [devices.air_compressor_2_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 air compressor - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 2 Auto Stop [devices.air_compressor_2_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 air compressor - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Air Compressor 2 Running [devices.air_compressor_2_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 air compressor - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Alternator Space Heater Abnormal Trip [devices.engine_1_alternator_space_heater_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 alternator space heater - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Alternator Space Heater Auto Mode [devices.engine_1_alternator_space_heater_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 alternator space heater - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Alternator Space Heater Auto Start [devices.engine_1_alternator_space_heater_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 alternator space heater - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Alternator Space Heater Auto Stop [devices.engine_1_alternator_space_heater_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 alternator space heater - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Alternator Space Heater Running [devices.engine_1_alternator_space_heater_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 alternator space heater - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 DO/HO Inlet Changeover Valve Energized [devices.engine_1_do_ho_inlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 DO/HO inlet change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 DO/HO Outlet Changeover Valve Energized [devices.engine_1_do_ho_outlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 DO/HO out change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 LO Priming Pump Abnormal Trip [devices.engine_1_lo_priming_pump_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 LO priming pump - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 LO Priming Pump Auto Mode [devices.engine_1_lo_priming_pump_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 LO priming pump - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 LO Priming Pump Auto Start [devices.engine_1_lo_priming_pump_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 LO priming pump - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 LO Priming Pump Auto Stop [devices.engine_1_lo_priming_pump_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 LO priming pump - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 LO Priming Pump Running [devices.engine_1_lo_priming_pump_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 LO priming pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Turning Motor Abnormal Trip [devices.engine_1_turning_motor_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 turning motor - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Turning Motor FWD Running [devices.engine_1_turning_motor_fwd_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 turning motor - FWD running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Turning Motor Remote Mode [devices.engine_1_turning_motor_remote_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 turning motor - remote mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 1 Turning Motor Rev Running [devices.engine_1_turning_motor_rev_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 turning motor - rev running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Alternator Space Heater Abnormal Trip [devices.engine_2_alternator_space_heater_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 alternator space heater - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Alternator Space Heater Auto Mode [devices.engine_2_alternator_space_heater_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 alternator space heater - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Alternator Space Heater Auto Start [devices.engine_2_alternator_space_heater_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 alternator space heater - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Alternator Space Heater Auto Stop [devices.engine_2_alternator_space_heater_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 alternator space heater - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Alternator Space Heater Running [devices.engine_2_alternator_space_heater_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 alternator space heater - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 DO/HO Inlet Changeover Valve Energized [devices.engine_2_do_ho_inlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 DO/HO inlet change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 DO/HO Outlet Changeover Valve Energized [devices.engine_2_do_ho_outlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 DO/HO out change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 LO Priming Pump Abnormal Trip [devices.engine_2_lo_priming_pump_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 LO priming pump - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 LO Priming Pump Auto Mode [devices.engine_2_lo_priming_pump_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 LO priming pump - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 LO Priming Pump Auto Start [devices.engine_2_lo_priming_pump_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 LO priming pump - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 LO Priming Pump Auto Stop [devices.engine_2_lo_priming_pump_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 LO priming pump - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 LO Priming Pump Running [devices.engine_2_lo_priming_pump_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 LO priming pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Turning Motor Abnormal Trip [devices.engine_2_turning_motor_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 turning motor - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Turning Motor FWD Running [devices.engine_2_turning_motor_fwd_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 turning motor - FWD running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Turning Motor Remote Mode [devices.engine_2_turning_motor_remote_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 turning motor - remote mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 2 Turning Motor Rev Running [devices.engine_2_turning_motor_rev_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 turning motor - rev running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Alternator Space Heater Abnormal Trip [devices.engine_3_alternator_space_heater_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 alternator space heater - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Alternator Space Heater Auto Mode [devices.engine_3_alternator_space_heater_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 alternator space heater - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Alternator Space Heater Auto Start [devices.engine_3_alternator_space_heater_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 alternator space heater - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Alternator Space Heater Auto Stop [devices.engine_3_alternator_space_heater_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 alternator space heater - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Alternator Space Heater Running [devices.engine_3_alternator_space_heater_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 alternator space heater - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 DO/HO Inlet Changeover Valve Energized [devices.engine_3_do_ho_inlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 DO/HO inlet change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 DO/HO Outlet Changeover Valve Energized [devices.engine_3_do_ho_outlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 DO/HO out change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 LO Priming Pump Abnormal Trip [devices.engine_3_lo_priming_pump_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 LO priming pump - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 LO Priming Pump Auto Mode [devices.engine_3_lo_priming_pump_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 LO priming pump - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 LO Priming Pump Auto Start [devices.engine_3_lo_priming_pump_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 LO priming pump - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 LO Priming Pump Auto Stop [devices.engine_3_lo_priming_pump_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 LO priming pump - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 LO Priming Pump Running [devices.engine_3_lo_priming_pump_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 LO priming pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Turning Motor Abnormal Trip [devices.engine_3_turning_motor_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 turning motor - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Turning Motor FWD Running [devices.engine_3_turning_motor_fwd_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 turning motor - FWD running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Turning Motor Remote Mode [devices.engine_3_turning_motor_remote_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 turning motor - remote mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 3 Turning Motor Rev Running [devices.engine_3_turning_motor_rev_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 turning motor - rev running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Alternator Space Heater Abnormal Trip [devices.engine_4_alternator_space_heater_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 alternator space heater - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Alternator Space Heater Auto Mode [devices.engine_4_alternator_space_heater_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 alternator space heater - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Alternator Space Heater Auto Start [devices.engine_4_alternator_space_heater_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 alternator space heater - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Alternator Space Heater Auto Stop [devices.engine_4_alternator_space_heater_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 alternator space heater - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Alternator Space Heater Running [devices.engine_4_alternator_space_heater_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 alternator space heater - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 DO/HO Inlet Changeover Valve Energized [devices.engine_4_do_ho_inlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 DO/HO inlet change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 DO/HO Outlet Changeover Valve Energized [devices.engine_4_do_ho_outlet_changeover_valve_energized]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 DO/HO out change valve - energize"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 LO Priming Pump Abnormal Trip [devices.engine_4_lo_priming_pump_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 LO priming pump - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 LO Priming Pump Auto Mode [devices.engine_4_lo_priming_pump_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 LO priming pump - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 LO Priming Pump Auto Start [devices.engine_4_lo_priming_pump_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 LO priming pump - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 LO Priming Pump Auto Stop [devices.engine_4_lo_priming_pump_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 LO priming pump - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 LO Priming Pump Running [devices.engine_4_lo_priming_pump_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 LO priming pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Turning Motor Abnormal Trip [devices.engine_4_turning_motor_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 turning motor - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Turning Motor FWD Running [devices.engine_4_turning_motor_fwd_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 turning motor - FWD running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Turning Motor Remote Mode [devices.engine_4_turning_motor_remote_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 turning motor - remote mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Engine 4 Turning Motor Rev Running [devices.engine_4_turning_motor_rev_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 turning motor - rev running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Inline Heater Abnormal Trip [devices.inline_heater_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Inline heater - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Inline Heater Auto Mode [devices.inline_heater_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Inline heater - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Inline Heater Auto Start [devices.inline_heater_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Inline heater - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Inline Heater Auto Stop [devices.inline_heater_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Inline heater - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Inline Heater Running [devices.inline_heater_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Inline heater - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Inlet Fan Abnormal Trip [devices.no_1_inlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 inlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Inlet Fan Auto Mode [devices.no_1_inlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 inlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Inlet Fan Auto Start [devices.no_1_inlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 inlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Inlet Fan Auto Stop [devices.no_1_inlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 inlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Inlet Fan Running [devices.no_1_inlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 inlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Mist Fan Abnormal Trip [devices.no_1_mist_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 mist fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Mist Fan Auto Mode [devices.no_1_mist_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 mist fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Mist Fan Auto Start [devices.no_1_mist_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 mist fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Mist Fan Auto Stop [devices.no_1_mist_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 mist fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Mist Fan Running [devices.no_1_mist_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 mist fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Outlet Fan Abnormal Trip [devices.no_1_outlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 outlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Outlet Fan Auto Mode [devices.no_1_outlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 outlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Outlet Fan Auto Start [devices.no_1_outlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 outlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Outlet Fan Auto Stop [devices.no_1_outlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 outlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.1 Outlet Fan Running [devices.no_1_outlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 outlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Inlet Fan Abnormal Trip [devices.no_2_inlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 inlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Inlet Fan Auto Mode [devices.no_2_inlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 inlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Inlet Fan Auto Start [devices.no_2_inlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 inlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Inlet Fan Auto Stop [devices.no_2_inlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 inlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Inlet Fan Running [devices.no_2_inlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 inlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Mist Fan Abnormal Trip [devices.no_2_mist_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 mist fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Mist Fan Auto Mode [devices.no_2_mist_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 mist fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Mist Fan Auto Start [devices.no_2_mist_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 mist fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Mist Fan Auto Stop [devices.no_2_mist_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 mist fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Mist Fan Running [devices.no_2_mist_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 mist fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Outlet Fan Abnormal Trip [devices.no_2_outlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 outlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Outlet Fan Auto Mode [devices.no_2_outlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 outlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Outlet Fan Auto Start [devices.no_2_outlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 outlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Outlet Fan Auto Stop [devices.no_2_outlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 outlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.2 Outlet Fan Running [devices.no_2_outlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 outlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Inlet Fan Abnormal Trip [devices.no_3_inlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 inlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Inlet Fan Auto Mode [devices.no_3_inlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 inlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Inlet Fan Auto Start [devices.no_3_inlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 inlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Inlet Fan Auto Stop [devices.no_3_inlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 inlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Inlet Fan Running [devices.no_3_inlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 inlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Mist Fan Abnormal Trip [devices.no_3_mist_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 mist fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Mist Fan Auto Mode [devices.no_3_mist_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 mist fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Mist Fan Auto Start [devices.no_3_mist_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 mist fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Mist Fan Auto Stop [devices.no_3_mist_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 mist fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Mist Fan Running [devices.no_3_mist_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 mist fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Outlet Fan Abnormal Trip [devices.no_3_outlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 outlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Outlet Fan Auto Mode [devices.no_3_outlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 outlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Outlet Fan Auto Start [devices.no_3_outlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 outlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Outlet Fan Auto Stop [devices.no_3_outlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 outlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.3 Outlet Fan Running [devices.no_3_outlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.3 outlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Inlet Fan Abnormal Trip [devices.no_4_inlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 inlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Inlet Fan Auto Mode [devices.no_4_inlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 inlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Inlet Fan Auto Start [devices.no_4_inlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 inlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Inlet Fan Auto Stop [devices.no_4_inlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 inlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Inlet Fan Running [devices.no_4_inlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 inlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Mist Fan Abnormal Trip [devices.no_4_mist_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 mist fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Mist Fan Auto Mode [devices.no_4_mist_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 mist fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Mist Fan Auto Start [devices.no_4_mist_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 mist fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Mist Fan Auto Stop [devices.no_4_mist_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 mist fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Mist Fan Running [devices.no_4_mist_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 mist fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Outlet Fan Abnormal Trip [devices.no_4_outlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 outlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Outlet Fan Auto Mode [devices.no_4_outlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 outlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Outlet Fan Auto Start [devices.no_4_outlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 outlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Outlet Fan Auto Stop [devices.no_4_outlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 outlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.4 Outlet Fan Running [devices.no_4_outlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.4 outlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Inlet Fan Abnormal Trip [devices.no_5_inlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 inlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Inlet Fan Auto Mode [devices.no_5_inlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 inlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Inlet Fan Auto Start [devices.no_5_inlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 inlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Inlet Fan Auto Stop [devices.no_5_inlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 inlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Inlet Fan Running [devices.no_5_inlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 inlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Outlet Fan Abnormal Trip [devices.no_5_outlet_fan_abnormal_trip]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 outlet fan - abnormal trip"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Outlet Fan Auto Mode [devices.no_5_outlet_fan_auto_mode]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 outlet fan - auto mode"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Outlet Fan Auto Start [devices.no_5_outlet_fan_auto_start]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 outlet fan - auto start"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Outlet Fan Auto Stop [devices.no_5_outlet_fan_auto_stop]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 outlet fan - auto stop"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "No.5 Outlet Fan Running [devices.no_5_outlet_fan_running]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.5 outlet fan - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cooler Water Inlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cooler water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cooler Water Outlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cooler water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cooler Water Pressure"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cooler water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "CW Before LO Cooler Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Temp sensor for cooler water before LO cooler"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cyl 1 Exhaust Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cyl 1 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cyl 2 Exhaust Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cyl 2 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cyl 3 Exhaust Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cyl 3 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cyl 4 Exhaust Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cyl 4 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cyl 5 Exhaust Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cyl 5 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Cyl 6 Exhaust Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Cyl 6 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "DE Bearing Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Bearing temp (fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "DO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Inlet Flow DG#1"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "DO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "DO Engine Return Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Outlet Flow DG#1"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "DO Engine Return Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "DO Transfer Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Transfer Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "DO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Engine LO Pressure"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Engine LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Engine Power"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Engine power"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Engine Running Hours"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Engine running hours"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Engine Speed"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Engine speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Fuel Oil Pressure"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Fuel oil pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Generator Current"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Generator current"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Generator Frequency"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Generator frequency"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Generator Power Factor"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Power factor"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Generator Voltage"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Generator voltage"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "HO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Inlet Flow DG#1"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "HO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "HO Engine Return Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Outlet Flow DG#1"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "HO Engine Return Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "HO Transfer Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Transfer Flow"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "HO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Intake Air Pressure"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Intake air pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Inlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Outlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "J.W Pressure"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Jacket water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "LO Cooler Inlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO cooler inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "LO Cooler Outlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "LO cooler outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "NDE Bearing Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Bearing temp (anti-fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Oil Mist Level"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Oil mist level"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "OMD Analog Signal"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "OMD analog output board"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Stator Winding Temp U"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Stator winding temp U"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Stator Winding Temp V"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Stator winding temp V"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Stator Winding Temp W"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Stator winding temp W"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "T/C Inlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "T/C inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "T/C Outlet Temp"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "T/C outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 1,
+   "channel": "Turbo LO Pressure"
+  },
+  "to": {
+   "engine": 1,
+   "channel": "Turbo LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cooler Water Inlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cooler water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cooler Water Outlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cooler water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cooler Water Pressure"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cooler water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "CW Before LO Cooler Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Temp sensor for cooler water before LO cooler"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cyl 1 Exhaust Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cyl 1 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cyl 2 Exhaust Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cyl 2 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cyl 3 Exhaust Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cyl 3 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cyl 4 Exhaust Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cyl 4 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cyl 5 Exhaust Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cyl 5 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Cyl 6 Exhaust Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Cyl 6 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "DE Bearing Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Bearing temp (fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "DO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Inlet Flow DG#2"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "DO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "DO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "DO Engine Return Flow"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Outlet Flow DG#2"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "DO Engine Return Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "DO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "DO Transfer Flow"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "DO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Engine LO Pressure"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Engine LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Engine Power"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Engine power"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Engine Running Hours"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Engine running hours"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Engine Speed"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Engine speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Fuel Oil Pressure"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Fuel oil pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Generator Current"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Generator current"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Generator Frequency"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Generator frequency"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Generator Power Factor"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Power factor"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Generator Voltage"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Generator voltage"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "HO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Inlet Flow DG#2"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "HO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "HO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "HO Engine Return Flow"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Outlet Flow DG#2"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "HO Engine Return Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "HO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "HO Transfer Flow"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "HO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Intake Air Pressure"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Intake air pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Inlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Outlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "J.W Pressure"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Jacket water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "LO Cooler Inlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO cooler inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "LO Cooler Outlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "LO cooler outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "NDE Bearing Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Bearing temp (anti-fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Oil Mist Level"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Oil mist level"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "OMD Analog Signal"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "OMD analog output board"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Stator Winding Temp U"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Stator winding temp U"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Stator Winding Temp V"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Stator winding temp V"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Stator Winding Temp W"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Stator winding temp W"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "T/C Inlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "T/C inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "T/C Outlet Temp"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "T/C outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 2,
+   "channel": "Turbo LO Pressure"
+  },
+  "to": {
+   "engine": 2,
+   "channel": "Turbo LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cooler Water Inlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cooler water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cooler Water Outlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cooler water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cooler Water Pressure"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cooler water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "CW Before LO Cooler Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Temp sensor for cooler water before LO cooler"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cyl 1 Exhaust Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cyl 1 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cyl 2 Exhaust Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cyl 2 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cyl 3 Exhaust Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cyl 3 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cyl 4 Exhaust Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cyl 4 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cyl 5 Exhaust Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cyl 5 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Cyl 6 Exhaust Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Cyl 6 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "DE Bearing Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Bearing temp (fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "DO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Inlet Flow DG#3"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "DO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "DO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "DO Engine Return Flow"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Outlet Flow DG#3"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "DO Engine Return Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "DO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "DO Transfer Flow"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "DO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Engine LO Pressure"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Engine LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Engine Power"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Engine power"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Engine Running Hours"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Engine running hours"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Engine Speed"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Engine speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Fuel Oil Pressure"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Fuel oil pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Generator Current"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Generator current"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Generator Frequency"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Generator frequency"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Generator Power Factor"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Power factor"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Generator Voltage"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Generator voltage"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "HO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Inlet Flow DG#3"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "HO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "HO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "HO Engine Return Flow"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Outlet Flow DG#3"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "HO Engine Return Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "HO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "HO Transfer Flow"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "HO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Intake Air Pressure"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Intake air pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Inlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Outlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "J.W Pressure"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Jacket water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "LO Cooler Inlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO cooler inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "LO Cooler Outlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "LO cooler outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "NDE Bearing Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Bearing temp (anti-fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Oil Mist Level"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Oil mist level"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "OMD Analog Signal"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "OMD analog output board"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Stator Winding Temp U"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Stator winding temp U"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Stator Winding Temp V"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Stator winding temp V"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Stator Winding Temp W"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Stator winding temp W"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "T/C Inlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "T/C inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "T/C Outlet Temp"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "T/C outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 3,
+   "channel": "Turbo LO Pressure"
+  },
+  "to": {
+   "engine": 3,
+   "channel": "Turbo LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cooler Water Inlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cooler water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cooler Water Outlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cooler water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cooler Water Pressure"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cooler water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "CW Before LO Cooler Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Temp sensor for cooler water before LO cooler"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cyl 1 Exhaust Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cyl 1 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cyl 2 Exhaust Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cyl 2 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cyl 3 Exhaust Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cyl 3 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cyl 4 Exhaust Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cyl 4 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cyl 5 Exhaust Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cyl 5 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Cyl 6 Exhaust Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Cyl 6 exhaust temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "DE Bearing Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Bearing temp (fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "DO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Inlet Flow DG#4"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "DO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "DO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "DO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "DO Engine Return Flow"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "D.O Outlet Flow DG#4"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "DO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "DO Engine Return Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "DO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "DO Transfer Flow"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "DO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Engine LO Pressure"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Engine LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Engine Power"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Engine power"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Engine Running Hours"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Engine running hours"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Engine Speed"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Engine speed"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Fuel Oil Pressure"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Fuel oil pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Generator Current"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Generator current"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Generator Frequency"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Generator frequency"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Generator Power Factor"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Power factor"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Generator Voltage"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Generator voltage"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "HO Engine Inlet Flow"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Inlet Flow DG#4"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "HO engine inlet flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "HO Engine Inlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "HO engine inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "HO Engine Return Flow"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "H.O Outlet Flow DG#4"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "HO engine return flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "HO Engine Return Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "HO engine return temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "HO Transfer Flow"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "HO transfer flow"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Intake Air Pressure"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Intake air pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Inlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Outlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "J.W Pressure"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Jacket water pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "LO Cooler Inlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO cooler inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "LO Cooler Outlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "LO cooler outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "NDE Bearing Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Bearing temp (anti-fly-wheel side)"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Oil Mist Level"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Oil mist level"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "OMD Analog Signal"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "OMD analog output board"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Stator Winding Temp U"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Stator winding temp U"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Stator Winding Temp V"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Stator winding temp V"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Stator Winding Temp W"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Stator winding temp W"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "T/C Inlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "T/C inlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "T/C Outlet Temp"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "T/C outlet temp"
+  }
+ },
+ {
+  "from": {
+   "engine": 4,
+   "channel": "Turbo LO Pressure"
+  },
+  "to": {
+   "engine": 4,
+   "channel": "Turbo LO pressure"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "DO_line_signal [pid.do_line_signal]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Pressure switch for DO piping"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LC_D.O.service.tank [pid.do_service_tank_level_control]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for DO service tank level control"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LH_D.O.service.tank [pid.do_service_tank_level_high]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "D/G#1 level switch for DO service tank level high"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LL_D.O.service.tank [pid.do_service_tank_level_low]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "D/G#1 level switch for DO service tank level low"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "DO_unloading_pump [pid.do_unloading_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "DO unloading pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TSH_F.O. drain tank [pid.drain_tank_heater_switch]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Thermostat switch for drain tank"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TS_F.O. drain tank [pid.drain_tank_thermostat_switch]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Thermostat switch for drain tank heater"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LC_F.O. drain tank [pid.fo_drain_tank_level_control]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for FO drain tank level control"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LH_F.O. drain tank [pid.fo_drain_tank_level_status]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for FO drain tank"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_line_signal [pid.ho_line_signal]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Pressure switch for HO piping"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TS_H.O.purifier.No3 [pid.ho_purifier_abnormal]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "HO purifier abnormal"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TS_H.O.purifier.No1 [pid.ho_purifier_heater_no_1]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 HO purifier heater - fault"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TS_H.O.purifier.No2 [pid.ho_purifier_heater_no_2]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 HO purifier heater - fault"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TSH_D.O.service.tank [pid.ho_service_tank_heater_interlock]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Thermostat switch for HO service tank heater (2)"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TS1_H.O.service.tank [pid.ho_service_tank_heater_no_1]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Thermostat switch for HO service tank (upper)"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TS_D.O.service.tank [pid.ho_service_tank_heater_switch]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Thermostat switch for HO service tank heater (1)"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LL_H.O.service.tank [pid.ho_service_tank_level_low]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for HO service tank level low"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TSH_H.O.settling.tank [pid.ho_settling_tank_heater_sensor]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Thermostat sensor for HO settling tank"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LC_H.O.settling.tank [pid.ho_settling_tank_level_control]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for HO settling tank level control"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LH_H.O.settling.tank [pid.ho_settling_tank_level_high]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for HO settling tank level high"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LL_H.O.settling.tank [pid.ho_settling_tank_level_low]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for HO settling tank level low"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "TS_H.O.settling.tank [pid.ho_settling_tank_thermostat_sensor]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Thermostat sensor for HO settling tank heater"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_unloading_pump [pid.ho_unloading_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "HO unloading pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "DO_feed_pump_1 [pid.no_1_do_feed_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 DO feed pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "DO_transfer_pump_1 [pid.no_1_do_transfer_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 DO transfer pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "FO_Drain_pump_1 [pid.no_1_fo_drain_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 FO drain pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_feed_pump_1 [pid.no_1_ho_feed_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 HO feed pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_pressure_pump_1 [pid.no_1_ho_pressure_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 HO pressure pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_purifier_pump_1 [pid.no_1_ho_purifier_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 HO purifier pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_transfer_pump_1 [pid.no_1_ho_transfer_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.1 HO transfer pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "DO_feed_pump_2 [pid.no_2_do_feed_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 DO feed pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "DO_transfer_pump_2 [pid.no_2_do_transfer_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 DO transfer pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "FO_Drain_pump_2 [pid.no_2_fo_drain_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 FO drain pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_feed_pump_2 [pid.no_2_ho_feed_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 HO feed pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_pressure_pump_2 [pid.no_2_ho_pressure_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 HO pressure pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_purifier_pump_2 [pid.no_2_ho_purifier_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 HO purifier pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "HO_transfer_pump_2 [pid.no_2_ho_transfer_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "No.2 HO transfer pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "LS_Sludge.tank [pid.sludge_tank_level_switch]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Level switch for sludge tank"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Sludge_transfer_pump [pid.sludge_transfer_pump]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Sludge transfer pump - running"
+  }
+ },
+ {
+  "from": {
+   "engine": 0,
+   "channel": "Viscosity_controller_signal [pid.viscosity_controller_signal]"
+  },
+  "to": {
+   "engine": 0,
+   "channel": "Viscosity controller - fault"
+  }
+ }
+]
