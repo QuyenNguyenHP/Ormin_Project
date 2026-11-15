@@ -61,7 +61,7 @@ If your real path is different, replace it everywhere in the commands below.
 ```bash
 sudo apt update
 sudo apt upgrade -y
-sudo apt install -y apache2 python3 python3-pip python3-venv nodejs npm chromium unclutter
+sudo apt install -y apache2 python3 python3-pip python3-venv nodejs npm chromium curl libinput-tools
 ```
 
 Check versions:
@@ -391,137 +391,84 @@ sudo chown -R drums:drums /home/drums/Ormin_Project_V5
 
 Only run that `chown` if the project should really belong to user `drums`.
 
-## 🖥️ 11. Configure kiosk mode on Raspberry Pi
+## 🖥️ 11. Configure kiosk mode on Raspberry Pi 5 (Wayland)
 
 Goal:
 
-- the Pi auto-logs into Desktop
-- Chromium opens automatically in full screen
-- the mouse cursor hides when idle
-- the HMI is shown at `http://127.0.0.1`
+- the Pi auto-logs into the desktop
+- Chromium opens the HMI full screen, as a **native Wayland** app with touch events enabled
+- the screen never blanks and the mouse pointer is hidden
+- Chromium is reopened automatically if it crashes
 
-### 11.1 Enable Desktop auto login
+Raspberry Pi OS Bookworm on the Pi 5 uses **Wayland with the labwc compositor**.
+The previous version of this guide used X11 tools (`DISPLAY=:0`, `xset`, `unclutter`).
+Under Wayland those run through the XWayland compatibility layer, where touches are
+turned into emulated mouse clicks; that is a common cause of a touchscreen that feels
+slow or misses taps. The scripts in `HMI/deploy/kiosk/` replace that setup:
 
-Run:
+| File | Role |
+| --- | --- |
+| `deploy/kiosk/setup-kiosk.sh` | one-time setup (run once, safe to run again) |
+| `deploy/kiosk/start-kiosk.sh` | started at every login by labwc; waits for the HMI, keeps the screen on, runs and restarts Chromium |
 
-```bash
-sudo raspi-config
-```
+### 11.1 Run the setup script
 
-Go to:
-
-```text
-1 System Options
-  -> S5 Boot / Auto Login
-  -> B4 Desktop Autologin
-```
-
-Then exit `raspi-config`.
-
-### 11.2 Create the kiosk launch script
+Run it as the desktop user (`drums`), **not** with `sudo` (it asks for the password when needed):
 
 ```bash
-mkdir -p /home/drums/kiosk
-nano /home/drums/kiosk/start-kiosk.sh
+cd /home/drums/Ormin_Project_V5/HMI
+bash deploy/kiosk/setup-kiosk.sh
+sudo reboot
 ```
 
-Use this content:
+What it does:
+
+1. `raspi-config`: desktop auto-login (`B4`), Wayland/labwc session (`W3`) if another session is active, and screen blanking disabled.
+2. Installs `chromium` and `curl` if missing.
+3. Disables the old X11 kiosk autostart (`~/.config/autostart/ormin-hmi-kiosk.desktop` and the `start-kiosk.sh` line in `~/.config/lxsession/*/autostart`) and stops `unclutter`.
+4. Adds `start-kiosk.sh` to `~/.config/labwc/autostart` between `# >>> ormin-hmi kiosk >>>` markers. The Raspberry Pi default autostart is copied first so the desktop keeps working.
+5. Hides the mouse pointer with an invisible cursor theme set in `~/.config/labwc/environment`. This replaces `unclutter`, which does not work on Wayland.
+6. Creates the settings file `~/.config/ormin-hmi/kiosk.env`.
+
+Options:
 
 ```bash
-#!/bin/bash
-set -e
-
-export DISPLAY=:0
-export XAUTHORITY=/home/drums/.Xauthority
-
-# Give Desktop and Apache a few seconds to come up cleanly.
-sleep 8
-
-# Wait until Apache is actually serving the frontend before opening Chromium.
-for i in {1..30}; do
-  if curl -fsS http://127.0.0.1 >/dev/null; then
-    break
-  fi
-  sleep 2
-done
-
-xset s off
-xset -dpms
-xset s noblank
-
-unclutter -idle 0.5 -root &
-
-# Prevent duplicate Chromium kiosk windows after repeated logins/restarts.
-pkill -f "chromium.*127.0.0.1" || true
-
-chromium \
-  --noerrdialogs \
-  --disable-infobars \
-  --kiosk \
-  --incognito \
-  --password-store=basic \
-  --use-mock-keychain \
-  --disable-session-crashed-bubble \
-  --check-for-update-interval=31536000 \
-  http://127.0.0.1 >/home/drums/kiosk/chromium-kiosk.log 2>&1 &
+bash deploy/kiosk/setup-kiosk.sh --keep-cursor   # keep the pointer visible (e.g. when a mouse is used)
+bash deploy/kiosk/setup-kiosk.sh --uninstall     # remove the kiosk autostart and cursor theme
 ```
 
-Why these extra flags matter:
+The autostart points to the script inside the repository, so a `git pull` updates the
+kiosk launcher too. Re-run `setup-kiosk.sh` only if this section changes.
 
-- `Choose password for new keyring` is a desktop keyring prompt, usually from Chromium trying to store credentials or secrets.
-- In kiosk mode, this popup is undesirable because it blocks the screen until someone clicks it.
-- `--password-store=basic` tells Chromium not to use the desktop secret service / keyring backend.
-- `--use-mock-keychain` further reduces the chance of Chromium asking for a keyring unlock dialog.
-- For a kiosk HMI screen, this is usually the simplest way to disable the popup.
+### 11.2 Chromium flags used
 
-Make it executable:
+`start-kiosk.sh` launches Chromium with:
+
+| Flag | Why |
+| --- | --- |
+| `--ozone-platform=wayland` | native Wayland window, real touch input (no XWayland mouse emulation) |
+| `--touch-events=enabled` | always deliver touch events to the page |
+| `--disable-pinch` | no accidental zoom with two fingers |
+| `--overscroll-history-navigation=0`, `--pull-to-refresh=0` | a swipe cannot navigate back or reload the page |
+| `--kiosk`, `--noerrdialogs`, `--disable-infobars`, `--disable-session-crashed-bubble`, `--no-first-run`, `--disable-features=Translate,TranslateUI` | full screen without popups or bubbles |
+| `--password-store=basic` | no "Choose password for new keyring" dialog |
+| `--user-data-dir=~/.local/state/ormin-hmi/chromium-profile` | dedicated profile, cache kept between reboots |
+
+When Chromium was cut off by a power loss, the script clears the "did not shut down correctly"
+state so no restore bubble appears.
+
+### 11.3 Kiosk settings
+
+`~/.config/ormin-hmi/kiosk.env` is read at every start:
 
 ```bash
-chmod +x /home/drums/kiosk/start-kiosk.sh
+HMI_URL=http://127.0.0.1
+KIOSK_KEEP_SCREEN_ON=1        # stop swayidle so the screen never blanks
+KIOSK_WAIT_SECONDS=120        # wait this long for the HMI before opening Chromium anyway
+KIOSK_EXTRA_FLAGS=            # e.g. --force-device-scale-factor=1
 ```
 
-### 11.3 Create the Desktop autostart entry
-
-```bash
-mkdir -p /home/drums/.config/autostart
-nano /home/drums/.config/autostart/ormin-hmi-kiosk.desktop
-```
-
-Use this content:
-
-```ini
-[Desktop Entry]
-Type=Application
-Name=Ormin HMI Kiosk
-Exec=/home/drums/kiosk/start-kiosk.sh
-X-GNOME-Autostart-enabled=true
-Terminal=false
-```
-
-### 11.4 Fallback: use LXDE session autostart if the `.desktop` file does not launch Chromium
-
-On some Raspberry Pi OS Desktop images, `~/.config/autostart/*.desktop` does not reliably start kiosk apps after reboot. If that happens, add the script to the LXDE session autostart too:
-
-```bash
-mkdir -p /home/drums/.config/lxsession/LXDE-pi
-nano /home/drums/.config/lxsession/LXDE-pi/autostart
-```
-
-Use this content:
-
-```text
-@/home/drums/kiosk/start-kiosk.sh
-```
-
-If your Pi uses a different LXDE profile name, check what exists with:
-
-```bash
-ls /home/drums/.config/lxsession
-```
-
-and place the `autostart` file in the matching folder.
-
-### 11.5 Reboot and test kiosk mode
+### 11.4 Reboot and test kiosk mode
 
 ```bash
 sudo reboot
@@ -531,17 +478,51 @@ After reboot, you should get:
 
 - ✅ backend auto-started by `systemd`
 - ✅ `apache2` running
-- ✅ Desktop auto-login
-- ✅ Chromium opened full screen on the HMI page
+- ✅ desktop auto-login (Wayland/labwc)
+- ✅ Chromium full screen on the HMI page, no pointer, screen stays on
+
+Check from SSH:
+
+```bash
+pgrep -a labwc                                   # the Wayland session is running
+pgrep -af "chromium.*ozone-platform=wayland"     # Chromium runs natively on Wayland
+tail -n 20 ~/.local/state/ormin-hmi/kiosk.log    # launcher log
+```
 
 Important:
 
-- You do **not** run `npm start` after reboot in this production setup.
-- `npm start` is only for local development with the Vite dev server.
-- On Raspberry Pi production deployment, the frontend is the static build inside `HMI/build`.
-- That built frontend is served automatically by `apache2`.
-- Chromium kiosk only opens `http://127.0.0.1`, which is already served by Apache.
-- If Chromium still does not auto-open after reboot, keep the `.desktop` entry and also enable the LXDE autostart fallback above.
+- You do **not** run `npm start` after reboot; that is only for development.
+- The kiosk opens `http://127.0.0.1`, the static build served by Apache.
+
+### 11.5 Leave kiosk mode for maintenance
+
+The launcher reopens Chromium when it closes. To get to the desktop:
+
+```bash
+touch ~/.local/state/ormin-hmi/kiosk.stop   # then press Alt+F4 (or: pkill chromium)
+```
+
+The kiosk starts again at the next login or reboot.
+
+### 11.6 Touch screen checks
+
+If touches still feel slow or land in the wrong place:
+
+```bash
+echo $XDG_SESSION_TYPE                           # in a desktop terminal: must print "wayland"
+sudo libinput list-devices | grep -A3 -i touch   # the USB touch controller is detected
+sudo libinput debug-events                       # touch the screen: TOUCH_DOWN/UP must appear at once
+wlr-randr                                        # output names, e.g. HDMI-A-1
+```
+
+- Events arrive late or not at all in `libinput debug-events`: the cause is hardware, such as
+  the USB cable, a powered hub or the power supply, or the touch controller itself.
+- Touches land on the wrong screen (two monitors): map the touch device to the HMI output in
+  `~/.config/labwc/rc.xml`, inside `<labwc_config>`, then log out and in (or reboot):
+
+  ```xml
+  <touch deviceName="NAME FROM libinput list-devices" mapToOutput="HDMI-A-1" />
+  ```
 
 ## 🔄 12. Update workflow when new code is deployed
 
@@ -574,11 +555,8 @@ sudo systemctl restart ormin-hmi-backend.service
 sudo systemctl restart apache2
 ```
 
-If kiosk is already open and you need a quick refresh:
-
-- press `Alt + F4` to close Chromium
-- reopen Chromium
-- or reboot the Pi
+If kiosk is already open and you need a quick refresh, close Chromium (`Alt + F4` or
+`pkill chromium`): the kiosk launcher reopens it after 3 seconds with the new build.
 
 ## ✅ 13. Post-deployment checklist
 
@@ -666,77 +644,40 @@ ping -c 4 10.0.0.204
 
 ### 14.4 Chromium does not auto-open after boot
 
-Check the autostart files:
-
 ```bash
-cat /home/drums/.config/autostart/ormin-hmi-kiosk.desktop
-cat /home/drums/kiosk/start-kiosk.sh
+cat ~/.config/labwc/autostart                 # must contain the ormin-hmi kiosk block
+tail -n 50 ~/.local/state/ormin-hmi/kiosk.log
+pgrep -a labwc                                # empty = not a labwc session: re-run setup-kiosk.sh
 ```
 
-Check permissions:
+Test the launcher manually from a desktop terminal:
 
 ```bash
-ls -l /home/drums/kiosk/start-kiosk.sh
-```
-
-Test the script manually from a Desktop terminal:
-
-```bash
-/home/drums/kiosk/start-kiosk.sh
+/home/drums/Ormin_Project_V5/HMI/deploy/kiosk/start-kiosk.sh
 ```
 
 ### 14.5 The display still blanks after some time
 
-Make sure the kiosk script still contains:
+- Run `sudo raspi-config nonint do_blanking 1` (or *Display Options -> Screen Blanking -> No*), then reboot.
+- Check `KIOSK_KEEP_SCREEN_ON=1` in `~/.config/ormin-hmi/kiosk.env`.
+- `pgrep -a swayidle` must print nothing while the kiosk runs.
+
+### 14.6 Chromium shows `Choose password for new keyring` or a restore bubble
+
+The launcher already passes `--password-store=basic` and clears the crash state. If a dialog
+still appears, reset the kiosk browser profile once:
 
 ```bash
-xset s off
-xset -dpms
-xset s noblank
-```
-
-If the screen still blanks, check `raspi-config` for any screen blanking option and disable it there too.
-
-### 14.6 Chromium shows `Choose password for new keyring`
-
-What it is:
-
-- This popup comes from the desktop keyring system, not from your HMI app.
-- Chromium is trying to use the OS credential store for saved passwords, cookies, or secrets.
-- In kiosk mode this is not useful and should normally be disabled.
-
-How to fix it:
-
-1. Edit the kiosk script:
-
-```bash
-nano /home/drums/kiosk/start-kiosk.sh
-```
-
-2. Make sure the Chromium command contains these flags:
-
-```bash
---password-store=basic \
---use-mock-keychain \
-```
-
-3. Save the file, then reboot:
-
-```bash
+touch ~/.local/state/ormin-hmi/kiosk.stop; pkill chromium
+mv ~/.local/state/ormin-hmi/chromium-profile ~/.local/state/ormin-hmi/chromium-profile.bak
 sudo reboot
 ```
 
-If the popup still appears, clear the existing Chromium profile data once and let kiosk create a fresh session:
+### 14.7 The touch screen feels slow or misses taps
 
-```bash
-mv /home/drums/.config/chromium /home/drums/.config/chromium.backup.$(date +%Y%m%d-%H%M%S)
-sudo reboot
-```
-
-Warning:
-
-- This removes old Chromium local profile state such as saved sessions, settings, and cookies from the active profile.
-- For a dedicated kiosk Pi, this is usually acceptable.
+Follow **11.6 Touch screen checks**. The HMI pages themselves respond in a few milliseconds,
+so a slow touch is almost always caused by the session (XWayland), the touch mapping or the
+USB hardware.
 
 ## 📌 15. Important file locations
 
@@ -752,10 +693,12 @@ Warning:
   `/etc/systemd/system/ormin-hmi-backend.service`
 - Apache site:
   `/etc/apache2/sites-available/ormin-hmi.conf`
-- Kiosk script:
-  `/home/drums/kiosk/start-kiosk.sh`
-- Kiosk autostart:
-  `/home/drums/.config/autostart/ormin-hmi-kiosk.desktop`
+- Kiosk scripts:
+  `/home/drums/Ormin_Project_V5/HMI/deploy/kiosk/` (`setup-kiosk.sh`, `start-kiosk.sh`)
+- Kiosk autostart (labwc):
+  `/home/drums/.config/labwc/autostart`
+- Kiosk settings and log:
+  `/home/drums/.config/ormin-hmi/kiosk.env`, `/home/drums/.local/state/ormin-hmi/kiosk.log`
 
 ## ⚡ 16. Quick command summary
 

@@ -67,6 +67,7 @@ HMI/
     services/api.js      every backend call
     utils/               pure helpers (with *.test.js)
   public/                images and SVGs used by the screens
+  deploy/kiosk/          Raspberry Pi 5 kiosk (Wayland): setup-kiosk.sh, start-kiosk.sh
   docs/                  deployment, data collector, client presentation
 ```
 
