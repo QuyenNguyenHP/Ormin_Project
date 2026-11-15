@@ -8,9 +8,11 @@ const ACTIVE_ICON_FILTER = "brightness(0) invert(1)";
 const IDLE_ICON_FILTER =
   "brightness(0) saturate(100%) invert(69%) sepia(8%) saturate(319%) hue-rotate(176deg) brightness(93%) contrast(87%)";
 
+// Items share the free height of the sidebar (flex-1) so every touch target is
+// as tall as the screen allows: ~90 px with 9 items, never below 56 px.
 const navItemClass = ({ isActive }) =>
-  `navigation-link group self-stretch h-12 flex items-center !pt-3 !pb-3 !pl-4 !pr-4 box-border gap-3 text-[#99A1AF] no-underline border border-transparent transition-all duration-300 cursor-pointer ${
-    isActive ? "bg-[#155dfc] text-[#fff]" : ""
+  `navigation-link group self-stretch flex-1 min-h-14 max-h-24 flex items-center !px-4 box-border gap-3 rounded-[10px] text-[#99A1AF] no-underline border border-solid transition-all duration-300 cursor-pointer select-none ${
+    isActive ? "bg-[#155dfc] text-[#fff] border-transparent" : "border-[#2c3a4f] bg-[#1a2433]"
   }`;
 
 /** Sidebar menu generated from src/routes.jsx (entries with a `label`). */
@@ -26,7 +28,7 @@ const NavigationSidebar = ({ className = "" }) => (
       </Box>
     </Box>
 
-    <Box className="w-[222px] flex-1 overflow-hidden flex flex-col items-start !pt-2 !pb-0 !pl-0 !pr-0 box-border text-sm">
+    <Box className="w-[222px] flex-1 overflow-hidden flex flex-col items-stretch gap-1.5 !p-2 box-border text-[15px]">
       {routes
         .filter((route) => route.label)
         .map((route) => (
@@ -44,12 +46,12 @@ const NavigationSidebar = ({ className = "" }) => (
             {({ isActive }) => (
               <>
                 <img
-                  className="h-5 w-5 relative transition-all duration-300"
+                  className="h-6 w-6 shrink-0 relative transition-all duration-300"
                   alt=""
                   src={route.icon}
                   style={{ filter: isActive ? ACTIVE_ICON_FILTER : IDLE_ICON_FILTER }}
                 />
-                <Box className="min-h-5 flex-1 flex items-start">
+                <Box className="flex-1 flex items-center">
                   <div className="flex-1 relative leading-5 font-medium">{route.label}</div>
                 </Box>
               </>
