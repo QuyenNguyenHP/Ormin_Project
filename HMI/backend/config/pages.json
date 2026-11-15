@@ -1004,1166 +1004,1171 @@
   "device_status": {
     "groups": [
       {
-        "key": "generators",
-        "title": "Generators",
-        "sections": [
-          {
-            "title": "D/G No.1",
-            "devices": [
-              {
-                "name": "VCB",
-                "states": [
-                  {"signal": "engine_1.vcb_status_open", "role": "stop", "text": "OPEN"},
-                  {"signal": "engine_1.vcb_status_close", "role": "run", "text": "CLOSE"},
-                  {"signal": "engine_1.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
-                ]
-              },
-              {
-                "name": "Alternator bearing thermal switch",
-                "states": [
-                  {"signal": "engine_1.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
-                  {"signal": "engine_1.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
-                ]
-              },
-              {
-                "name": "Change over valve limit switch",
-                "states": [
-                  {"signal": "alarm.engine_1_signal_44", "role": "switch", "text": "LS1"},
-                  {"signal": "engine_1.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"}
-                ]
-              },
-              {
-                "name": "DO service tank level switch",
-                "states": [
-                  {"signal": "pid.do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
-                  {"signal": "pid.do_service_tank_level_low", "role": "alarm", "text": "LOW"}
-                ]
-              },
-              {
-                "name": "No.1 turning motor",
-                "states": [
-                  {"signal": "devices.engine_1_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
-                  {"signal": "devices.engine_1_turning_motor_fwd_running", "role": "run", "text": "FWD"},
-                  {"signal": "devices.engine_1_turning_motor_rev_running", "role": "run", "text": "REV"},
-                  {"signal": "devices.engine_1_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 LO priming pump",
-                "states": [
-                  {"signal": "devices.engine_1_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_1_lo_priming_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_1_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_1_lo_priming_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_1_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 mist fan",
-                "states": [
-                  {"signal": "devices.no_1_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_mist_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_mist_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_1_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 DO/HO inlet change valve",
-                "states": [
-                  {"signal": "devices.engine_1_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.1 DO/HO out change valve",
-                "states": [
-                  {"signal": "devices.engine_1_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.1 alternator space heater",
-                "states": [
-                  {"signal": "devices.engine_1_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_1_alternator_space_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_1_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_1_alternator_space_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_1_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 HT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_1_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_1_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 LT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_1_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_1_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 LO purifier heater",
-                "states": [
-                  {"signal": "devices.engine_1_lo_purifier_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_1_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 LO purifier pump",
-                "states": [
-                  {"signal": "devices.engine_1_lo_purifier_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_1_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "D/G No.2",
-            "devices": [
-              {
-                "name": "VCB",
-                "states": [
-                  {"signal": "engine_2.vcb_status_open", "role": "stop", "text": "OPEN"},
-                  {"signal": "engine_2.vcb_status_close", "role": "run", "text": "CLOSE"},
-                  {"signal": "engine_2.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
-                ]
-              },
-              {
-                "name": "Alternator bearing thermal switch",
-                "states": [
-                  {"signal": "engine_2.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
-                  {"signal": "engine_2.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
-                ]
-              },
-              {
-                "name": "Change over valve limit switch",
-                "states": [
-                  {"signal": "alarm.engine_2_signal_44", "role": "switch", "text": "LS1"},
-                  {"signal": "engine_2.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
-                  {"signal": "engine_2.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
-                  {"signal": "engine_2.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
-                ]
-              },
-              {
-                "name": "DO service tank level switch",
-                "states": [
-                  {"signal": "engine_2.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
-                  {"signal": "engine_2.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
-                ]
-              },
-              {
-                "name": "No.2 turning motor",
-                "states": [
-                  {"signal": "devices.engine_2_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
-                  {"signal": "devices.engine_2_turning_motor_fwd_running", "role": "run", "text": "FWD"},
-                  {"signal": "devices.engine_2_turning_motor_rev_running", "role": "run", "text": "REV"},
-                  {"signal": "devices.engine_2_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 LO priming pump",
-                "states": [
-                  {"signal": "devices.engine_2_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_2_lo_priming_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_2_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_2_lo_priming_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_2_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 mist fan",
-                "states": [
-                  {"signal": "devices.no_2_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_mist_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_mist_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_2_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 DO/HO inlet change valve",
-                "states": [
-                  {"signal": "devices.engine_2_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.2 DO/HO out change valve",
-                "states": [
-                  {"signal": "devices.engine_2_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.2 alternator space heater",
-                "states": [
-                  {"signal": "devices.engine_2_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_2_alternator_space_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_2_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_2_alternator_space_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_2_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 HT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_2_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_2_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 LT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_2_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_2_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 LO purifier heater",
-                "states": [
-                  {"signal": "devices.engine_2_lo_purifier_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_2_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 LO purifier pump",
-                "states": [
-                  {"signal": "devices.engine_2_lo_purifier_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_2_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "D/G No.3",
-            "devices": [
-              {
-                "name": "VCB",
-                "states": [
-                  {"signal": "engine_3.vcb_status_open", "role": "stop", "text": "OPEN"},
-                  {"signal": "engine_3.vcb_status_close", "role": "run", "text": "CLOSE"},
-                  {"signal": "engine_3.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
-                ]
-              },
-              {
-                "name": "Alternator bearing thermal switch",
-                "states": [
-                  {"signal": "engine_3.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
-                  {"signal": "engine_3.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
-                ]
-              },
-              {
-                "name": "Change over valve limit switch",
-                "states": [
-                  {"signal": "alarm.engine_3_signal_44", "role": "switch", "text": "LS1"},
-                  {"signal": "engine_3.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
-                  {"signal": "engine_3.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
-                  {"signal": "engine_3.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
-                ]
-              },
-              {
-                "name": "DO service tank level switch",
-                "states": [
-                  {"signal": "engine_3.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
-                  {"signal": "engine_3.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
-                ]
-              },
-              {
-                "name": "No.3 turning motor",
-                "states": [
-                  {"signal": "devices.engine_3_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
-                  {"signal": "devices.engine_3_turning_motor_fwd_running", "role": "run", "text": "FWD"},
-                  {"signal": "devices.engine_3_turning_motor_rev_running", "role": "run", "text": "REV"},
-                  {"signal": "devices.engine_3_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 LO priming pump",
-                "states": [
-                  {"signal": "devices.engine_3_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_3_lo_priming_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_3_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_3_lo_priming_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_3_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 mist fan",
-                "states": [
-                  {"signal": "devices.no_3_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_3_mist_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_3_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_3_mist_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_3_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 DO/HO inlet change valve",
-                "states": [
-                  {"signal": "devices.engine_3_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.3 DO/HO out change valve",
-                "states": [
-                  {"signal": "devices.engine_3_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.3 alternator space heater",
-                "states": [
-                  {"signal": "devices.engine_3_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_3_alternator_space_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_3_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_3_alternator_space_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_3_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 HT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_3_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_3_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 LT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_3_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_3_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 LO purifier heater",
-                "states": [
-                  {"signal": "devices.engine_3_lo_purifier_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_3_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 LO purifier pump",
-                "states": [
-                  {"signal": "devices.engine_3_lo_purifier_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_3_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "D/G No.4",
-            "devices": [
-              {
-                "name": "VCB",
-                "states": [
-                  {"signal": "engine_4.vcb_status_open", "role": "stop", "text": "OPEN"},
-                  {"signal": "engine_4.vcb_status_close", "role": "run", "text": "CLOSE"},
-                  {"signal": "engine_4.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
-                ]
-              },
-              {
-                "name": "Alternator bearing thermal switch",
-                "states": [
-                  {"signal": "engine_4.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FLY-WHEEL"},
-                  {"signal": "engine_4.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "ANTI-FLY"}
-                ]
-              },
-              {
-                "name": "Change over valve limit switch",
-                "states": [
-                  {"signal": "alarm.engine_4_signal_44", "role": "switch", "text": "LS1"},
-                  {"signal": "engine_4.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
-                  {"signal": "engine_4.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
-                  {"signal": "engine_4.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
-                ]
-              },
-              {
-                "name": "DO service tank level switch",
-                "states": [
-                  {"signal": "engine_4.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
-                  {"signal": "engine_4.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
-                ]
-              },
-              {
-                "name": "No.4 turning motor",
-                "states": [
-                  {"signal": "devices.engine_4_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
-                  {"signal": "devices.engine_4_turning_motor_fwd_running", "role": "run", "text": "FWD"},
-                  {"signal": "devices.engine_4_turning_motor_rev_running", "role": "run", "text": "REV"},
-                  {"signal": "devices.engine_4_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 LO priming pump",
-                "states": [
-                  {"signal": "devices.engine_4_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_4_lo_priming_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_4_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_4_lo_priming_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_4_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 mist fan",
-                "states": [
-                  {"signal": "devices.no_4_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_4_mist_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_4_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_4_mist_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_4_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 DO/HO inlet change valve",
-                "states": [
-                  {"signal": "devices.engine_4_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.4 DO/HO out change valve",
-                "states": [
-                  {"signal": "devices.engine_4_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.4 alternator space heater",
-                "states": [
-                  {"signal": "devices.engine_4_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_4_alternator_space_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_4_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_4_alternator_space_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_4_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 HT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_4_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_4_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 LT radiator fan motor",
-                "states": [
-                  {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.engine_4_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_4_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 LO purifier heater",
-                "states": [
-                  {"signal": "devices.engine_4_lo_purifier_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_4_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 LO purifier pump",
-                "states": [
-                  {"signal": "devices.engine_4_lo_purifier_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.engine_4_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          }
+        "key": "group_1",
+        "title": "Group 1",
+        "columns": [
+          [
+            {
+              "title": "D/G No.1",
+              "devices": [
+                {
+                  "name": "VCB",
+                  "states": [
+                    {"signal": "engine_1.vcb_status_open", "role": "stop", "text": "OPEN"},
+                    {"signal": "engine_1.vcb_status_close", "role": "run", "text": "CLOSE"},
+                    {"signal": "engine_1.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                  ]
+                },
+                {
+                  "name": "Alternator bearing thermal switch",
+                  "states": [
+                    {"signal": "engine_1.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FW"},
+                    {"signal": "engine_1.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "AFW"}
+                  ]
+                },
+                {
+                  "name": "Change over valve limit switch",
+                  "states": [
+                    {"signal": "alarm.engine_1_signal_44", "role": "switch", "text": "LS1"},
+                    {"signal": "engine_1.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"}
+                  ]
+                },
+                {
+                  "name": "DO service tank level switch",
+                  "states": [
+                    {"signal": "pid.do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                    {"signal": "pid.do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                  ]
+                },
+                {
+                  "name": "Turning motor",
+                  "states": [
+                    {"signal": "devices.engine_1_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                    {"signal": "devices.engine_1_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                    {"signal": "devices.engine_1_turning_motor_rev_running", "role": "run", "text": "REV"},
+                    {"signal": "devices.engine_1_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO priming pump",
+                  "states": [
+                    {"signal": "devices.engine_1_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_1_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_1_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_1_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_1_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Mist fan",
+                  "states": [
+                    {"signal": "devices.no_1_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_mist_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_mist_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_1_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "DO/HO inlet change valve",
+                  "states": [
+                    {"signal": "devices.engine_1_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "DO/HO out change valve",
+                  "states": [
+                    {"signal": "devices.engine_1_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "Alternator space heater",
+                  "states": [
+                    {"signal": "devices.engine_1_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_1_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_1_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_1_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_1_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_1_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_1_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_1_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_1_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_1_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_1_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier heater",
+                  "states": [
+                    {"signal": "devices.engine_1_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_1_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier pump",
+                  "states": [
+                    {"signal": "devices.engine_1_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_1_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "D/G No.2",
+              "devices": [
+                {
+                  "name": "VCB",
+                  "states": [
+                    {"signal": "engine_2.vcb_status_open", "role": "stop", "text": "OPEN"},
+                    {"signal": "engine_2.vcb_status_close", "role": "run", "text": "CLOSE"},
+                    {"signal": "engine_2.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                  ]
+                },
+                {
+                  "name": "Alternator bearing thermal switch",
+                  "states": [
+                    {"signal": "engine_2.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FW"},
+                    {"signal": "engine_2.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "AFW"}
+                  ]
+                },
+                {
+                  "name": "Change over valve limit switch",
+                  "states": [
+                    {"signal": "alarm.engine_2_signal_44", "role": "switch", "text": "LS1"},
+                    {"signal": "engine_2.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
+                    {"signal": "engine_2.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
+                    {"signal": "engine_2.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
+                  ]
+                },
+                {
+                  "name": "DO service tank level switch",
+                  "states": [
+                    {"signal": "engine_2.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                    {"signal": "engine_2.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                  ]
+                },
+                {
+                  "name": "Turning motor",
+                  "states": [
+                    {"signal": "devices.engine_2_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                    {"signal": "devices.engine_2_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                    {"signal": "devices.engine_2_turning_motor_rev_running", "role": "run", "text": "REV"},
+                    {"signal": "devices.engine_2_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO priming pump",
+                  "states": [
+                    {"signal": "devices.engine_2_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_2_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_2_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_2_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_2_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Mist fan",
+                  "states": [
+                    {"signal": "devices.no_2_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_mist_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_mist_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_2_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "DO/HO inlet change valve",
+                  "states": [
+                    {"signal": "devices.engine_2_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "DO/HO out change valve",
+                  "states": [
+                    {"signal": "devices.engine_2_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "Alternator space heater",
+                  "states": [
+                    {"signal": "devices.engine_2_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_2_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_2_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_2_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_2_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_2_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_2_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_2_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_2_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_2_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_2_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier heater",
+                  "states": [
+                    {"signal": "devices.engine_2_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_2_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier pump",
+                  "states": [
+                    {"signal": "devices.engine_2_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_2_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "D/G No.3",
+              "devices": [
+                {
+                  "name": "VCB",
+                  "states": [
+                    {"signal": "engine_3.vcb_status_open", "role": "stop", "text": "OPEN"},
+                    {"signal": "engine_3.vcb_status_close", "role": "run", "text": "CLOSE"},
+                    {"signal": "engine_3.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                  ]
+                },
+                {
+                  "name": "Alternator bearing thermal switch",
+                  "states": [
+                    {"signal": "engine_3.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FW"},
+                    {"signal": "engine_3.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "AFW"}
+                  ]
+                },
+                {
+                  "name": "Change over valve limit switch",
+                  "states": [
+                    {"signal": "alarm.engine_3_signal_44", "role": "switch", "text": "LS1"},
+                    {"signal": "engine_3.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
+                    {"signal": "engine_3.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
+                    {"signal": "engine_3.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
+                  ]
+                },
+                {
+                  "name": "DO service tank level switch",
+                  "states": [
+                    {"signal": "engine_3.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                    {"signal": "engine_3.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                  ]
+                },
+                {
+                  "name": "Turning motor",
+                  "states": [
+                    {"signal": "devices.engine_3_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                    {"signal": "devices.engine_3_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                    {"signal": "devices.engine_3_turning_motor_rev_running", "role": "run", "text": "REV"},
+                    {"signal": "devices.engine_3_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO priming pump",
+                  "states": [
+                    {"signal": "devices.engine_3_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_3_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_3_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_3_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_3_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Mist fan",
+                  "states": [
+                    {"signal": "devices.no_3_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_3_mist_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_3_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_3_mist_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_3_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "DO/HO inlet change valve",
+                  "states": [
+                    {"signal": "devices.engine_3_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "DO/HO out change valve",
+                  "states": [
+                    {"signal": "devices.engine_3_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "Alternator space heater",
+                  "states": [
+                    {"signal": "devices.engine_3_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_3_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_3_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_3_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_3_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_3_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_3_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_3_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_3_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_3_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_3_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier heater",
+                  "states": [
+                    {"signal": "devices.engine_3_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_3_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier pump",
+                  "states": [
+                    {"signal": "devices.engine_3_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_3_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "D/G No.4",
+              "devices": [
+                {
+                  "name": "VCB",
+                  "states": [
+                    {"signal": "engine_4.vcb_status_open", "role": "stop", "text": "OPEN"},
+                    {"signal": "engine_4.vcb_status_close", "role": "run", "text": "CLOSE"},
+                    {"signal": "engine_4.vcb_status_fault_non_close_trip", "role": "trip", "text": "FAULT"}
+                  ]
+                },
+                {
+                  "name": "Alternator bearing thermal switch",
+                  "states": [
+                    {"signal": "engine_4.thermal_switch_for_alternator_bearing_fly_wheel_side", "role": "alarm", "text": "FW"},
+                    {"signal": "engine_4.thermal_switch_for_alternator_bearing_anti_fly_wheel_side", "role": "alarm", "text": "AFW"}
+                  ]
+                },
+                {
+                  "name": "Change over valve limit switch",
+                  "states": [
+                    {"signal": "alarm.engine_4_signal_44", "role": "switch", "text": "LS1"},
+                    {"signal": "engine_4.limit_switch_for_change_over_valve", "role": "switch", "text": "LS2"},
+                    {"signal": "engine_4.limit_switch_for_change_over_valve_2", "role": "switch", "text": "LS3"},
+                    {"signal": "engine_4.limit_switch_for_change_over_valve_3", "role": "switch", "text": "LS4"}
+                  ]
+                },
+                {
+                  "name": "DO service tank level switch",
+                  "states": [
+                    {"signal": "engine_4.level_switch_for_do_service_tank_level_high", "role": "alarm", "text": "HIGH"},
+                    {"signal": "engine_4.level_switch_for_do_service_tank_level_low", "role": "alarm", "text": "LOW"}
+                  ]
+                },
+                {
+                  "name": "Turning motor",
+                  "states": [
+                    {"signal": "devices.engine_4_turning_motor_remote_mode", "role": "auto", "text": "REMOTE"},
+                    {"signal": "devices.engine_4_turning_motor_fwd_running", "role": "run", "text": "FWD"},
+                    {"signal": "devices.engine_4_turning_motor_rev_running", "role": "run", "text": "REV"},
+                    {"signal": "devices.engine_4_turning_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO priming pump",
+                  "states": [
+                    {"signal": "devices.engine_4_lo_priming_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_4_lo_priming_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_4_lo_priming_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_4_lo_priming_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_4_lo_priming_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Mist fan",
+                  "states": [
+                    {"signal": "devices.no_4_mist_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_4_mist_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_4_mist_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_4_mist_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_4_mist_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "DO/HO inlet change valve",
+                  "states": [
+                    {"signal": "devices.engine_4_do_ho_inlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "DO/HO out change valve",
+                  "states": [
+                    {"signal": "devices.engine_4_do_ho_outlet_changeover_valve_energized", "role": "run", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "Alternator space heater",
+                  "states": [
+                    {"signal": "devices.engine_4_alternator_space_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_4_alternator_space_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_4_alternator_space_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_4_alternator_space_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_4_alternator_space_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_4_ht_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_4_ht_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_4_ht_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LT radiator fan motor",
+                  "states": [
+                    {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.engine_4_lt_radiator_fan_motor_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.engine_4_lt_radiator_fan_motor_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_4_lt_radiator_fan_motor_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier heater",
+                  "states": [
+                    {"signal": "devices.engine_4_lo_purifier_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_4_lo_purifier_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "LO purifier pump",
+                  "states": [
+                    {"signal": "devices.engine_4_lo_purifier_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.engine_4_lo_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            }
+          ]
         ]
       },
       {
-        "key": "fuel",
-        "title": "Fuel oil",
-        "sections": [
-          {
-            "title": "Diesel oil",
-            "devices": [
-              {
-                "name": "No.1 DO transfer pump",
-                "states": [
-                  {"signal": "devices.no_1_do_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_do_transfer_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_do_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_do_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 DO transfer pump",
-                "states": [
-                  {"signal": "devices.no_2_do_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_do_transfer_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_do_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_do_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 DO feed pump",
-                "states": [
-                  {"signal": "devices.no_1_do_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_do_feed_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_do_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_do_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 DO feed pump",
-                "states": [
-                  {"signal": "devices.no_2_do_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_do_feed_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_do_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_do_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "DO unloading pump",
-                "states": [
-                  {"signal": "devices.do_unloading_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Heavy oil",
-            "devices": [
-              {
-                "name": "No.1 HO transfer pump",
-                "states": [
-                  {"signal": "devices.no_1_ho_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_ho_transfer_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_ho_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_ho_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 HO transfer pump",
-                "states": [
-                  {"signal": "devices.no_2_ho_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_ho_transfer_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_ho_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_ho_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 HO pressure pump",
-                "states": [
-                  {"signal": "devices.no_1_ho_pressure_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_ho_pressure_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_ho_pressure_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_ho_pressure_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 HO pressure pump",
-                "states": [
-                  {"signal": "devices.no_2_ho_pressure_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_ho_pressure_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_ho_pressure_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_ho_pressure_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 HO feed pump",
-                "states": [
-                  {"signal": "devices.no_1_ho_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_ho_feed_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_ho_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_ho_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 HO feed pump",
-                "states": [
-                  {"signal": "devices.no_2_ho_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_ho_feed_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_ho_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_ho_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 HO purifier pump",
-                "states": [
-                  {"signal": "devices.no_1_ho_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 HO purifier pump",
-                "states": [
-                  {"signal": "devices.no_2_ho_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "HO unloading pump",
-                "states": [
-                  {"signal": "devices.ho_unloading_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "HO back wash filter",
-                "states": [
-                  {"signal": "devices.ho_back_wash_filter_fault", "role": "trip", "text": "FAULT"}
-                ]
-              },
-              {
-                "name": "Back wash filter pressure switch",
-                "states": [
-                  {"signal": "devices.pressure_switch_for_auto_back_wash_filter", "role": "alarm", "text": "ACTIVE"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Fuel oil drain",
-            "devices": [
-              {
-                "name": "No.1 FO drain pump",
-                "states": [
-                  {"signal": "devices.no_1_fo_drain_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_fo_drain_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_fo_drain_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_fo_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 FO drain pump",
-                "states": [
-                  {"signal": "devices.no_2_fo_drain_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_fo_drain_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_fo_drain_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_fo_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          }
+        "key": "group_2",
+        "title": "Group 2",
+        "columns": [
+          [
+            {
+              "title": "Diesel oil",
+              "devices": [
+                {
+                  "name": "No.1 DO transfer pump",
+                  "states": [
+                    {"signal": "devices.no_1_do_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_do_transfer_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_do_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_do_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 DO transfer pump",
+                  "states": [
+                    {"signal": "devices.no_2_do_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_do_transfer_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_do_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_do_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.1 DO feed pump",
+                  "states": [
+                    {"signal": "devices.no_1_do_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_do_feed_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_do_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_do_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 DO feed pump",
+                  "states": [
+                    {"signal": "devices.no_2_do_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_do_feed_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_do_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_do_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "DO unloading pump",
+                  "states": [
+                    {"signal": "devices.do_unloading_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Fuel oil drain",
+              "devices": [
+                {
+                  "name": "No.1 FO drain pump",
+                  "states": [
+                    {"signal": "devices.no_1_fo_drain_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_fo_drain_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_fo_drain_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_fo_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 FO drain pump",
+                  "states": [
+                    {"signal": "devices.no_2_fo_drain_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_fo_drain_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_fo_drain_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_fo_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "Heavy oil",
+              "devices": [
+                {
+                  "name": "No.1 HO transfer pump",
+                  "states": [
+                    {"signal": "devices.no_1_ho_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_ho_transfer_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_ho_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_ho_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 HO transfer pump",
+                  "states": [
+                    {"signal": "devices.no_2_ho_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_ho_transfer_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_ho_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_ho_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.1 HO pressure pump",
+                  "states": [
+                    {"signal": "devices.no_1_ho_pressure_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_ho_pressure_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_ho_pressure_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_ho_pressure_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 HO pressure pump",
+                  "states": [
+                    {"signal": "devices.no_2_ho_pressure_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_ho_pressure_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_ho_pressure_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_ho_pressure_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.1 HO feed pump",
+                  "states": [
+                    {"signal": "devices.no_1_ho_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_ho_feed_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_ho_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_ho_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 HO feed pump",
+                  "states": [
+                    {"signal": "devices.no_2_ho_feed_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_ho_feed_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_ho_feed_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_ho_feed_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.1 HO purifier pump",
+                  "states": [
+                    {"signal": "devices.no_1_ho_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 HO purifier pump",
+                  "states": [
+                    {"signal": "devices.no_2_ho_purifier_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HO unloading pump",
+                  "states": [
+                    {"signal": "devices.ho_unloading_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HO back wash filter",
+                  "states": [
+                    {"signal": "devices.ho_back_wash_filter_fault", "role": "trip", "text": "FAULT"}
+                  ]
+                },
+                {
+                  "name": "Back wash filter pressure switch",
+                  "states": [
+                    {"signal": "devices.pressure_switch_for_auto_back_wash_filter", "role": "alarm", "text": "ACTIVE"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "Heaters",
+              "devices": [
+                {
+                  "name": "Inline heater",
+                  "states": [
+                    {"signal": "devices.inline_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.inline_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.inline_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.inline_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.inline_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HO settling tank heater",
+                  "states": [
+                    {"signal": "devices.ho_settling_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.ho_settling_tank_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.ho_settling_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.ho_settling_tank_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.ho_settling_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.1 HO service tank heater",
+                  "states": [
+                    {"signal": "devices.no_1_ho_service_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_ho_service_tank_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_ho_service_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_ho_service_tank_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_1_ho_service_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 HO service tank heater",
+                  "states": [
+                    {"signal": "devices.no_2_ho_service_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_ho_service_tank_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_ho_service_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_ho_service_tank_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_2_ho_service_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "HO line heater",
+                  "states": [
+                    {"signal": "devices.ho_line_heater_fault", "role": "trip", "text": "FAULT"}
+                  ]
+                },
+                {
+                  "name": "No.1 FO drain tank heater",
+                  "states": [
+                    {"signal": "devices.no_1_fo_drain_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_fo_drain_tank_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_fo_drain_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_fo_drain_tank_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_1_fo_drain_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 FO drain tank heater",
+                  "states": [
+                    {"signal": "devices.no_2_fo_drain_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_fo_drain_tank_heater_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_fo_drain_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_fo_drain_tank_heater_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_2_fo_drain_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Thermostat switches",
+              "devices": [
+                {
+                  "name": "Line heater thermostat",
+                  "states": [
+                    {"signal": "devices.thermostat_switch_for_line_heater", "role": "switch", "text": "TS1"},
+                    {"signal": "devices.thermostat_switch_for_line_heater_2", "role": "switch", "text": "TS2"}
+                  ]
+                },
+                {
+                  "name": "HO engine inlet thermostat",
+                  "states": [
+                    {"signal": "devices.thermostat_switch_for_ho_engine_inlet", "role": "switch", "text": "TS1"},
+                    {"signal": "devices.thermostat_switch_for_ho_engine_inlet_2", "role": "switch", "text": "TS2"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "Water & drain",
+              "devices": [
+                {
+                  "name": "LO makeup pump",
+                  "states": [
+                    {"signal": "devices.lo_makeup_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.lo_makeup_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Drain discharge pump",
+                  "states": [
+                    {"signal": "devices.drain_discharge_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.drain_discharge_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Make up water pump",
+                  "states": [
+                    {"signal": "devices.make_up_water_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.make_up_water_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Sludge transfer pump",
+                  "states": [
+                    {"signal": "devices.sludge_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.sludge_transfer_pump_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.sludge_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.sludge_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.1 oily water drain pump",
+                  "states": [
+                    {"signal": "devices.no_1_oily_water_drain_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_1_oily_water_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 oily water drain pump",
+                  "states": [
+                    {"signal": "devices.no_2_oily_water_drain_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_2_oily_water_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Water supply pump",
+                  "states": [
+                    {"signal": "devices.water_supply_pump_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.water_supply_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            }
+          ]
         ]
       },
       {
-        "key": "heaters",
-        "title": "Heaters",
-        "sections": [
-          {
-            "title": "Heaters",
-            "devices": [
-              {
-                "name": "Inline heater",
-                "states": [
-                  {"signal": "devices.inline_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.inline_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.inline_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.inline_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.inline_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "HO settling tank heater",
-                "states": [
-                  {"signal": "devices.ho_settling_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.ho_settling_tank_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.ho_settling_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.ho_settling_tank_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.ho_settling_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 HO service tank heater",
-                "states": [
-                  {"signal": "devices.no_1_ho_service_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_ho_service_tank_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_ho_service_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_ho_service_tank_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_1_ho_service_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 HO service tank heater",
-                "states": [
-                  {"signal": "devices.no_2_ho_service_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_ho_service_tank_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_ho_service_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_ho_service_tank_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_2_ho_service_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "HO line heater",
-                "states": [
-                  {"signal": "devices.ho_line_heater_fault", "role": "trip", "text": "FAULT"}
-                ]
-              },
-              {
-                "name": "No.1 FO drain tank heater",
-                "states": [
-                  {"signal": "devices.no_1_fo_drain_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_fo_drain_tank_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_fo_drain_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_fo_drain_tank_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_1_fo_drain_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 FO drain tank heater",
-                "states": [
-                  {"signal": "devices.no_2_fo_drain_tank_heater_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_fo_drain_tank_heater_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_fo_drain_tank_heater_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_fo_drain_tank_heater_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_2_fo_drain_tank_heater_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Thermostat switches",
-            "devices": [
-              {
-                "name": "Line heater thermostat",
-                "states": [
-                  {"signal": "devices.thermostat_switch_for_line_heater", "role": "switch", "text": "TS1"},
-                  {"signal": "devices.thermostat_switch_for_line_heater_2", "role": "switch", "text": "TS2"}
-                ]
-              },
-              {
-                "name": "HO engine inlet thermostat",
-                "states": [
-                  {"signal": "devices.thermostat_switch_for_ho_engine_inlet", "role": "switch", "text": "TS1"},
-                  {"signal": "devices.thermostat_switch_for_ho_engine_inlet_2", "role": "switch", "text": "TS2"}
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "key": "air",
-        "title": "Ventilation & air",
-        "sections": [
-          {
-            "title": "Engine room fans",
-            "devices": [
-              {
-                "name": "No.1 inlet fan",
-                "states": [
-                  {"signal": "devices.no_1_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_inlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_inlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_1_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 inlet fan",
-                "states": [
-                  {"signal": "devices.no_2_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_inlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_inlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_2_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 inlet fan",
-                "states": [
-                  {"signal": "devices.no_3_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_3_inlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_3_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_3_inlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_3_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 inlet fan",
-                "states": [
-                  {"signal": "devices.no_4_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_4_inlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_4_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_4_inlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_4_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.5 inlet fan",
-                "states": [
-                  {"signal": "devices.no_5_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_5_inlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_5_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_5_inlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_5_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 outlet fan",
-                "states": [
-                  {"signal": "devices.no_1_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_1_outlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_1_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_1_outlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_1_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 outlet fan",
-                "states": [
-                  {"signal": "devices.no_2_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_2_outlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_2_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_2_outlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_2_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.3 outlet fan",
-                "states": [
-                  {"signal": "devices.no_3_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_3_outlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_3_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_3_outlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_3_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.4 outlet fan",
-                "states": [
-                  {"signal": "devices.no_4_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_4_outlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_4_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_4_outlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_4_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.5 outlet fan",
-                "states": [
-                  {"signal": "devices.no_5_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.no_5_outlet_fan_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.no_5_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.no_5_outlet_fan_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_5_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Compressed air",
-            "devices": [
-              {
-                "name": "No.1 air compressor",
-                "states": [
-                  {"signal": "devices.air_compressor_1_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.air_compressor_1_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.air_compressor_1_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.air_compressor_1_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.air_compressor_1_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 air compressor",
-                "states": [
-                  {"signal": "devices.air_compressor_2_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.air_compressor_2_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.air_compressor_2_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.air_compressor_2_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.air_compressor_2_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "Air receiver",
-                "states": [
-                  {"signal": "devices.air_receiver_pressure_switch_below_2_16mpa", "role": "alarm", "text": "< 2.16 MPa"},
-                  {"signal": "devices.air_receiver_pressure_switch_below_1_77mpa", "role": "alarm", "text": "< 1.77 MPa"}
-                ]
-              },
-              {
-                "name": "Air receiver pressure sensors",
-                "states": [
-                  {"signal": "plant.pressure_sensor_for_air_receiver", "role": "value", "text": "P1", "unit": "MPa", "precision": 2},
-                  {"signal": "plant.pressure_sensor_for_air_receiver_2", "role": "value", "text": "P2", "unit": "MPa", "precision": 2},
-                  {"signal": "plant.pressure_sensor_for_air_receiver_3", "role": "value", "text": "P3", "unit": "MPa", "precision": 2}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Air conditioning",
-            "devices": [
-              {
-                "name": "Air conditioner",
-                "states": [
-                  {"signal": "devices.air_conditioner_fault", "role": "trip", "text": "FAULT"}
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "key": "water",
-        "title": "Water & drain",
-        "sections": [
-          {
-            "title": "Pumps",
-            "devices": [
-              {
-                "name": "LO makeup pump",
-                "states": [
-                  {"signal": "devices.lo_makeup_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.lo_makeup_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "Drain discharge pump",
-                "states": [
-                  {"signal": "devices.drain_discharge_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.drain_discharge_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "Make up water pump",
-                "states": [
-                  {"signal": "devices.make_up_water_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.make_up_water_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "Sludge transfer pump",
-                "states": [
-                  {"signal": "devices.sludge_transfer_pump_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.sludge_transfer_pump_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.sludge_transfer_pump_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.sludge_transfer_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.1 oily water drain pump",
-                "states": [
-                  {"signal": "devices.no_1_oily_water_drain_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_1_oily_water_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "No.2 oily water drain pump",
-                "states": [
-                  {"signal": "devices.no_2_oily_water_drain_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.no_2_oily_water_drain_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "Water supply pump",
-                "states": [
-                  {"signal": "devices.water_supply_pump_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.water_supply_pump_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "key": "heat_trace",
-        "title": "Heat trace & general",
-        "sections": [
-          {
-            "title": "Heat trace",
-            "compact": true,
-            "devices": [
-              {
-                "name": "No.1",
-                "states": [
-                  {"signal": "devices.heat_trace_no_1", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.2",
-                "states": [
-                  {"signal": "devices.heat_trace_no_2", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.3",
-                "states": [
-                  {"signal": "devices.heat_trace_no_3", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.4",
-                "states": [
-                  {"signal": "devices.heat_trace_no_4", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.5",
-                "states": [
-                  {"signal": "devices.heat_trace_no_5", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.6",
-                "states": [
-                  {"signal": "devices.heat_trace_no_6", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.7",
-                "states": [
-                  {"signal": "devices.heat_trace_no_7", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.8",
-                "states": [
-                  {"signal": "devices.heat_trace_no_8", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.9",
-                "states": [
-                  {"signal": "devices.heat_trace_no_9", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.10",
-                "states": [
-                  {"signal": "devices.heat_trace_no_10", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.11",
-                "states": [
-                  {"signal": "devices.heat_trace_no_11", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.12",
-                "states": [
-                  {"signal": "devices.heat_trace_no_12", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.13",
-                "states": [
-                  {"signal": "devices.heat_trace_no_13", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.14",
-                "states": [
-                  {"signal": "devices.heat_trace_no_14", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.15",
-                "states": [
-                  {"signal": "devices.heat_trace_no_15", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.16",
-                "states": [
-                  {"signal": "devices.heat_trace_no_16", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.17",
-                "states": [
-                  {"signal": "devices.heat_trace_no_17", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.18",
-                "states": [
-                  {"signal": "devices.heat_trace_no_18", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.19",
-                "states": [
-                  {"signal": "devices.heat_trace_no_19", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.20",
-                "states": [
-                  {"signal": "devices.heat_trace_no_20", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.21",
-                "states": [
-                  {"signal": "devices.heat_trace_no_21", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.22",
-                "states": [
-                  {"signal": "devices.heat_trace_no_22", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.23",
-                "states": [
-                  {"signal": "devices.heat_trace_no_23", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "No.24",
-                "states": [
-                  {"signal": "devices.heat_trace_no_24", "role": "switch", "text": "ON"}
-                ]
-              }
-            ]
-          },
-          {
-            "title": "General",
-            "devices": [
-              {
-                "name": "Overhead crane",
-                "states": [
-                  {"signal": "devices.overhead_crane_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.overhead_crane_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "Spare",
-                "states": [
-                  {"signal": "devices.spare_auto_mode", "role": "auto", "text": "AUTO"},
-                  {"signal": "devices.spare_auto_start", "role": "start", "text": "START"},
-                  {"signal": "devices.spare_auto_stop", "role": "stop", "text": "STOP"},
-                  {"signal": "devices.spare_running", "role": "run", "text": "RUN"},
-                  {"signal": "devices.spare_abnormal_trip", "role": "trip", "text": "TRIP"}
-                ]
-              },
-              {
-                "name": "Lighting for engine room",
-                "states": [
-                  {"signal": "devices.lighting_for_engine_room", "role": "switch", "text": "ON"}
-                ]
-              },
-              {
-                "name": "Control panel",
-                "states": [
-                  {"signal": "devices.control_panel", "role": "switch", "text": "ON"}
-                ]
-              }
-            ]
-          }
+        "key": "group_3",
+        "title": "Group 3",
+        "columns": [
+          [
+            {
+              "title": "Engine room fans",
+              "devices": [
+                {
+                  "name": "No.1 inlet fan",
+                  "states": [
+                    {"signal": "devices.no_1_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_inlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_inlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_1_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 inlet fan",
+                  "states": [
+                    {"signal": "devices.no_2_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_inlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_inlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_2_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.3 inlet fan",
+                  "states": [
+                    {"signal": "devices.no_3_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_3_inlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_3_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_3_inlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_3_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.4 inlet fan",
+                  "states": [
+                    {"signal": "devices.no_4_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_4_inlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_4_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_4_inlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_4_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.5 inlet fan",
+                  "states": [
+                    {"signal": "devices.no_5_inlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_5_inlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_5_inlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_5_inlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_5_inlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.1 outlet fan",
+                  "states": [
+                    {"signal": "devices.no_1_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_1_outlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_1_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_1_outlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_1_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 outlet fan",
+                  "states": [
+                    {"signal": "devices.no_2_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_2_outlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_2_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_2_outlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_2_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.3 outlet fan",
+                  "states": [
+                    {"signal": "devices.no_3_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_3_outlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_3_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_3_outlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_3_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.4 outlet fan",
+                  "states": [
+                    {"signal": "devices.no_4_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_4_outlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_4_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_4_outlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_4_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.5 outlet fan",
+                  "states": [
+                    {"signal": "devices.no_5_outlet_fan_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.no_5_outlet_fan_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.no_5_outlet_fan_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.no_5_outlet_fan_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.no_5_outlet_fan_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "Compressed air",
+              "devices": [
+                {
+                  "name": "No.1 air compressor",
+                  "states": [
+                    {"signal": "devices.air_compressor_1_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.air_compressor_1_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.air_compressor_1_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.air_compressor_1_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.air_compressor_1_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "No.2 air compressor",
+                  "states": [
+                    {"signal": "devices.air_compressor_2_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.air_compressor_2_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.air_compressor_2_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.air_compressor_2_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.air_compressor_2_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Air receiver",
+                  "states": [
+                    {"signal": "devices.air_receiver_pressure_switch_below_2_16mpa", "role": "alarm", "text": "<2.16"},
+                    {"signal": "devices.air_receiver_pressure_switch_below_1_77mpa", "role": "alarm", "text": "<1.77"}
+                  ]
+                },
+                {
+                  "name": "Receiver pressure",
+                  "states": [
+                    {"signal": "plant.pressure_sensor_for_air_receiver", "role": "value", "text": "P1", "unit": "MPa", "precision": 2},
+                    {"signal": "plant.pressure_sensor_for_air_receiver_2", "role": "value", "text": "P2", "unit": "MPa", "precision": 2},
+                    {"signal": "plant.pressure_sensor_for_air_receiver_3", "role": "value", "text": "P3", "unit": "MPa", "precision": 2}
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Air conditioning",
+              "devices": [
+                {
+                  "name": "Air conditioner",
+                  "states": [
+                    {"signal": "devices.air_conditioner_fault", "role": "trip", "text": "FAULT"}
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "General",
+              "devices": [
+                {
+                  "name": "Overhead crane",
+                  "states": [
+                    {"signal": "devices.overhead_crane_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.overhead_crane_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Spare",
+                  "states": [
+                    {"signal": "devices.spare_auto_mode", "role": "auto", "text": "AUTO"},
+                    {"signal": "devices.spare_auto_start", "role": "start", "text": "START"},
+                    {"signal": "devices.spare_auto_stop", "role": "stop", "text": "STOP"},
+                    {"signal": "devices.spare_running", "role": "run", "text": "RUN"},
+                    {"signal": "devices.spare_abnormal_trip", "role": "trip", "text": "TRIP"}
+                  ]
+                },
+                {
+                  "name": "Lighting for engine room",
+                  "states": [
+                    {"signal": "devices.lighting_for_engine_room", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "Control panel",
+                  "states": [
+                    {"signal": "devices.control_panel", "role": "switch", "text": "ON"}
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "title": "Heat trace",
+              "compact": true,
+              "devices": [
+                {
+                  "name": "No.1",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_1", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.2",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_2", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.3",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_3", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.4",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_4", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.5",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_5", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.6",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_6", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.7",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_7", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.8",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_8", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.9",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_9", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.10",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_10", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.11",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_11", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.12",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_12", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.13",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_13", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.14",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_14", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.15",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_15", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.16",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_16", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.17",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_17", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.18",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_18", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.19",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_19", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.20",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_20", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.21",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_21", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.22",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_22", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.23",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_23", "role": "switch", "text": "ON"}
+                  ]
+                },
+                {
+                  "name": "No.24",
+                  "states": [
+                    {"signal": "devices.heat_trace_no_24", "role": "switch", "text": "ON"}
+                  ]
+                }
+              ],
+              "span": 2
+            }
+          ]
         ]
       }
     ]

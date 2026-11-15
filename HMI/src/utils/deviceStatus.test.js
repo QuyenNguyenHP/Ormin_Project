@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deviceSummary, filterSections, groupSummary } from "./deviceStatus";
+import { deviceSummary, filterSections, groupSummary, rowSlots } from "./deviceStatus";
 
 const pump = (run, trip) => ({
   name: "Pump",
@@ -17,8 +17,8 @@ describe("device status helpers", () => {
     expect(deviceSummary({ states: [{ role: "alarm", value: true }] }).tripped).toBe(true);
   });
 
-  it("counts a group", () => {
-    const group = { sections: [{ devices: [pump(1, 0), pump(0, 1)] }, { devices: [pump(1, 1)] }] };
+  it("counts a group across its columns", () => {
+    const group = { columns: [[{ devices: [pump(1, 0), pump(0, 1)] }], [{ devices: [pump(1, 1)] }]] };
     expect(groupSummary(group)).toEqual({ tripped: 2, running: 2 });
   });
 
@@ -31,5 +31,12 @@ describe("device status helpers", () => {
     const filtered = filterSections(sections, true);
     expect(filtered.map((section) => section.title)).toEqual(["B"]);
     expect(filtered[0].devices).toHaveLength(1);
+  });
+
+  it("lines standard devices up in fixed slots", () => {
+    const slots = rowSlots(pump(1, 0));
+    expect(slots.map((slot) => slot?.role ?? null)).toEqual(["auto", null, null, "run", "trip"]);
+    const motor = { states: [{ role: "run", text: "FWD" }, { role: "run", text: "REV" }] };
+    expect(rowSlots(motor)).toBe(motor.states);
   });
 });

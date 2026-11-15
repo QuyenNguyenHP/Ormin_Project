@@ -2,7 +2,10 @@
 
 const FAULT_ROLES = new Set(["trip", "alarm"]);
 
-/** {tripped, running} for one device card. */
+/** Fixed slots of a standard motor/pump row, so their chips line up in columns. */
+export const STANDARD_SLOTS = ["auto", "start", "stop", "run", "trip"];
+
+/** {tripped, running} for one device. */
 export const deviceSummary = (device) => {
   const states = device?.states ?? [];
   return {
@@ -11,9 +14,12 @@ export const deviceSummary = (device) => {
   };
 };
 
-/** Count tripped and running devices in a group ({sections: [...]}). */
+/** Every section of a group, whatever column it sits in. */
+export const groupSections = (group) => (group?.columns ?? []).flat();
+
+/** Count tripped and running devices in a group. */
 export const groupSummary = (group) =>
-  (group?.sections ?? []).reduce(
+  groupSections(group).reduce(
     (totals, section) => {
       (section.devices ?? []).forEach((device) => {
         const summary = deviceSummary(device);
@@ -32,3 +38,15 @@ export const filterSections = (sections, faultsOnly) =>
         .map((section) => ({ ...section, devices: section.devices.filter((device) => deviceSummary(device).tripped) }))
         .filter((section) => section.devices.length > 0)
     : sections;
+
+/**
+ * Chips of one device row. A device whose states each use a different standard role
+ * gets the five fixed slots (empty slot = null); anything else keeps its own order.
+ */
+export const rowSlots = (device) => {
+  const states = device?.states ?? [];
+  const roles = states.map((state) => state.role);
+  const standard = roles.every((role) => STANDARD_SLOTS.includes(role)) && new Set(roles).size === roles.length;
+  if (!standard) return states;
+  return STANDARD_SLOTS.map((role) => states.find((state) => state.role === role) ?? null);
+};
