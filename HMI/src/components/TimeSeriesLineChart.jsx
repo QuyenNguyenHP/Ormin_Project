@@ -385,7 +385,7 @@ const TimeSeriesLineChart = ({
           {seriesAverages.length ? (
             <button
               type="button"
-              className="absolute right-3 top-1 z-[2] flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#334155] bg-[#0b1220e6] text-[#cbd5e1] transition hover:border-[#475569] hover:text-[#f8fafc]"
+              className="absolute right-3 top-1 z-[2] flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#334155] bg-[#0b1220e6] text-[#cbd5e1]"
               onClick={() => setIsAverageVisible((currentValue) => !currentValue)}
               aria-label={isAverageVisible ? "Hide average" : "Show average"}
               title={isAverageVisible ? "Hide average" : "Show average"}

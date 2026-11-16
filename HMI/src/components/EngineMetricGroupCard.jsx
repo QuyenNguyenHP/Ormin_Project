@@ -61,16 +61,6 @@ const EngineMetricGroupCard = ({ group, className = "", sx = {}, titleTo = "" })
         sx={{
           textDecoration: "none",
           cursor: titleIsLink ? "pointer" : "default",
-          transition: "transform 180ms ease, filter 180ms ease, box-shadow 180ms ease",
-          "@media (hover: hover) and (pointer: fine)": titleIsLink
-            ? {
-                "&:hover": {
-                  transform: "translateY(-1px) scale(1.01)",
-                  filter: "brightness(1.08)",
-                  boxShadow: "0 8px 20px rgba(15, 23, 42, 0.18)",
-                },
-              }
-            : undefined,
         }}
       >
         <Typography className="text-[15px] font-bold tracking-[0.04em] text-[#f8fafc]">

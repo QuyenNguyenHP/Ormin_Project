@@ -219,7 +219,7 @@ export default function AdminDatabase({ requestJson, fieldSx }) {
         <Table stickyHeader size="small" aria-label="SQLite table rows">
           <TableHead><TableRow>{columns.map((column) => <TableCell key={column.cid} sx={{ bgcolor: "#263449", color: "#94a3b8", borderColor: "#364153", whiteSpace: "nowrap" }}>{column.name}<Typography component="span" sx={{ display: "block", color: "#64748b", fontSize: 10 }}>{column.type || "ANY"}{column.pk ? " · PK" : ""}</Typography></TableCell>)}</TableRow></TableHead>
           <TableBody>
-            {(result?.rows ?? []).map((row, rowIndex) => <TableRow key={`${offset}-${rowIndex}`} hover>{row.map((value, index) => <TableCell key={columns[index]?.cid ?? index} sx={{ color: "#cbd5e1", borderColor: "#364153", fontSize: 12, whiteSpace: "nowrap", maxWidth: 320, overflow: "hidden", textOverflow: "ellipsis" }}>{value === null ? <Box component="span" sx={{ color: "#64748b" }}>NULL</Box> : String(value)}</TableCell>)}</TableRow>)}
+            {(result?.rows ?? []).map((row, rowIndex) => <TableRow key={`${offset}-${rowIndex}`}>{row.map((value, index) => <TableCell key={columns[index]?.cid ?? index} sx={{ color: "#cbd5e1", borderColor: "#364153", fontSize: 12, whiteSpace: "nowrap", maxWidth: 320, overflow: "hidden", textOverflow: "ellipsis" }}>{value === null ? <Box component="span" sx={{ color: "#64748b" }}>NULL</Box> : String(value)}</TableCell>)}</TableRow>)}
             {!busy && !(result?.rows?.length) && <TableRow><TableCell colSpan={Math.max(columns.length, 1)} sx={{ color: "#94a3b8", borderColor: "#364153", height: 120, textAlign: "center" }}>{table ? "No rows match the current filters." : "No table is available."}</TableCell></TableRow>}
           </TableBody>
         </Table>

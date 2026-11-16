@@ -134,7 +134,7 @@ const Consumption = () => {
                   <DashboardButton onClick={handleApplyRange} active>Apply</DashboardButton>
                 </Box>
                 <Box className="flex flex-wrap items-center gap-3">
-                  <ToggleButtonGroup exclusive size="small" value={chartCount} onChange={(_, value) => value && setChartCount(value)} aria-label="Number of graphs" sx={{ bgcolor: "#0b1220", "& .MuiToggleButton-root": { color: "#94a3b8", borderColor: "#334155", px: 2, textTransform: "none", "&.Mui-selected": { color: "#fff", bgcolor: "#155dfc", "&:hover": { bgcolor: "#1d4ed8" } } } }}>
+                  <ToggleButtonGroup exclusive size="small" value={chartCount} onChange={(_, value) => value && setChartCount(value)} aria-label="Number of graphs" sx={{ bgcolor: "#0b1220", "& .MuiToggleButton-root": { color: "#94a3b8", borderColor: "#334155", px: 2, textTransform: "none", "&.Mui-selected": { color: "#fff", bgcolor: "#155dfc" } } }}>
                     <ToggleButton value={1}>1 graph</ToggleButton>
                     <ToggleButton value={4}>4 graphs</ToggleButton>
                   </ToggleButtonGroup>

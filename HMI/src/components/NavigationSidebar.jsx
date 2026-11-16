@@ -11,7 +11,7 @@ const IDLE_ICON_FILTER =
 // Items share the free height of the sidebar (flex-1) so every touch target is
 // as tall as the screen allows: ~90 px with 9 items, never below 56 px.
 const navItemClass = ({ isActive }) =>
-  `navigation-link group self-stretch flex-1 min-h-14 max-h-24 flex items-center !px-4 box-border gap-3 rounded-[10px] text-[#99A1AF] no-underline border border-solid transition-all duration-300 cursor-pointer select-none ${
+  `navigation-link group self-stretch flex-1 min-h-14 max-h-24 flex items-center !px-4 box-border gap-3 rounded-[10px] text-[#99A1AF] no-underline border border-solid cursor-pointer select-none ${
     isActive ? "bg-[#155dfc] text-[#fff] border-transparent" : "border-[#2c3a4f] bg-[#1a2433]"
   }`;
 
@@ -46,7 +46,7 @@ const NavigationSidebar = ({ className = "" }) => (
             {({ isActive }) => (
               <>
                 <img
-                  className="h-6 w-6 shrink-0 relative transition-all duration-300"
+                  className="h-6 w-6 shrink-0 relative"
                   alt=""
                   src={route.icon}
                   style={{ filter: isActive ? ACTIVE_ICON_FILTER : IDLE_ICON_FILTER }}

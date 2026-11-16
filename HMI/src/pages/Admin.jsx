@@ -36,7 +36,6 @@ const fieldSx = {
     backgroundColor: "#101828",
     borderRadius: "6px",
     "& fieldset": { borderColor: "#475569" },
-    "&:hover fieldset": { borderColor: "#64748b" },
     "&.Mui-focused fieldset": { borderColor: "#51a2ff", borderWidth: "1px" },
   },
   "& .MuiInputBase-input": { padding: "14px" },
@@ -201,7 +200,7 @@ const Admin = () => {
                     onFocus={() => setLoginInputsEnabled(true)}
                     onChange={(event) => setLogin((current) => ({ ...current, password: event.target.value }))}
                   />
-                  <Button type="submit" variant="contained" disabled={submitting} className="!h-11 !rounded-md !bg-[#155dfc] hover:!bg-[#1d4ed8]">{submitting ? "Signing in..." : "Sign in"}</Button>
+                  <Button type="submit" variant="contained" disabled={submitting} className="!h-11 !rounded-md !bg-[#155dfc]">{submitting ? "Signing in..." : "Sign in"}</Button>
                 </Box>
               ) : (
                 <Box component="form" onSubmit={handleSave} className="flex flex-col gap-5">
@@ -217,7 +216,7 @@ const Admin = () => {
                     <TextField required sx={fieldSx} name="poll_interval_ms" label="Query interval (ms)" type="number" inputProps={{ min: 100, max: 3600000, step: 100 }} helperText="Default: 2000 ms" value={config.poll_interval_ms} onChange={updateField(setConfig)} />
                   </Box>
                   <Box className="flex flex-wrap gap-3 pt-2">
-                    <Button fullWidth type="submit" variant="contained" disabled={submitting} className="!h-11 !rounded-md !bg-[#155dfc] hover:!bg-[#1d4ed8]" sx={{ textTransform: "none" }}>{submitting ? "Saving..." : "Save configuration"}</Button>
+                    <Button fullWidth type="submit" variant="contained" disabled={submitting} className="!h-11 !rounded-md !bg-[#155dfc]" sx={{ textTransform: "none" }}>{submitting ? "Saving..." : "Save configuration"}</Button>
                   </Box>
                 </Box>
               )}

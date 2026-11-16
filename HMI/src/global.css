@@ -14,6 +14,24 @@ html {
   touch-action: manipulation;
 }
 
+/* Kiosk touch screen: a long press must not select text or open the iOS/Chromium
+   callout, otherwise the next tap only clears the selection and feels "stuck".
+   Form fields stay selectable so the Admin page can still be edited. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
 @layer base {
   *,
   *::before,
@@ -38,17 +56,5 @@ html {
   button,
   [role="button"] {
     user-select: none;
-  }
-}
-
-/* Hover movement is useful with a mouse, but can consume the first tap on a
-   touchscreen. Keep the effect entirely out of coarse-pointer devices. */
-@media (hover: hover) and (pointer: fine) {
-  .navigation-link:hover {
-    border-color: #64748b;
-    background-color: #1e293b;
-    color: #fff;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-    transform: translateY(-0.25rem);
   }
 }

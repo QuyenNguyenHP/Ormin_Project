@@ -13,7 +13,7 @@ const DashboardButton = ({
     component="button"
     type={type}
     onClick={onClick}
-    className={`min-h-12 rounded-[10px] border border-solid !px-4 !py-2 text-[14px] font-semibold transition-all duration-200 ${className}`}
+    className={`min-h-12 rounded-[10px] border border-solid !px-4 !py-2 text-[14px] font-semibold ${className}`}
     sx={{
       background: active
         ? "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)"
@@ -24,7 +24,6 @@ const DashboardButton = ({
         : "inset 0 1px 0 rgba(255, 255, 255, 0.04)",
       color: active ? "#ffffff" : "#cbd5e1",
       opacity: active ? 1 : 0.82,
-      transform: active ? "translateY(-1px)" : "translateY(0)",
       cursor: "pointer",
       ...sx,
     }}

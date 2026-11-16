@@ -87,7 +87,7 @@ export default function AdminAddresses({ requestJson, fieldSx }) {
               const changed = drafts[row.path] !== undefined && drafts[row.path] !== String(row.address);
               const validationError = changed ? addressError(row, drafts[row.path]) : "";
               return (
-                <TableRow key={row.path} sx={{ bgcolor: changed ? "#233348" : "transparent", "&:hover": { bgcolor: "#263449" } }}>
+                <TableRow key={row.path} sx={{ bgcolor: changed ? "#233348" : "transparent" }}>
                   <TableCell sx={{ borderLeft: changed ? "3px solid #51a2ff" : "3px solid transparent" }}>
                     <Typography sx={{ color: "#f8fafc", fontSize: 13, fontWeight: 500, overflowWrap: "anywhere" }}>{row.label}</Typography>
                     <Tooltip title={(row.usages ?? []).map((usage) => usage.path).join(" · ") || row.path} placement="top-start" arrow>
