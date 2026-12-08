@@ -1,0 +1,238 @@
+﻿source_type,mapping_address,modbus_address,label
+discrete_input,46,10046,D/G#1 Thermal switch for alternator beaing(Fly-wheel side)
+discrete_input,47,10047,"D/G#1 Thermal switch for alternator beaing
+(Anti-Fly-wheel side)"
+discrete_input,58,10058,D/G#1 Limit switch for change over valve
+discrete_input,59,10059,D/G#1 Limit switch for change over valve
+discrete_input,60,10060,D/G#1 Limit switch for change over valve
+discrete_input,65,10065,D/G#1 VCB Status: Close
+discrete_input,66,10066,D/G#1 VCB Status: Open
+discrete_input,67,10067,D/G#1 VCB Status: Fault (Non-close)/trip
+discrete_input,94,10094,No.1 HT Radiator Fan Motor - Auto start
+discrete_input,95,10095,No.1 HT Radiator Fan Motor - Auto stop
+discrete_input,96,10096,No.1 HT Radiator Fan Motor - Abnormal trip
+discrete_input,97,10097,No.1 HT Radiator Fan Motor - Running
+discrete_input,98,10098,No.1 HT Radiator Fan Motor - Auto mode
+discrete_input,99,10099,No.1 LT Radiator Fan Motor - Auto start
+discrete_input,100,10100,No.1 LT Radiator Fan Motor - Auto stop
+discrete_input,101,10101,No.1 LT Radiator Fan Motor - Abnormal trip
+discrete_input,102,10102,No.1 LT Radiator Fan Motor - Running
+discrete_input,103,10103,No.1 LT Radiator Fan Motor - Auto mode
+discrete_input,104,10104,No.1 LO purifier heater - Abnormal trip
+discrete_input,105,10105,No.1 LO purifier heater - Running
+discrete_input,106,10106,No.1 LO purifier pump - Abnormal trip
+discrete_input,107,10107,No.1 LO purifier pump - Running
+discrete_input,437,10437,D/G#2 Level switch for DO service tank level high
+discrete_input,438,10438,D/G#2 Level switch for DO service tank level low
+discrete_input,446,10446,D/G#2 Thermal switch for alternator beaing(Fly-wheel side)
+discrete_input,447,10447,"D/G#2 Thermal switch for alternator beaing
+(Anti-Fly-wheel side)"
+discrete_input,458,10458,D/G#2 Limit switch for change over valve
+discrete_input,459,10459,D/G#2 Limit switch for change over valve
+discrete_input,460,10460,D/G#2 Limit switch for change over valve
+discrete_input,465,10465,D/G#2 VCB Status: Close
+discrete_input,466,10466,D/G#2 VCB Status: Open
+discrete_input,467,10467,D/G#2 VCB Status: Fault (Non-close)/trip
+discrete_input,494,10494,No.2 HT Radiator Fan Motor - Auto start
+discrete_input,495,10495,No.2 HT Radiator Fan Motor - Auto stop
+discrete_input,496,10496,No.2 HT Radiator Fan Motor - Abnormal trip
+discrete_input,497,10497,No.2 HT Radiator Fan Motor - Running
+discrete_input,498,10498,No.2 HT Radiator Fan Motor - Auto mode
+discrete_input,499,10499,No.2 LT Radiator Fan Motor - Auto start
+discrete_input,500,10500,No.2 LT Radiator Fan Motor - Auto stop
+discrete_input,501,10501,No.2 LT Radiator Fan Motor - Abnormal trip
+discrete_input,502,10502,No.2 LT Radiator Fan Motor - Running
+discrete_input,503,10503,No.2 LT Radiator Fan Motor - Auto mode
+discrete_input,504,10504,No.2 LO purifier heater - Abnormal trip
+discrete_input,505,10505,No.2 LO purifier heater - Running
+discrete_input,506,10506,No.2 LO purifier pump - Abnormal trip
+discrete_input,507,10507,No.2 LO purifier pump - Running
+discrete_input,837,10837,D/G#3 Level switch for DO service tank level high
+discrete_input,838,10838,D/G#3 Level switch for DO service tank level low
+discrete_input,846,10846,D/G#3 Thermal switch for alternator beaing(Fly-wheel side)
+discrete_input,847,10847,"D/G#3 Thermal switch for alternator beaing
+(Anti-Fly-wheel side)"
+discrete_input,858,10858,D/G#3 Limit switch for change over valve
+discrete_input,859,10859,D/G#3 Limit switch for change over valve
+discrete_input,860,10860,D/G#3 Limit switch for change over valve
+discrete_input,865,10865,D/G#3 VCB Status: Close
+discrete_input,866,10866,D/G#3 VCB Status: Open
+discrete_input,867,10867,D/G#3 VCB Status: Fault (Non-close)/trip
+discrete_input,894,10894,No.3 HT Radiator Fan Motor - Auto start
+discrete_input,895,10895,No.3 HT Radiator Fan Motor - Auto stop
+discrete_input,896,10896,No.3 HT Radiator Fan Motor - Abnormal trip
+discrete_input,897,10897,No.3 HT Radiator Fan Motor - Running
+discrete_input,898,10898,No.3 HT Radiator Fan Motor - Auto mode
+discrete_input,899,10899,No.3 LT Radiator Fan Motor - Auto start
+discrete_input,900,10900,No.3 LT Radiator Fan Motor - Auto stop
+discrete_input,901,10901,No.3 LT Radiator Fan Motor - Abnormal trip
+discrete_input,902,10902,No.3 LT Radiator Fan Motor - Running
+discrete_input,903,10903,No.3 LT Radiator Fan Motor - Auto mode
+discrete_input,904,10904,No.3 LO purifier heater - Abnormal trip
+discrete_input,905,10905,No.3 LO purifier heater - Running
+discrete_input,906,10906,No.3 LO purifier pump - Abnormal trip
+discrete_input,907,10907,No.3 LO purifier pump - Running
+discrete_input,1237,11237,D/G#4 Level switch for DO service tank level high
+discrete_input,1238,11238,D/G#4 Level switch for DO service tank level low
+discrete_input,1246,11246,D/G#4 Thermal switch for alternator beaing(Fly-wheel side)
+discrete_input,1247,11247,"D/G#4 Thermal switch for alternator beaing
+(Anti-Fly-wheel side)"
+discrete_input,1258,11258,D/G#4 Limit switch for change over valve
+discrete_input,1259,11259,D/G#4 Limit switch for change over valve
+discrete_input,1260,11260,D/G#4 Limit switch for change over valve
+discrete_input,1265,11265,D/G#4 VCB Status: Close
+discrete_input,1266,11266,D/G#4 VCB Status: Open
+discrete_input,1267,11267,D/G#4 VCB Status: Fault (Non-close)/trip
+discrete_input,1294,11294,No.4 HT Radiator Fan Motor - Auto start
+discrete_input,1295,11295,No.4 HT Radiator Fan Motor - Auto stop
+discrete_input,1296,11296,No.4 HT Radiator Fan Motor - Abnormal trip
+discrete_input,1297,11297,No.4 HT Radiator Fan Motor - Running
+discrete_input,1298,11298,No.4 HT Radiator Fan Motor - Auto mode
+discrete_input,1299,11299,No.4 LT Radiator Fan Motor - Auto start
+discrete_input,1300,11300,No.4 LT Radiator Fan Motor - Auto stop
+discrete_input,1301,11301,No.4 LT Radiator Fan Motor - Abnormal trip
+discrete_input,1302,11302,No.4 LT Radiator Fan Motor - Running
+discrete_input,1303,11303,No.4 LT Radiator Fan Motor - Auto mode
+discrete_input,1304,11304,No.4 LO purifier heater - Abnormal trip
+discrete_input,1305,11305,No.4 LO purifier heater - Running
+discrete_input,1306,11306,No.4 LO purifier pump - Abnormal trip
+discrete_input,1307,11307,No.4 LO purifier pump - Running
+discrete_input,1601,11601,Air receiver press switch (Below 2.16MPa)
+discrete_input,1604,11604,Air receiver press switch (Below 1.77MPa)
+discrete_input,1614,11614,Press switch for auto back wash filter
+discrete_input,1619,11619,Thermostat switch for line heater
+discrete_input,1620,11620,Thermostat switch for line heater
+discrete_input,1626,11626,Thermostat switch for HO Engine inlet
+discrete_input,1627,11627,Thermostat switch for HO Engine inlet
+discrete_input,1646,11646,No.1 DO Transfer Pump - Auto start
+discrete_input,1647,11647,No.1 DO Transfer Pump - Auto stop
+discrete_input,1648,11648,No.1 DO Transfer Pump - Abnormal trip
+discrete_input,1650,11650,No.1 DO Transfer Pump - Auto mode
+discrete_input,1651,11651,No.2 DO Transfer Pump - Auto start
+discrete_input,1652,11652,No.2 DO Transfer Pump - Auto stop
+discrete_input,1653,11653,No.2 DO Transfer Pump - Abnormal trip
+discrete_input,1655,11655,No.2 DO Transfer Pump - Auto mode
+discrete_input,1656,11656,No.1 DO Feed Pump - Auto start
+discrete_input,1657,11657,No.1 DO Feed Pump - Auto stop
+discrete_input,1658,11658,No.1 DO Feed Pump - Abnormal trip
+discrete_input,1660,11660,No.1 DO Feed Pump - Auto start
+discrete_input,1661,11661,No.2DO Feed Pump - Auto start
+discrete_input,1662,11662,No.2 DO Feed Pump - Auto stop
+discrete_input,1663,11663,No.2 DO Feed Pump - Abnormal trip
+discrete_input,1665,11665,No.2 DO Feed Pump - Auto start
+discrete_input,1666,11666,No.1 HO Transfer Pump - Auto start
+discrete_input,1667,11667,No.1 HO Transfer Pump - Auto stop
+discrete_input,1668,11668,No.1 HO Transfer Pump - Abnormal trip
+discrete_input,1670,11670,No.1 HO Transfer Pump - Auto mode
+discrete_input,1671,11671,No.2 HO Transfer Pump - Auto start
+discrete_input,1672,11672,No.2 HO Transfer Pump - Auto stop
+discrete_input,1673,11673,No.1 HO Transfer Pump - Abnormal trip
+discrete_input,1675,11675,No.1 HO Transfer Pump - Auto mode
+discrete_input,1676,11676,No.1 HO Pressure Pump - Auto start
+discrete_input,1677,11677,No.1 HO Pressure Pump - Auto stop
+discrete_input,1678,11678,No.1 HO Pressure Pump - Abnormal trip
+discrete_input,1680,11680,No.1 HO Pressure Pump - Auto mode
+discrete_input,1681,11681,No.2 HO Pressure Pump - Auto start
+discrete_input,1682,11682,No.2 HO Pressure Pump - Auto stop
+discrete_input,1683,11683,No.2 HO Pressure Pump - Abnormal trip
+discrete_input,1685,11685,No.2 HO Pressure Pump - Auto mode
+discrete_input,1686,11686,No.1 HO Feed Pump - Auto start
+discrete_input,1687,11687,No.1 HO Feed Pump - Auto stop
+discrete_input,1688,11688,No.1 HO Feed Pump - Abnormal trip
+discrete_input,1690,11690,No.1 HO Feed Pump - Auto mode
+discrete_input,1691,11691,No.2 HO Feed Pump - Auto start
+discrete_input,1692,11692,No.2 HO Feed Pump - Auto stop
+discrete_input,1693,11693,No.2 HO Feed Pump - Abnormal trip
+discrete_input,1695,11695,No.2 HO Feed Pump - Auto mode
+discrete_input,1696,11696,No.1 FO Drain Pump - Auto start
+discrete_input,1697,11697,No.1 FO Drain Pump - Auto stop
+discrete_input,1698,11698,No.1 FO Drain Pump - Abnormal trip
+discrete_input,1700,11700,No.1 FO Drain Pump - Auto mode
+discrete_input,1701,11701,No.2 FO Drain Pump - Auto start
+discrete_input,1702,11702,No.2 FO Drain Pump - Auto stop
+discrete_input,1703,11703,No.2 FO Drain Pump - Abnormal trip
+discrete_input,1705,11705,No.2 FO Drain Pump - Auto mode
+discrete_input,1756,11756,Overhead crane - Abnormal trip
+discrete_input,1757,11757,Overhead crane - Running
+discrete_input,1758,11758,Air conditioner - Fault
+discrete_input,1760,11760,L.O makeup Pump - Abnormal trip
+discrete_input,1761,11761,L.O makeup Pump - Running
+discrete_input,1762,11762,DO unloading pump - Abnormal trip
+discrete_input,1764,11764,HO unloading pump - Abnormal trip
+discrete_input,1771,11771,HO settling tank heater- Auto start
+discrete_input,1772,11772,HO settling tank heater - Auto stop
+discrete_input,1773,11773,HO settling tank heater - Abnormal trip
+discrete_input,1774,11774,HO settling tank heater - Running
+discrete_input,1775,11775,HO settling tank heater - Auto mode
+discrete_input,1778,11778,No.1 HO purifier Pump - Abnormal trip
+discrete_input,1780,11780,No.2 HO purifier Pump - Abnormal trip
+discrete_input,1782,11782,No.1 HO service tank heater - Auto start
+discrete_input,1783,11783,No.1 HO service tank heater - Auto stop
+discrete_input,1784,11784,No.1 HO service tank heater - Abnormal trip
+discrete_input,1785,11785,No.1 HO service tank heater - Running
+discrete_input,1786,11786,No.1 HO service tank heater - Auto mode
+discrete_input,1787,11787,No.2 HO service tank heater - Auto start
+discrete_input,1788,11788,No.2 HO service tank heater - Auto stop
+discrete_input,1789,11789,No.2 HO service tank heater - Abnormal trip
+discrete_input,1790,11790,No.2 HO service tank heater - Running
+discrete_input,1791,11791,No.2 HO service tank heater - Auto mode
+discrete_input,1792,11792,HO line heater - Fault
+discrete_input,1793,11793,HO back wash filter - Fault
+discrete_input,1794,11794,No.1 F.O drain tank heater - Auto start
+discrete_input,1795,11795,No.1 F.O drain tank heater - Auto stop
+discrete_input,1796,11796,No.1 F.O drain tank heater - Abnormal trip
+discrete_input,1797,11797,No.1 F.O drain tank heater - Running
+discrete_input,1798,11798,No.1 F.O drain tank heater - Auto mode
+discrete_input,1799,11799,No.2 F.O drain tank heater - Auto start
+discrete_input,1800,11800,No.2 F.O drain tank heater - Auto stop
+discrete_input,1801,11801,No.2 F.O drain tank heater - Abnormal trip
+discrete_input,1802,11802,No.2 F.O drain tank heater - Running
+discrete_input,1803,11803,No.2 F.O drain tank heater - Auto mode
+discrete_input,1804,11804,Drain discharge pump - Abnormal trip
+discrete_input,1805,11805,Drain discharge pump - Running
+discrete_input,1806,11806,Make up water pump - Abnormal trip
+discrete_input,1807,11807,Make up water pump - Running
+discrete_input,1812,11812,Spare - Auto stop
+discrete_input,1813,11813,Spare - Abnormal trip
+discrete_input,1824,11824,Sludge transfer pump - Auto start
+discrete_input,1825,11825,Sludge transfer pump - Auto stop
+discrete_input,1826,11826,Sludge transfer pump - Abnormal trip
+discrete_input,1828,11828,Sludge transfer pump - Auto mode
+discrete_input,1829,11829,Spare - Auto start
+discrete_input,1832,11832,Spare - Running
+discrete_input,1833,11833,Spare - Auto mode
+discrete_input,1834,11834,No.1 Oily water drain pump - Abnormal trip
+discrete_input,1835,11835,No.1 Oily water drain pump - Running
+discrete_input,1836,11836,No.2 Oily water drain pump - Abnormal trip
+discrete_input,1837,11837,No.2 Oily water drain pump - Running
+discrete_input,1838,11838,Water supply pump - Abnormal trip
+discrete_input,1839,11839,Water supply pump - Running
+discrete_input,1840,11840,Lighting for Engine room
+discrete_input,1841,11841,Control Panel
+discrete_input,1846,11846,Heat trace No.1
+discrete_input,1847,11847,Heat trace No.2
+discrete_input,1848,11848,Heat trace No.3
+discrete_input,1849,11849,Heat trace No.4
+discrete_input,1850,11850,Heat trace No.5
+discrete_input,1851,11851,Heat trace No.6
+discrete_input,1852,11852,Heat trace No.7
+discrete_input,1853,11853,Heat trace No.8
+discrete_input,1854,11854,Heat trace No.9
+discrete_input,1855,11855,Heat trace No.10
+discrete_input,1856,11856,Heat trace No.11
+discrete_input,1857,11857,Heat trace No.12
+discrete_input,1858,11858,Heat trace No.13
+discrete_input,1859,11859,Heat trace No.14
+discrete_input,1860,11860,Heat trace No.15
+discrete_input,1861,11861,Heat trace No.16
+discrete_input,1862,11862,Heat trace No.17
+discrete_input,1863,11863,Heat trace No.18
+discrete_input,1864,11864,Heat trace No.19
+discrete_input,1865,11865,Heat trace No.20
+discrete_input,1866,11866,Heat trace No.21
+discrete_input,1867,11867,Heat trace No.22
+discrete_input,1868,11868,Heat trace No.23
+discrete_input,1869,11869,Heat trace No.24
+holding_register,40401,40401,PRESS SENSOR FOR AIR RECEIVER
+holding_register,40402,40402,PRESS SENSOR FOR AIR RECEIVER
+holding_register,40403,40403,PRESS SENSOR FOR AIR RECEIVER

@@ -1,0 +1,533 @@
+﻿Engine,Channel Description,Channel No,Timestamp,Value,Unit
+1,Overspeed,10001,2026-11-13 08:00:00,0,state
+1,T/C LO Filter Differential Pressure Switch,10030,2026-11-13 08:00:00,0,state
+1,Oil Mist Detector Minor Fault,10018,2026-11-13 08:00:00,0,state
+1,Oil Mist Detector System Fault,10019,2026-11-13 08:00:00,0,state
+1,Engine LO Pressure Switch (1st),10020,2026-11-13 08:00:00,0,state
+1,LO Priming Pressure Switch,10021,2026-11-13 08:00:00,0,state
+1,C.W Pressure Switch,10022,2026-11-13 08:00:00,0,state
+1,T/C LO Pressure Switch (1st),10023,2026-11-13 08:00:00,0,state
+1,J.W Temp Switch (1st),10024,2026-11-13 08:00:00,0,state
+1,C.W Temp Switch,10025,2026-11-13 08:00:00,0,state
+1,LO Temp Switch,10026,2026-11-13 08:00:00,0,state
+1,Start Failure,10002,2026-11-13 08:00:00,0,state
+1,LO Sump Tank Level Switch,10027,2026-11-13 08:00:00,0,state
+1,J.W Pressure Switch (1st),10028,2026-11-13 08:00:00,0,state
+1,LO Filter Differential Pressure Switch,10029,2026-11-13 08:00:00,0,state
+1,FO Leak Tank Level Switch,10031,2026-11-13 08:00:00,0,state
+1,C.W Flow,10032,2026-11-13 08:00:00,0,state
+1,C.W Expansion Tank Level Switch,10033,2026-11-13 08:00:00,0,state
+1,C.W Expansion Tank Level Switch,10034,2026-11-13 08:00:00,0,state
+1,J.W Expansion Tank Level Switch,10035,2026-11-13 08:00:00,0,state
+1,J.W Expansion Tank Level Switch,10036,2026-11-13 08:00:00,0,state
+1,T/C Gas Outlet Temp Switch (2nd),10003,2026-11-13 08:00:00,0,state
+1,FO Pressure Switch,10039,2026-11-13 08:00:00,0,state
+1,Mechanical Overspeed,10045,2026-11-13 08:00:00,0,state
+1,Rated Speed,10048,2026-11-13 08:00:00,0,state
+1,Low Speed,10049,2026-11-13 08:00:00,0,state
+1,Start Solenoid Valve,10050,2026-11-13 08:00:00,0,state
+1,Fuel Shutdown Device,10051,2026-11-13 08:00:00,0,state
+1,Fuel Control Piston Solenoid Valve,10052,2026-11-13 08:00:00,0,state
+1,Oil Mist Detector Major Fault,10004,2026-11-13 08:00:00,0,state
+1,Fuel Cutoff Piston Solenoid Valve,10053,2026-11-13 08:00:00,0,state
+1,Governor Handle Switch,10054,2026-11-13 08:00:00,0,state
+1,Turning Handle Out Position Switch,10055,2026-11-13 08:00:00,0,state
+1,T/C Gas Outlet Temp Switch (1st),10056,2026-11-13 08:00:00,0,state
+1,Changeover Valve Limit Switch,10057,2026-11-13 08:00:00,0,state
+1,Engine LO Pressure Switch (2nd),10005,2026-11-13 08:00:00,0,state
+1,J.W Temp Switch (2nd),10006,2026-11-13 08:00:00,0,state
+1,T/C LO Pressure Switch (2nd),10007,2026-11-13 08:00:00,0,state
+1,J.W Pressure Switch (2nd),10008,2026-11-13 08:00:00,0,state
+1,J.W Flow,10012,2026-11-13 08:00:00,0,state
+2,Overspeed,10401,2026-11-13 08:00:00,0,state
+2,T/C LO Filter Differential Pressure Switch,10430,2026-11-13 08:00:00,0,state
+2,Oil Mist Detector Minor Fault,10418,2026-11-13 08:00:00,0,state
+2,Oil Mist Detector System Fault,10419,2026-11-13 08:00:00,0,state
+2,Engine LO Pressure Switch (1st),10420,2026-11-13 08:00:00,0,state
+2,LO Priming Pressure Switch,10421,2026-11-13 08:00:00,0,state
+2,C.W Pressure Switch,10422,2026-11-13 08:00:00,0,state
+2,T/C LO Pressure Switch (1st),10423,2026-11-13 08:00:00,0,state
+2,J.W Temp Switch (1st),10424,2026-11-13 08:00:00,0,state
+2,C.W Temp Switch,10425,2026-11-13 08:00:00,0,state
+2,LO Temp Switch,10426,2026-11-13 08:00:00,0,state
+2,Start Failure,10402,2026-11-13 08:00:00,0,state
+2,LO Sump Tank Level Switch,10427,2026-11-13 08:00:00,0,state
+2,J.W Pressure Switch (1st),10428,2026-11-13 08:00:00,0,state
+2,LO Filter Differential Pressure Switch,10429,2026-11-13 08:00:00,0,state
+2,FO Leak Tank Level Switch,10431,2026-11-13 08:00:00,0,state
+2,C.W Flow,10432,2026-11-13 08:00:00,0,state
+2,C.W Expansion Tank Level Switch,10433,2026-11-13 08:00:00,0,state
+2,C.W Expansion Tank Level Switch,10434,2026-11-13 08:00:00,0,state
+2,J.W Expansion Tank Level Switch,10435,2026-11-13 08:00:00,0,state
+2,J.W Expansion Tank Level Switch,10436,2026-11-13 08:00:00,0,state
+2,T/C Gas Outlet Temp Switch (2nd),10403,2026-11-13 08:00:00,0,state
+2,FO Pressure Switch,10439,2026-11-13 08:00:00,0,state
+2,Mechanical Overspeed,10445,2026-11-13 08:00:00,0,state
+2,Rated Speed,10448,2026-11-13 08:00:00,0,state
+2,Low Speed,10449,2026-11-13 08:00:00,0,state
+2,Start Solenoid Valve,10450,2026-11-13 08:00:00,0,state
+2,Fuel Shutdown Device,10451,2026-11-13 08:00:00,0,state
+2,Fuel Control Piston Solenoid Valve,10452,2026-11-13 08:00:00,0,state
+2,Oil Mist Detector Major Fault,10404,2026-11-13 08:00:00,0,state
+2,Fuel Cutoff Piston Solenoid Valve,10453,2026-11-13 08:00:00,0,state
+2,Governor Handle Switch,10454,2026-11-13 08:00:00,0,state
+2,Turning Handle Out Position Switch,10455,2026-11-13 08:00:00,0,state
+2,T/C Gas Outlet Temp Switch (1st),10456,2026-11-13 08:00:00,0,state
+2,Changeover Valve Limit Switch,10457,2026-11-13 08:00:00,0,state
+2,Engine LO Pressure Switch (2nd),10405,2026-11-13 08:00:00,0,state
+2,J.W Temp Switch (2nd),10406,2026-11-13 08:00:00,0,state
+2,T/C LO Pressure Switch (2nd),10407,2026-11-13 08:00:00,0,state
+2,J.W Pressure Switch (2nd),10408,2026-11-13 08:00:00,0,state
+2,J.W Flow,10412,2026-11-13 08:00:00,0,state
+3,Overspeed,10801,2026-11-13 08:00:00,0,state
+3,T/C LO Filter Differential Pressure Switch,10830,2026-11-13 08:00:00,0,state
+3,Oil Mist Detector Minor Fault,10818,2026-11-13 08:00:00,0,state
+3,Oil Mist Detector System Fault,10819,2026-11-13 08:00:00,0,state
+3,Engine LO Pressure Switch (1st),10820,2026-11-13 08:00:00,0,state
+3,LO Priming Pressure Switch,10821,2026-11-13 08:00:00,0,state
+3,C.W Pressure Switch,10822,2026-11-13 08:00:00,0,state
+3,T/C LO Pressure Switch (1st),10823,2026-11-13 08:00:00,0,state
+3,J.W Temp Switch (1st),10824,2026-11-13 08:00:00,0,state
+3,C.W Temp Switch,10825,2026-11-13 08:00:00,0,state
+3,LO Temp Switch,10826,2026-11-13 08:00:00,0,state
+3,Start Failure,10802,2026-11-13 08:00:00,0,state
+3,LO Sump Tank Level Switch,10827,2026-11-13 08:00:00,0,state
+3,J.W Pressure Switch (1st),10828,2026-11-13 08:00:00,0,state
+3,LO Filter Differential Pressure Switch,10829,2026-11-13 08:00:00,0,state
+3,FO Leak Tank Level Switch,10831,2026-11-13 08:00:00,0,state
+3,C.W Flow,10832,2026-11-13 08:00:00,0,state
+3,C.W Expansion Tank Level Switch,10833,2026-11-13 08:00:00,0,state
+3,C.W Expansion Tank Level Switch,10834,2026-11-13 08:00:00,0,state
+3,J.W Expansion Tank Level Switch,10835,2026-11-13 08:00:00,0,state
+3,J.W Expansion Tank Level Switch,10836,2026-11-13 08:00:00,0,state
+3,T/C Gas Outlet Temp Switch (2nd),10803,2026-11-13 08:00:00,0,state
+3,FO Pressure Switch,10839,2026-11-13 08:00:00,0,state
+3,Mechanical Overspeed,10845,2026-11-13 08:00:00,0,state
+3,Rated Speed,10848,2026-11-13 08:00:00,0,state
+3,Low Speed,10849,2026-11-13 08:00:00,0,state
+3,Start Solenoid Valve,10850,2026-11-13 08:00:00,0,state
+3,Fuel Shutdown Device,10851,2026-11-13 08:00:00,0,state
+3,Fuel Control Piston Solenoid Valve,10852,2026-11-13 08:00:00,0,state
+3,Oil Mist Detector Major Fault,10804,2026-11-13 08:00:00,0,state
+3,Fuel Cutoff Piston Solenoid Valve,10853,2026-11-13 08:00:00,0,state
+3,Governor Handle Switch,10854,2026-11-13 08:00:00,0,state
+3,Turning Handle Out Position Switch,10855,2026-11-13 08:00:00,0,state
+3,T/C Gas Outlet Temp Switch (1st),10856,2026-11-13 08:00:00,0,state
+3,Changeover Valve Limit Switch,10857,2026-11-13 08:00:00,0,state
+3,Engine LO Pressure Switch (2nd),10805,2026-11-13 08:00:00,0,state
+3,J.W Temp Switch (2nd),10806,2026-11-13 08:00:00,0,state
+3,T/C LO Pressure Switch (2nd),10807,2026-11-13 08:00:00,0,state
+3,J.W Pressure Switch (2nd),10808,2026-11-13 08:00:00,0,state
+3,J.W Flow,10812,2026-11-13 08:00:00,0,state
+4,Overspeed,11201,2026-11-13 08:00:00,0,state
+4,Oil Mist Detector Minor Fault,11218,2026-11-13 08:00:00,0,state
+4,Oil Mist Detector System Fault,11219,2026-11-13 08:00:00,0,state
+4,Engine LO Pressure Switch (1st),11220,2026-11-13 08:00:00,0,state
+4,LO Priming Pressure Switch,11221,2026-11-13 08:00:00,0,state
+4,C.W Pressure Switch,11222,2026-11-13 08:00:00,0,state
+4,T/C LO Pressure Switch (1st),11223,2026-11-13 08:00:00,0,state
+4,J.W Temp Switch (1st),11224,2026-11-13 08:00:00,0,state
+4,C.W Temp Switch,11225,2026-11-13 08:00:00,0,state
+4,LO Temp Switch,11226,2026-11-13 08:00:00,0,state
+4,LO Sump Tank Level Switch,11227,2026-11-13 08:00:00,0,state
+4,Start Failure,11202,2026-11-13 08:00:00,0,state
+4,J.W Pressure Switch (1st),11228,2026-11-13 08:00:00,0,state
+4,LO Filter Differential Pressure Switch,11229,2026-11-13 08:00:00,0,state
+4,T/C LO Filter Differential Pressure Switch,11230,2026-11-13 08:00:00,0,state
+4,FO Leak Tank Level Switch,11231,2026-11-13 08:00:00,0,state
+4,C.W Flow,11232,2026-11-13 08:00:00,0,state
+4,C.W Expansion Tank Level Switch,11233,2026-11-13 08:00:00,0,state
+4,C.W Expansion Tank Level Switch,11234,2026-11-13 08:00:00,0,state
+4,J.W Expansion Tank Level Switch,11235,2026-11-13 08:00:00,0,state
+4,J.W Expansion Tank Level Switch,11236,2026-11-13 08:00:00,0,state
+4,T/C Gas Outlet Temp Switch (2nd),11203,2026-11-13 08:00:00,0,state
+4,FO Pressure Switch,11239,2026-11-13 08:00:00,0,state
+4,Mechanical Overspeed,11245,2026-11-13 08:00:00,0,state
+4,Rated Speed,11248,2026-11-13 08:00:00,0,state
+4,Low Speed,11249,2026-11-13 08:00:00,0,state
+4,Start Solenoid Valve,11250,2026-11-13 08:00:00,0,state
+4,Fuel Shutdown Device,11251,2026-11-13 08:00:00,0,state
+4,Fuel Control Piston Solenoid Valve,11252,2026-11-13 08:00:00,0,state
+4,Oil Mist Detector Major Fault,11204,2026-11-13 08:00:00,0,state
+4,Fuel Cutoff Piston Solenoid Valve,11253,2026-11-13 08:00:00,0,state
+4,Governor Handle Switch,11254,2026-11-13 08:00:00,0,state
+4,Turning Handle Out Position Switch,11255,2026-11-13 08:00:00,0,state
+4,T/C Gas Outlet Temp Switch (1st),11256,2026-11-13 08:00:00,0,state
+4,Changeover Valve Limit Switch,11257,2026-11-13 08:00:00,0,state
+4,Engine LO Pressure Switch (2nd),11205,2026-11-13 08:00:00,0,state
+4,J.W Temp Switch (2nd),11206,2026-11-13 08:00:00,0,state
+4,T/C LO Pressure Switch (2nd),11207,2026-11-13 08:00:00,0,state
+4,J.W Pressure Switch (2nd),11208,2026-11-13 08:00:00,0,state
+4,J.W Flow,11212,2026-11-13 08:00:00,0,state
+,Air Compressor 1 Abnormal Trip [devices.air_compressor_1_abnormal_trip],11638,2026-11-13 08:00:00,0,state
+,Air Compressor 1 Auto Mode [devices.air_compressor_1_auto_mode],11616,2026-11-13 08:00:00,0,state
+,Air Compressor 1 Auto Start [devices.air_compressor_1_auto_start],11636,2026-11-13 08:00:00,0,state
+,Air Compressor 1 Auto Stop [devices.air_compressor_1_auto_stop],11637,2026-11-13 08:00:00,0,state
+,Air Compressor 1 Running [devices.air_compressor_1_running],11639,2026-11-13 08:00:00,0,state
+,Air Compressor 2 Abnormal Trip [devices.air_compressor_2_abnormal_trip],11643,2026-11-13 08:00:00,0,state
+,Air Compressor 2 Auto Mode [devices.air_compressor_2_auto_mode],11645,2026-11-13 08:00:00,0,state
+,Air Compressor 2 Auto Start [devices.air_compressor_2_auto_start],11617,2026-11-13 08:00:00,0,state
+,Air Compressor 2 Auto Stop [devices.air_compressor_2_auto_stop],11642,2026-11-13 08:00:00,0,state
+,Air Compressor 2 Running [devices.air_compressor_2_running],11644,2026-11-13 08:00:00,0,state
+1,Engine 1 Alternator Space Heater Abnormal Trip [devices.engine_1_alternator_space_heater_abnormal_trip],10091,2026-11-13 08:00:00,0,state
+1,Engine 1 Alternator Space Heater Auto Mode [devices.engine_1_alternator_space_heater_auto_mode],10093,2026-11-13 08:00:00,0,state
+1,Engine 1 Alternator Space Heater Auto Start [devices.engine_1_alternator_space_heater_auto_start],10089,2026-11-13 08:00:00,0,state
+1,Engine 1 Alternator Space Heater Auto Stop [devices.engine_1_alternator_space_heater_auto_stop],10090,2026-11-13 08:00:00,0,state
+1,Engine 1 Alternator Space Heater Running [devices.engine_1_alternator_space_heater_running],10092,2026-11-13 08:00:00,0,state
+1,Engine 1 DO/HO Inlet Changeover Valve Energized [devices.engine_1_do_ho_inlet_changeover_valve_energized],10085,2026-11-13 08:00:00,0,state
+1,Engine 1 DO/HO Outlet Changeover Valve Energized [devices.engine_1_do_ho_outlet_changeover_valve_energized],10087,2026-11-13 08:00:00,0,state
+1,Engine 1 LO Priming Pump Abnormal Trip [devices.engine_1_lo_priming_pump_abnormal_trip],10075,2026-11-13 08:00:00,0,state
+1,Engine 1 LO Priming Pump Auto Mode [devices.engine_1_lo_priming_pump_auto_mode],10077,2026-11-13 08:00:00,0,state
+1,Engine 1 LO Priming Pump Auto Start [devices.engine_1_lo_priming_pump_auto_start],10073,2026-11-13 08:00:00,0,state
+1,Engine 1 LO Priming Pump Auto Stop [devices.engine_1_lo_priming_pump_auto_stop],10074,2026-11-13 08:00:00,0,state
+1,Engine 1 LO Priming Pump Running [devices.engine_1_lo_priming_pump_running],10076,2026-11-13 08:00:00,0,state
+1,Engine 1 Turning Motor Abnormal Trip [devices.engine_1_turning_motor_abnormal_trip],10069,2026-11-13 08:00:00,0,state
+1,Engine 1 Turning Motor FWD Running [devices.engine_1_turning_motor_fwd_running],10070,2026-11-13 08:00:00,0,state
+1,Engine 1 Turning Motor Remote Mode [devices.engine_1_turning_motor_remote_mode],10072,2026-11-13 08:00:00,0,state
+1,Engine 1 Turning Motor Rev Running [devices.engine_1_turning_motor_rev_running],10071,2026-11-13 08:00:00,0,state
+2,Engine 2 Alternator Space Heater Abnormal Trip [devices.engine_2_alternator_space_heater_abnormal_trip],10491,2026-11-13 08:00:00,0,state
+2,Engine 2 Alternator Space Heater Auto Mode [devices.engine_2_alternator_space_heater_auto_mode],10493,2026-11-13 08:00:00,0,state
+2,Engine 2 Alternator Space Heater Auto Start [devices.engine_2_alternator_space_heater_auto_start],10489,2026-11-13 08:00:00,0,state
+2,Engine 2 Alternator Space Heater Auto Stop [devices.engine_2_alternator_space_heater_auto_stop],10490,2026-11-13 08:00:00,0,state
+2,Engine 2 Alternator Space Heater Running [devices.engine_2_alternator_space_heater_running],10492,2026-11-13 08:00:00,0,state
+2,Engine 2 DO/HO Inlet Changeover Valve Energized [devices.engine_2_do_ho_inlet_changeover_valve_energized],10485,2026-11-13 08:00:00,0,state
+2,Engine 2 DO/HO Outlet Changeover Valve Energized [devices.engine_2_do_ho_outlet_changeover_valve_energized],10487,2026-11-13 08:00:00,0,state
+2,Engine 2 LO Priming Pump Abnormal Trip [devices.engine_2_lo_priming_pump_abnormal_trip],10475,2026-11-13 08:00:00,0,state
+2,Engine 2 LO Priming Pump Auto Mode [devices.engine_2_lo_priming_pump_auto_mode],10477,2026-11-13 08:00:00,0,state
+2,Engine 2 LO Priming Pump Auto Start [devices.engine_2_lo_priming_pump_auto_start],10473,2026-11-13 08:00:00,0,state
+2,Engine 2 LO Priming Pump Auto Stop [devices.engine_2_lo_priming_pump_auto_stop],10474,2026-11-13 08:00:00,0,state
+2,Engine 2 LO Priming Pump Running [devices.engine_2_lo_priming_pump_running],10476,2026-11-13 08:00:00,0,state
+2,Engine 2 Turning Motor Abnormal Trip [devices.engine_2_turning_motor_abnormal_trip],10469,2026-11-13 08:00:00,0,state
+2,Engine 2 Turning Motor FWD Running [devices.engine_2_turning_motor_fwd_running],10470,2026-11-13 08:00:00,0,state
+2,Engine 2 Turning Motor Remote Mode [devices.engine_2_turning_motor_remote_mode],10472,2026-11-13 08:00:00,0,state
+2,Engine 2 Turning Motor Rev Running [devices.engine_2_turning_motor_rev_running],10471,2026-11-13 08:00:00,0,state
+3,Engine 3 Alternator Space Heater Abnormal Trip [devices.engine_3_alternator_space_heater_abnormal_trip],10891,2026-11-13 08:00:00,0,state
+3,Engine 3 Alternator Space Heater Auto Mode [devices.engine_3_alternator_space_heater_auto_mode],10893,2026-11-13 08:00:00,0,state
+3,Engine 3 Alternator Space Heater Auto Start [devices.engine_3_alternator_space_heater_auto_start],10889,2026-11-13 08:00:00,0,state
+3,Engine 3 Alternator Space Heater Auto Stop [devices.engine_3_alternator_space_heater_auto_stop],10890,2026-11-13 08:00:00,0,state
+3,Engine 3 Alternator Space Heater Running [devices.engine_3_alternator_space_heater_running],10892,2026-11-13 08:00:00,0,state
+3,Engine 3 DO/HO Inlet Changeover Valve Energized [devices.engine_3_do_ho_inlet_changeover_valve_energized],10885,2026-11-13 08:00:00,0,state
+3,Engine 3 DO/HO Outlet Changeover Valve Energized [devices.engine_3_do_ho_outlet_changeover_valve_energized],10887,2026-11-13 08:00:00,0,state
+3,Engine 3 LO Priming Pump Abnormal Trip [devices.engine_3_lo_priming_pump_abnormal_trip],10875,2026-11-13 08:00:00,0,state
+3,Engine 3 LO Priming Pump Auto Mode [devices.engine_3_lo_priming_pump_auto_mode],10877,2026-11-13 08:00:00,0,state
+3,Engine 3 LO Priming Pump Auto Start [devices.engine_3_lo_priming_pump_auto_start],10873,2026-11-13 08:00:00,0,state
+3,Engine 3 LO Priming Pump Auto Stop [devices.engine_3_lo_priming_pump_auto_stop],10874,2026-11-13 08:00:00,0,state
+3,Engine 3 LO Priming Pump Running [devices.engine_3_lo_priming_pump_running],10876,2026-11-13 08:00:00,0,state
+3,Engine 3 Turning Motor Abnormal Trip [devices.engine_3_turning_motor_abnormal_trip],10869,2026-11-13 08:00:00,0,state
+3,Engine 3 Turning Motor FWD Running [devices.engine_3_turning_motor_fwd_running],10870,2026-11-13 08:00:00,0,state
+3,Engine 3 Turning Motor Remote Mode [devices.engine_3_turning_motor_remote_mode],10872,2026-11-13 08:00:00,0,state
+3,Engine 3 Turning Motor Rev Running [devices.engine_3_turning_motor_rev_running],10871,2026-11-13 08:00:00,0,state
+4,Engine 4 Alternator Space Heater Abnormal Trip [devices.engine_4_alternator_space_heater_abnormal_trip],11291,2026-11-13 08:00:00,0,state
+4,Engine 4 Alternator Space Heater Auto Mode [devices.engine_4_alternator_space_heater_auto_mode],11293,2026-11-13 08:00:00,0,state
+4,Engine 4 Alternator Space Heater Auto Start [devices.engine_4_alternator_space_heater_auto_start],11289,2026-11-13 08:00:00,0,state
+4,Engine 4 Alternator Space Heater Auto Stop [devices.engine_4_alternator_space_heater_auto_stop],11290,2026-11-13 08:00:00,0,state
+4,Engine 4 Alternator Space Heater Running [devices.engine_4_alternator_space_heater_running],11292,2026-11-13 08:00:00,0,state
+4,Engine 4 DO/HO Inlet Changeover Valve Energized [devices.engine_4_do_ho_inlet_changeover_valve_energized],11285,2026-11-13 08:00:00,0,state
+4,Engine 4 DO/HO Outlet Changeover Valve Energized [devices.engine_4_do_ho_outlet_changeover_valve_energized],11287,2026-11-13 08:00:00,0,state
+4,Engine 4 LO Priming Pump Abnormal Trip [devices.engine_4_lo_priming_pump_abnormal_trip],11275,2026-11-13 08:00:00,0,state
+4,Engine 4 LO Priming Pump Auto Mode [devices.engine_4_lo_priming_pump_auto_mode],11277,2026-11-13 08:00:00,0,state
+4,Engine 4 LO Priming Pump Auto Start [devices.engine_4_lo_priming_pump_auto_start],11273,2026-11-13 08:00:00,0,state
+4,Engine 4 LO Priming Pump Auto Stop [devices.engine_4_lo_priming_pump_auto_stop],11274,2026-11-13 08:00:00,0,state
+4,Engine 4 LO Priming Pump Running [devices.engine_4_lo_priming_pump_running],11276,2026-11-13 08:00:00,0,state
+4,Engine 4 Turning Motor Abnormal Trip [devices.engine_4_turning_motor_abnormal_trip],11269,2026-11-13 08:00:00,0,state
+4,Engine 4 Turning Motor FWD Running [devices.engine_4_turning_motor_fwd_running],11270,2026-11-13 08:00:00,0,state
+4,Engine 4 Turning Motor Remote Mode [devices.engine_4_turning_motor_remote_mode],11272,2026-11-13 08:00:00,0,state
+4,Engine 4 Turning Motor Rev Running [devices.engine_4_turning_motor_rev_running],11271,2026-11-13 08:00:00,0,state
+,Inline Heater Abnormal Trip [devices.inline_heater_abnormal_trip],11768,2026-11-13 08:00:00,0,state
+,Inline Heater Auto Mode [devices.inline_heater_auto_mode],11770,2026-11-13 08:00:00,0,state
+,Inline Heater Auto Start [devices.inline_heater_auto_start],11766,2026-11-13 08:00:00,0,state
+,Inline Heater Auto Stop [devices.inline_heater_auto_stop],11767,2026-11-13 08:00:00,0,state
+,Inline Heater Running [devices.inline_heater_running],11769,2026-11-13 08:00:00,0,state
+,No.1 Inlet Fan Abnormal Trip [devices.no_1_inlet_fan_abnormal_trip],11708,2026-11-13 08:00:00,0,state
+,No.1 Inlet Fan Auto Mode [devices.no_1_inlet_fan_auto_mode],11710,2026-11-13 08:00:00,0,state
+,No.1 Inlet Fan Auto Start [devices.no_1_inlet_fan_auto_start],11706,2026-11-13 08:00:00,0,state
+,No.1 Inlet Fan Auto Stop [devices.no_1_inlet_fan_auto_stop],11707,2026-11-13 08:00:00,0,state
+,No.1 Inlet Fan Running [devices.no_1_inlet_fan_running],11709,2026-11-13 08:00:00,0,state
+,No.1 Mist Fan Abnormal Trip [devices.no_1_mist_fan_abnormal_trip],10082,2026-11-13 08:00:00,0,state
+,No.1 Mist Fan Auto Mode [devices.no_1_mist_fan_auto_mode],10084,2026-11-13 08:00:00,0,state
+,No.1 Mist Fan Auto Start [devices.no_1_mist_fan_auto_start],10080,2026-11-13 08:00:00,0,state
+,No.1 Mist Fan Auto Stop [devices.no_1_mist_fan_auto_stop],10081,2026-11-13 08:00:00,0,state
+,No.1 Mist Fan Running [devices.no_1_mist_fan_running],10083,2026-11-13 08:00:00,0,state
+,No.1 Outlet Fan Abnormal Trip [devices.no_1_outlet_fan_abnormal_trip],11733,2026-11-13 08:00:00,0,state
+,No.1 Outlet Fan Auto Mode [devices.no_1_outlet_fan_auto_mode],11735,2026-11-13 08:00:00,0,state
+,No.1 Outlet Fan Auto Start [devices.no_1_outlet_fan_auto_start],11731,2026-11-13 08:00:00,0,state
+,No.1 Outlet Fan Auto Stop [devices.no_1_outlet_fan_auto_stop],11732,2026-11-13 08:00:00,0,state
+,No.1 Outlet Fan Running [devices.no_1_outlet_fan_running],11734,2026-11-13 08:00:00,0,state
+,No.2 Inlet Fan Abnormal Trip [devices.no_2_inlet_fan_abnormal_trip],11713,2026-11-13 08:00:00,0,state
+,No.2 Inlet Fan Auto Mode [devices.no_2_inlet_fan_auto_mode],11715,2026-11-13 08:00:00,0,state
+,No.2 Inlet Fan Auto Start [devices.no_2_inlet_fan_auto_start],11711,2026-11-13 08:00:00,0,state
+,No.2 Inlet Fan Auto Stop [devices.no_2_inlet_fan_auto_stop],11712,2026-11-13 08:00:00,0,state
+,No.2 Inlet Fan Running [devices.no_2_inlet_fan_running],11714,2026-11-13 08:00:00,0,state
+,No.2 Mist Fan Abnormal Trip [devices.no_2_mist_fan_abnormal_trip],10482,2026-11-13 08:00:00,0,state
+,No.2 Mist Fan Auto Mode [devices.no_2_mist_fan_auto_mode],10484,2026-11-13 08:00:00,0,state
+,No.2 Mist Fan Auto Start [devices.no_2_mist_fan_auto_start],10480,2026-11-13 08:00:00,0,state
+,No.2 Mist Fan Auto Stop [devices.no_2_mist_fan_auto_stop],10481,2026-11-13 08:00:00,0,state
+,No.2 Mist Fan Running [devices.no_2_mist_fan_running],10483,2026-11-13 08:00:00,0,state
+,No.2 Outlet Fan Abnormal Trip [devices.no_2_outlet_fan_abnormal_trip],11738,2026-11-13 08:00:00,0,state
+,No.2 Outlet Fan Auto Mode [devices.no_2_outlet_fan_auto_mode],11740,2026-11-13 08:00:00,0,state
+,No.2 Outlet Fan Auto Start [devices.no_2_outlet_fan_auto_start],11736,2026-11-13 08:00:00,0,state
+,No.2 Outlet Fan Auto Stop [devices.no_2_outlet_fan_auto_stop],11737,2026-11-13 08:00:00,0,state
+,No.2 Outlet Fan Running [devices.no_2_outlet_fan_running],11739,2026-11-13 08:00:00,0,state
+,No.3 Inlet Fan Abnormal Trip [devices.no_3_inlet_fan_abnormal_trip],11718,2026-11-13 08:00:00,0,state
+,No.3 Inlet Fan Auto Mode [devices.no_3_inlet_fan_auto_mode],11720,2026-11-13 08:00:00,0,state
+,No.3 Inlet Fan Auto Start [devices.no_3_inlet_fan_auto_start],11716,2026-11-13 08:00:00,0,state
+,No.3 Inlet Fan Auto Stop [devices.no_3_inlet_fan_auto_stop],11717,2026-11-13 08:00:00,0,state
+,No.3 Inlet Fan Running [devices.no_3_inlet_fan_running],11719,2026-11-13 08:00:00,0,state
+,No.3 Mist Fan Abnormal Trip [devices.no_3_mist_fan_abnormal_trip],10882,2026-11-13 08:00:00,0,state
+,No.3 Mist Fan Auto Mode [devices.no_3_mist_fan_auto_mode],10884,2026-11-13 08:00:00,0,state
+,No.3 Mist Fan Auto Start [devices.no_3_mist_fan_auto_start],10880,2026-11-13 08:00:00,0,state
+,No.3 Mist Fan Auto Stop [devices.no_3_mist_fan_auto_stop],10881,2026-11-13 08:00:00,0,state
+,No.3 Mist Fan Running [devices.no_3_mist_fan_running],10883,2026-11-13 08:00:00,0,state
+,No.3 Outlet Fan Abnormal Trip [devices.no_3_outlet_fan_abnormal_trip],11743,2026-11-13 08:00:00,0,state
+,No.3 Outlet Fan Auto Mode [devices.no_3_outlet_fan_auto_mode],11745,2026-11-13 08:00:00,0,state
+,No.3 Outlet Fan Auto Start [devices.no_3_outlet_fan_auto_start],11741,2026-11-13 08:00:00,0,state
+,No.3 Outlet Fan Auto Stop [devices.no_3_outlet_fan_auto_stop],11742,2026-11-13 08:00:00,0,state
+,No.3 Outlet Fan Running [devices.no_3_outlet_fan_running],11744,2026-11-13 08:00:00,0,state
+,No.4 Inlet Fan Abnormal Trip [devices.no_4_inlet_fan_abnormal_trip],11723,2026-11-13 08:00:00,0,state
+,No.4 Inlet Fan Auto Mode [devices.no_4_inlet_fan_auto_mode],11725,2026-11-13 08:00:00,0,state
+,No.4 Inlet Fan Auto Start [devices.no_4_inlet_fan_auto_start],11721,2026-11-13 08:00:00,0,state
+,No.4 Inlet Fan Auto Stop [devices.no_4_inlet_fan_auto_stop],11722,2026-11-13 08:00:00,0,state
+,No.4 Inlet Fan Running [devices.no_4_inlet_fan_running],11724,2026-11-13 08:00:00,0,state
+,No.4 Mist Fan Abnormal Trip [devices.no_4_mist_fan_abnormal_trip],11282,2026-11-13 08:00:00,0,state
+,No.4 Mist Fan Auto Mode [devices.no_4_mist_fan_auto_mode],11284,2026-11-13 08:00:00,0,state
+,No.4 Mist Fan Auto Start [devices.no_4_mist_fan_auto_start],11280,2026-11-13 08:00:00,0,state
+,No.4 Mist Fan Auto Stop [devices.no_4_mist_fan_auto_stop],11281,2026-11-13 08:00:00,0,state
+,No.4 Mist Fan Running [devices.no_4_mist_fan_running],11283,2026-11-13 08:00:00,0,state
+,No.4 Outlet Fan Abnormal Trip [devices.no_4_outlet_fan_abnormal_trip],11748,2026-11-13 08:00:00,0,state
+,No.4 Outlet Fan Auto Mode [devices.no_4_outlet_fan_auto_mode],11750,2026-11-13 08:00:00,0,state
+,No.4 Outlet Fan Auto Start [devices.no_4_outlet_fan_auto_start],11746,2026-11-13 08:00:00,0,state
+,No.4 Outlet Fan Auto Stop [devices.no_4_outlet_fan_auto_stop],11747,2026-11-13 08:00:00,0,state
+,No.4 Outlet Fan Running [devices.no_4_outlet_fan_running],11749,2026-11-13 08:00:00,0,state
+,No.5 Inlet Fan Abnormal Trip [devices.no_5_inlet_fan_abnormal_trip],11728,2026-11-13 08:00:00,0,state
+,No.5 Inlet Fan Auto Mode [devices.no_5_inlet_fan_auto_mode],11730,2026-11-13 08:00:00,0,state
+,No.5 Inlet Fan Auto Start [devices.no_5_inlet_fan_auto_start],11726,2026-11-13 08:00:00,0,state
+,No.5 Inlet Fan Auto Stop [devices.no_5_inlet_fan_auto_stop],11727,2026-11-13 08:00:00,0,state
+,No.5 Inlet Fan Running [devices.no_5_inlet_fan_running],11729,2026-11-13 08:00:00,0,state
+,No.5 Outlet Fan Abnormal Trip [devices.no_5_outlet_fan_abnormal_trip],11753,2026-11-13 08:00:00,0,state
+,No.5 Outlet Fan Auto Mode [devices.no_5_outlet_fan_auto_mode],11755,2026-11-13 08:00:00,0,state
+,No.5 Outlet Fan Auto Start [devices.no_5_outlet_fan_auto_start],11751,2026-11-13 08:00:00,0,state
+,No.5 Outlet Fan Auto Stop [devices.no_5_outlet_fan_auto_stop],11752,2026-11-13 08:00:00,0,state
+,No.5 Outlet Fan Running [devices.no_5_outlet_fan_running],11754,2026-11-13 08:00:00,0,state
+1,Cooler Water Inlet Temp,40023,2026-11-13 08:00:00,109,°C
+1,Cooler Water Outlet Temp,40024,2026-11-13 08:00:00,110,°C
+1,Cooler Water Pressure,40017,2026-11-13 08:00:00,11.1,MPa
+1,CW Before LO Cooler Temp,40027,2026-11-13 08:00:00,112,°C
+1,Cyl 1 Exhaust Temp,40008,2026-11-13 08:00:00,113,°C
+1,Cyl 2 Exhaust Temp,40009,2026-11-13 08:00:00,114,°C
+1,Cyl 3 Exhaust Temp,40010,2026-11-13 08:00:00,115,°C
+1,Cyl 4 Exhaust Temp,40011,2026-11-13 08:00:00,116,°C
+1,Cyl 5 Exhaust Temp,40012,2026-11-13 08:00:00,117,°C
+1,Cyl 6 Exhaust Temp,40013,2026-11-13 08:00:00,118,°C
+1,DE Bearing Temp,40006,2026-11-13 08:00:00,119,°C
+1,DO Engine Inlet Flow,40053,2026-11-13 08:00:00,120,L/h
+1,DO Engine Inlet Temp,40028,2026-11-13 08:00:00,121,°C
+1,DO Engine Return Flow,40055,2026-11-13 08:00:00,122,L/h
+1,DO Engine Return Temp,40029,2026-11-13 08:00:00,123,°C
+1,DO Transfer Flow,40051,2026-11-13 08:00:00,124,L/h
+1,Engine LO Pressure,40018,2026-11-13 08:00:00,12.5,MPa
+1,Engine Power,40038,2026-11-13 08:00:00,126,kW
+1,Engine Running Hours,40063,2026-11-13 08:00:00,127,h
+1,Engine Speed,40039,2026-11-13 08:00:00,128,rpm
+1,Fuel Oil Pressure,40015,2026-11-13 08:00:00,12.9,MPa
+1,Generator Current,40036,2026-11-13 08:00:00,130,A
+1,Generator Frequency,40034,2026-11-13 08:00:00,13.1,Hz
+1,Generator Power Factor,40035,2026-11-13 08:00:00,1.32,-
+1,Generator Voltage,40033,2026-11-13 08:00:00,133,V
+1,HO Engine Inlet Flow,40059,2026-11-13 08:00:00,134,L/h
+1,HO Engine Inlet Temp,40030,2026-11-13 08:00:00,135,°C
+1,HO Engine Return Flow,40061,2026-11-13 08:00:00,136,L/h
+1,HO Engine Return Temp,40031,2026-11-13 08:00:00,137,°C
+1,HO Transfer Flow,40057,2026-11-13 08:00:00,138,L/h
+1,Intake Air Pressure,40020,2026-11-13 08:00:00,1.39,MPa
+1,J.W Inlet Temp,40021,2026-11-13 08:00:00,140,°C
+1,J.W Outlet Temp,40022,2026-11-13 08:00:00,141,°C
+1,J.W Pressure,40016,2026-11-13 08:00:00,14.2,MPa
+1,LO Cooler Inlet Temp,40025,2026-11-13 08:00:00,143,°C
+1,LO Cooler Outlet Temp,40026,2026-11-13 08:00:00,144,°C
+1,NDE Bearing Temp,40007,2026-11-13 08:00:00,145,°C
+1,Oil Mist Level,40002,2026-11-13 08:00:00,146,%
+1,OMD Analog Signal,40032,2026-11-13 08:00:00,14.7,mA
+1,Stator Winding Temp U,40003,2026-11-13 08:00:00,148,°C
+1,Stator Winding Temp V,40004,2026-11-13 08:00:00,149,°C
+1,Stator Winding Temp W,40005,2026-11-13 08:00:00,100,°C
+1,T/C Inlet Temp,40014,2026-11-13 08:00:00,101,°C
+1,T/C Outlet Temp,40001,2026-11-13 08:00:00,102,°C
+1,Turbo LO Pressure,40019,2026-11-13 08:00:00,10.3,MPa
+2,Cooler Water Inlet Temp,40123,2026-11-13 08:00:00,104,°C
+2,Cooler Water Outlet Temp,40124,2026-11-13 08:00:00,105,°C
+2,Cooler Water Pressure,40117,2026-11-13 08:00:00,10.6,MPa
+2,CW Before LO Cooler Temp,40127,2026-11-13 08:00:00,107,°C
+2,Cyl 1 Exhaust Temp,40108,2026-11-13 08:00:00,108,°C
+2,Cyl 2 Exhaust Temp,40109,2026-11-13 08:00:00,109,°C
+2,Cyl 3 Exhaust Temp,40110,2026-11-13 08:00:00,110,°C
+2,Cyl 4 Exhaust Temp,40111,2026-11-13 08:00:00,111,°C
+2,Cyl 5 Exhaust Temp,40112,2026-11-13 08:00:00,112,°C
+2,Cyl 6 Exhaust Temp,40113,2026-11-13 08:00:00,113,°C
+2,DE Bearing Temp,40106,2026-11-13 08:00:00,114,°C
+2,DO Engine Inlet Flow,40153,2026-11-13 08:00:00,115,L/h
+2,DO Engine Inlet Temp,40128,2026-11-13 08:00:00,116,°C
+2,DO Engine Return Flow,40155,2026-11-13 08:00:00,117,L/h
+2,DO Engine Return Temp,40129,2026-11-13 08:00:00,118,°C
+2,DO Transfer Flow,40151,2026-11-13 08:00:00,119,L/h
+2,Engine LO Pressure,40118,2026-11-13 08:00:00,12,MPa
+2,Engine Power,40138,2026-11-13 08:00:00,121,kW
+2,Engine Running Hours,40163,2026-11-13 08:00:00,122,h
+2,Engine Speed,40139,2026-11-13 08:00:00,123,rpm
+2,Fuel Oil Pressure,40115,2026-11-13 08:00:00,12.4,MPa
+2,Generator Current,40136,2026-11-13 08:00:00,125,A
+2,Generator Frequency,40134,2026-11-13 08:00:00,1.26,Hz
+2,Generator Power Factor,40135,2026-11-13 08:00:00,1.27,-
+2,Generator Voltage,40133,2026-11-13 08:00:00,128,V
+2,HO Engine Inlet Flow,40159,2026-11-13 08:00:00,129,L/h
+2,HO Engine Inlet Temp,40130,2026-11-13 08:00:00,130,°C
+2,HO Engine Return Flow,40161,2026-11-13 08:00:00,131,L/h
+2,HO Engine Return Temp,40131,2026-11-13 08:00:00,132,°C
+2,HO Transfer Flow,40157,2026-11-13 08:00:00,133,L/h
+2,Intake Air Pressure,40120,2026-11-13 08:00:00,1.34,MPa
+2,J.W Inlet Temp,40121,2026-11-13 08:00:00,135,°C
+2,J.W Outlet Temp,40122,2026-11-13 08:00:00,136,°C
+2,J.W Pressure,40116,2026-11-13 08:00:00,13.7,MPa
+2,LO Cooler Inlet Temp,40125,2026-11-13 08:00:00,138,°C
+2,LO Cooler Outlet Temp,40126,2026-11-13 08:00:00,139,°C
+2,NDE Bearing Temp,40107,2026-11-13 08:00:00,140,°C
+2,Oil Mist Level,40102,2026-11-13 08:00:00,141,%
+2,OMD Analog Signal,40132,2026-11-13 08:00:00,14.2,mA
+2,Stator Winding Temp U,40103,2026-11-13 08:00:00,143,°C
+2,Stator Winding Temp V,40104,2026-11-13 08:00:00,144,°C
+2,Stator Winding Temp W,40105,2026-11-13 08:00:00,145,°C
+2,T/C Inlet Temp,40114,2026-11-13 08:00:00,146,°C
+2,T/C Outlet Temp,40101,2026-11-13 08:00:00,147,°C
+2,Turbo LO Pressure,40119,2026-11-13 08:00:00,14.8,MPa
+3,Cooler Water Inlet Temp,40223,2026-11-13 08:00:00,149,°C
+3,Cooler Water Outlet Temp,40224,2026-11-13 08:00:00,100,°C
+3,Cooler Water Pressure,40217,2026-11-13 08:00:00,10.1,MPa
+3,CW Before LO Cooler Temp,40227,2026-11-13 08:00:00,102,°C
+3,Cyl 1 Exhaust Temp,40208,2026-11-13 08:00:00,103,°C
+3,Cyl 2 Exhaust Temp,40209,2026-11-13 08:00:00,104,°C
+3,Cyl 3 Exhaust Temp,40210,2026-11-13 08:00:00,105,°C
+3,Cyl 4 Exhaust Temp,40211,2026-11-13 08:00:00,106,°C
+3,Cyl 5 Exhaust Temp,40212,2026-11-13 08:00:00,107,°C
+3,Cyl 6 Exhaust Temp,40213,2026-11-13 08:00:00,108,°C
+3,DE Bearing Temp,40206,2026-11-13 08:00:00,109,°C
+3,DO Engine Inlet Flow,40253,2026-11-13 08:00:00,110,L/h
+3,DO Engine Inlet Temp,40228,2026-11-13 08:00:00,111,°C
+3,DO Engine Return Flow,40255,2026-11-13 08:00:00,112,L/h
+3,DO Engine Return Temp,40229,2026-11-13 08:00:00,113,°C
+3,DO Transfer Flow,40251,2026-11-13 08:00:00,114,L/h
+3,Engine LO Pressure,40218,2026-11-13 08:00:00,11.5,MPa
+3,Engine Power,40238,2026-11-13 08:00:00,116,kW
+3,Engine Running Hours,40263,2026-11-13 08:00:00,117,h
+3,Engine Speed,40239,2026-11-13 08:00:00,118,rpm
+3,Fuel Oil Pressure,40215,2026-11-13 08:00:00,11.9,MPa
+3,Generator Current,40236,2026-11-13 08:00:00,120,A
+3,Generator Frequency,40234,2026-11-13 08:00:00,12.1,Hz
+3,Generator Power Factor,40235,2026-11-13 08:00:00,1.22,-
+3,Generator Voltage,40233,2026-11-13 08:00:00,123,V
+3,HO Engine Inlet Flow,40259,2026-11-13 08:00:00,124,L/h
+3,HO Engine Inlet Temp,40230,2026-11-13 08:00:00,125,°C
+3,HO Engine Return Flow,40261,2026-11-13 08:00:00,126,L/h
+3,HO Engine Return Temp,40231,2026-11-13 08:00:00,127,°C
+3,HO Transfer Flow,40257,2026-11-13 08:00:00,128,L/h
+3,Intake Air Pressure,40220,2026-11-13 08:00:00,1.29,MPa
+3,J.W Inlet Temp,40221,2026-11-13 08:00:00,130,°C
+3,J.W Outlet Temp,40222,2026-11-13 08:00:00,131,°C
+3,J.W Pressure,40216,2026-11-13 08:00:00,13.2,MPa
+3,LO Cooler Inlet Temp,40225,2026-11-13 08:00:00,133,°C
+3,LO Cooler Outlet Temp,40226,2026-11-13 08:00:00,134,°C
+3,NDE Bearing Temp,40207,2026-11-13 08:00:00,135,°C
+3,Oil Mist Level,40202,2026-11-13 08:00:00,136,%
+3,OMD Analog Signal,40232,2026-11-13 08:00:00,13.7,mA
+3,Stator Winding Temp U,40203,2026-11-13 08:00:00,138,°C
+3,Stator Winding Temp V,40204,2026-11-13 08:00:00,139,°C
+3,Stator Winding Temp W,40205,2026-11-13 08:00:00,140,°C
+3,T/C Inlet Temp,40214,2026-11-13 08:00:00,141,°C
+3,T/C Outlet Temp,40201,2026-11-13 08:00:00,142,°C
+3,Turbo LO Pressure,40219,2026-11-13 08:00:00,14.3,MPa
+4,Cooler Water Inlet Temp,40323,2026-11-13 08:00:00,144,°C
+4,Cooler Water Outlet Temp,40324,2026-11-13 08:00:00,145,°C
+4,Cooler Water Pressure,40317,2026-11-13 08:00:00,14.6,MPa
+4,CW Before LO Cooler Temp,40327,2026-11-13 08:00:00,147,°C
+4,Cyl 1 Exhaust Temp,40308,2026-11-13 08:00:00,148,°C
+4,Cyl 2 Exhaust Temp,40309,2026-11-13 08:00:00,149,°C
+4,Cyl 3 Exhaust Temp,40310,2026-11-13 08:00:00,100,°C
+4,Cyl 4 Exhaust Temp,40311,2026-11-13 08:00:00,101,°C
+4,Cyl 5 Exhaust Temp,40312,2026-11-13 08:00:00,102,°C
+4,Cyl 6 Exhaust Temp,40313,2026-11-13 08:00:00,103,°C
+4,DE Bearing Temp,40306,2026-11-13 08:00:00,104,°C
+4,DO Engine Inlet Flow,40353,2026-11-13 08:00:00,105,L/h
+4,DO Engine Inlet Temp,40328,2026-11-13 08:00:00,106,°C
+4,DO Engine Return Flow,40355,2026-11-13 08:00:00,107,L/h
+4,DO Engine Return Temp,40329,2026-11-13 08:00:00,108,°C
+4,DO Transfer Flow,40351,2026-11-13 08:00:00,109,L/h
+4,Engine LO Pressure,40318,2026-11-13 08:00:00,11,MPa
+4,Engine Power,40338,2026-11-13 08:00:00,111,kW
+4,Engine Running Hours,40363,2026-11-13 08:00:00,112,h
+4,Engine Speed,40339,2026-11-13 08:00:00,113,rpm
+4,Fuel Oil Pressure,40315,2026-11-13 08:00:00,11.4,MPa
+4,Generator Current,40336,2026-11-13 08:00:00,115,A
+4,Generator Frequency,40334,2026-11-13 08:00:00,11.6,Hz
+4,Generator Power Factor,40335,2026-11-13 08:00:00,1.17,-
+4,Generator Voltage,40333,2026-11-13 08:00:00,118,V
+4,HO Engine Inlet Flow,40359,2026-11-13 08:00:00,119,L/h
+4,HO Engine Inlet Temp,40330,2026-11-13 08:00:00,120,°C
+4,HO Engine Return Flow,40361,2026-11-13 08:00:00,121,L/h
+4,HO Engine Return Temp,40331,2026-11-13 08:00:00,122,°C
+4,HO Transfer Flow,40357,2026-11-13 08:00:00,123,L/h
+4,Intake Air Pressure,40320,2026-11-13 08:00:00,1.24,MPa
+4,J.W Inlet Temp,40321,2026-11-13 08:00:00,125,°C
+4,J.W Outlet Temp,40322,2026-11-13 08:00:00,126,°C
+4,J.W Pressure,40316,2026-11-13 08:00:00,12.7,MPa
+4,LO Cooler Inlet Temp,40325,2026-11-13 08:00:00,128,°C
+4,LO Cooler Outlet Temp,40326,2026-11-13 08:00:00,129,°C
+4,NDE Bearing Temp,40307,2026-11-13 08:00:00,130,°C
+4,Oil Mist Level,40302,2026-11-13 08:00:00,131,%
+4,OMD Analog Signal,40332,2026-11-13 08:00:00,13.2,mA
+4,Stator Winding Temp U,40303,2026-11-13 08:00:00,133,°C
+4,Stator Winding Temp V,40304,2026-11-13 08:00:00,134,°C
+4,Stator Winding Temp W,40305,2026-11-13 08:00:00,135,°C
+4,T/C Inlet Temp,40314,2026-11-13 08:00:00,136,°C
+4,T/C Outlet Temp,40301,2026-11-13 08:00:00,137,°C
+4,Turbo LO Pressure,40319,2026-11-13 08:00:00,13.8,MPa
+,DO_line_signal [pid.do_line_signal],11629,2026-11-13 08:00:00,0,state
+,LC_D.O.service.tank [pid.do_service_tank_level_control],11607,2026-11-13 08:00:00,0,state
+,LH_D.O.service.tank [pid.do_service_tank_level_high],10037,2026-11-13 08:00:00,0,state
+,LL_D.O.service.tank [pid.do_service_tank_level_low],10038,2026-11-13 08:00:00,0,state
+,DO_unloading_pump [pid.do_unloading_pump],11763,2026-11-13 08:00:00,0,state
+,TSH_F.O. drain tank [pid.drain_tank_heater_switch],11630,2026-11-13 08:00:00,0,state
+,TS_F.O. drain tank [pid.drain_tank_thermostat_switch],11631,2026-11-13 08:00:00,0,state
+,LC_F.O. drain tank [pid.fo_drain_tank_level_control],11612,2026-11-13 08:00:00,0,state
+,LH_F.O. drain tank [pid.fo_drain_tank_level_status],11613,2026-11-13 08:00:00,0,state
+,HO_line_signal [pid.ho_line_signal],11628,2026-11-13 08:00:00,0,state
+,TS_H.O.purifier.No3 [pid.ho_purifier_abnormal],11633,2026-11-13 08:00:00,0,state
+,TS_H.O.purifier.No1 [pid.ho_purifier_heater_no_1],11776,2026-11-13 08:00:00,0,state
+,TS_H.O.purifier.No2 [pid.ho_purifier_heater_no_2],11777,2026-11-13 08:00:00,0,state
+,TSH_D.O.service.tank [pid.ho_service_tank_heater_interlock],11625,2026-11-13 08:00:00,0,state
+,TS1_H.O.service.tank [pid.ho_service_tank_heater_no_1],11624,2026-11-13 08:00:00,0,state
+,TS2_H.O.service.tank [pid.ho_service_tank_heater_no_2],11625,2026-11-13 08:00:00,0,state
+,TS_D.O.service.tank [pid.ho_service_tank_heater_switch],11623,2026-11-13 08:00:00,0,state
+,LL_H.O.service.tank [pid.ho_service_tank_level_low],11611,2026-11-13 08:00:00,0,state
+,TSH_H.O.service.tank [pid.ho_service_tank_upper_switch],11623,2026-11-13 08:00:00,0,state
+,TSH_H.O.settling.tank [pid.ho_settling_tank_heater_sensor],11621,2026-11-13 08:00:00,0,state
+,LC_H.O.settling.tank [pid.ho_settling_tank_level_control],11610,2026-11-13 08:00:00,0,state
+,LH_H.O.settling.tank [pid.ho_settling_tank_level_high],11608,2026-11-13 08:00:00,0,state
+,LL_H.O.settling.tank [pid.ho_settling_tank_level_low],11609,2026-11-13 08:00:00,0,state
+,TS_H.O.settling.tank [pid.ho_settling_tank_thermostat_sensor],11622,2026-11-13 08:00:00,0,state
+,TS_H.O.settling.tank_2 [pid.ho_settling_tank_thermostat_sensor_backup],11622,2026-11-13 08:00:00,0,state
+,HO_unloading_pump [pid.ho_unloading_pump],11765,2026-11-13 08:00:00,0,state
+,DO_feed_pump_1 [pid.no_1_do_feed_pump],11659,2026-11-13 08:00:00,0,state
+,DO_transfer_pump_1 [pid.no_1_do_transfer_pump],11649,2026-11-13 08:00:00,0,state
+,FO_Drain_pump_1 [pid.no_1_fo_drain_pump],11699,2026-11-13 08:00:00,0,state
+,HO_feed_pump_1 [pid.no_1_ho_feed_pump],11689,2026-11-13 08:00:00,0,state
+,HO_pressure_pump_1 [pid.no_1_ho_pressure_pump],11679,2026-11-13 08:00:00,0,state
+,HO_purifier_pump_1 [pid.no_1_ho_purifier_pump],11779,2026-11-13 08:00:00,0,state
+,HO_transfer_pump_1 [pid.no_1_ho_transfer_pump],11669,2026-11-13 08:00:00,0,state
+,DO_feed_pump_2 [pid.no_2_do_feed_pump],11664,2026-11-13 08:00:00,0,state
+,DO_transfer_pump_2 [pid.no_2_do_transfer_pump],11654,2026-11-13 08:00:00,0,state
+,FO_Drain_pump_2 [pid.no_2_fo_drain_pump],11704,2026-11-13 08:00:00,0,state
+,HO_feed_pump_2 [pid.no_2_ho_feed_pump],11694,2026-11-13 08:00:00,0,state
+,HO_pressure_pump_2 [pid.no_2_ho_pressure_pump],11684,2026-11-13 08:00:00,0,state
+,HO_purifier_pump_2 [pid.no_2_ho_purifier_pump],11781,2026-11-13 08:00:00,0,state
+,HO_transfer_pump_2 [pid.no_2_ho_transfer_pump],11674,2026-11-13 08:00:00,0,state
+,LS_Sludge.tank [pid.sludge_tank_level_switch],11635,2026-11-13 08:00:00,0,state
+,Sludge_transfer_pump [pid.sludge_transfer_pump],11827,2026-11-13 08:00:00,0,state
+,Viscosity_controller_signal [pid.viscosity_controller_signal],11759,2026-11-13 08:00:00,0,state
