@@ -368,7 +368,7 @@ const TimeSeriesLineChart = ({
     <>
       <style>{timeSeriesLineChartPopInKeyframes}</style>
       <div
-        className="w-full rounded-[12px] bg-[#11182766] border border-[#334155] p-1 pb-0"
+        className="w-full box-border rounded-[12px] bg-[#11182766] border border-[#334155] p-1 pb-0"
         style={{
           animation: "timeSeriesLineChartPopIn 900ms ease-out",
           transformOrigin: "center",

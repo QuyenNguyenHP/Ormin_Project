@@ -94,7 +94,7 @@ const FuelConsumptionBarChart = ({ records, engineNumber, height = 280 }) => {
 
   return (
     <section aria-label={`Engine ${engineNumber} daily fuel consumption`}>
-      <h3 className="mb-2 text-[15px] font-semibold text-[#f8fafc]">
+      <h3 className="mt-0 mb-2 text-[15px] font-semibold text-[#f8fafc]">
         Engine {engineNumber} Fuel Consumption by Day
       </h3>
       {records.length ? (

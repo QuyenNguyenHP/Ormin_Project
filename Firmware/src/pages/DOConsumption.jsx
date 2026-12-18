@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import PageLayout from "../components/PageLayout";
+import HistoryPageLayout from "../components/HistoryPageLayout";
 import {
   Box,
   CircularProgress,
@@ -96,71 +96,65 @@ const Consumption = () => {
   }, [dailyPayload]);
 
   return (
-    <PageLayout
-      layout="fluid"
+    <HistoryPageLayout
       modbusConnected={modbusConnected}
       lastUpdated={lastUpdated}
-      pollIntervalMs={null}
     >
-      <section className="flex-1 overflow-hidden flex items-start justify-center !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
-        <Box className="relative flex-1 min-h-[916px] overflow-auto rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border flex flex-col items-start !p-6 max-w-full shrink-0">
-          {isLoading && (
-            <Box className="absolute inset-0 z-10 flex items-center justify-center rounded-[10px] bg-[#0f172ab3] backdrop-blur-[2px]">
-              <Box className="flex flex-col items-center gap-3 rounded-[14px] border border-[#334155] bg-[#111827] !px-6 !py-5">
-                <CircularProgress size={40} thickness={4.5} sx={{ color: "#38bdf8" }} />
-                <Typography className="text-[14px] font-semibold text-[#dbeafe]">Loading data</Typography>
+      {isLoading && (
+        <Box className="absolute inset-0 z-10 flex items-center justify-center rounded-[10px] bg-[#0f172ab3] backdrop-blur-[2px]">
+          <Box className="flex flex-col items-center gap-3 rounded-[14px] border border-[#334155] bg-[#111827] !px-6 !py-5">
+            <CircularProgress size={40} thickness={4.5} sx={{ color: "#38bdf8" }} />
+            <Typography className="text-[14px] font-semibold text-[#dbeafe]">Loading data</Typography>
+          </Box>
+        </Box>
+      )}
+      <Box className="w-full flex flex-col gap-6">
+        {error && (
+          <Box role="alert" className="rounded-[10px] border border-[#ef4444] bg-[#7f1d1d] !p-3 text-[14px] text-[#fee2e2]">
+            {error}
+          </Box>
+        )}
+        <Box className="w-full box-border rounded-[14px] border border-[#334155] bg-[#111827] !px-3 !py-3">
+          <Box className="flex flex-wrap items-center justify-between gap-3">
+            <Box className="flex flex-wrap items-center gap-3">
+              <Box className="flex items-center gap-2 rounded-[12px] border border-[#334155] bg-[#0b1220] !px-3 !py-2">
+                <Typography className="text-[13px] font-semibold text-[#8fb4ef]">From day (UTC)</Typography>
+                <input type="date" className="border-0 bg-transparent text-[14px] font-semibold text-[#f8fafc] outline-none [color-scheme:dark]" value={draftStartDay} onChange={(event) => setDraftStartDay(event.target.value)} />
               </Box>
+              <Box className="flex items-center gap-2 rounded-[12px] border border-[#334155] bg-[#0b1220] !px-3 !py-2">
+                <Typography className="text-[13px] font-semibold text-[#8fb4ef]">To day (UTC)</Typography>
+                <input type="date" className="border-0 bg-transparent text-[14px] font-semibold text-[#f8fafc] outline-none [color-scheme:dark]" value={draftEndDay} onChange={(event) => setDraftEndDay(event.target.value)} />
+              </Box>
+              <DashboardButton onClick={() => handleShiftRange(-1)} active>Prev day</DashboardButton>
+              <DashboardButton onClick={() => handleShiftRange(1)} active>Next day</DashboardButton>
+              <DashboardButton onClick={handleApplyRange} active>Apply</DashboardButton>
             </Box>
-          )}
-          <Box className="w-full flex flex-col gap-6">
-            {error && (
-              <Box role="alert" className="rounded-[10px] border border-[#ef4444] bg-[#7f1d1d] !p-3 text-[14px] text-[#fee2e2]">
-                {error}
-              </Box>
-            )}
-            <Box className="w-full rounded-[14px] border border-[#334155] bg-[#111827] !px-3 !py-3">
-              <Box className="flex flex-wrap items-center justify-between gap-3">
-                <Box className="flex flex-wrap items-center gap-3">
-                  <Box className="flex items-center gap-2 rounded-[12px] border border-[#334155] bg-[#0b1220] !px-3 !py-2">
-                    <Typography className="text-[13px] font-semibold text-[#8fb4ef]">From day (UTC)</Typography>
-                    <input type="date" className="border-0 bg-transparent text-[14px] font-semibold text-[#f8fafc] outline-none [color-scheme:dark]" value={draftStartDay} onChange={(event) => setDraftStartDay(event.target.value)} />
-                  </Box>
-                  <Box className="flex items-center gap-2 rounded-[12px] border border-[#334155] bg-[#0b1220] !px-3 !py-2">
-                    <Typography className="text-[13px] font-semibold text-[#8fb4ef]">To day (UTC)</Typography>
-                    <input type="date" className="border-0 bg-transparent text-[14px] font-semibold text-[#f8fafc] outline-none [color-scheme:dark]" value={draftEndDay} onChange={(event) => setDraftEndDay(event.target.value)} />
-                  </Box>
-                  <DashboardButton onClick={() => handleShiftRange(-1)} active>Prev day</DashboardButton>
-                  <DashboardButton onClick={() => handleShiftRange(1)} active>Next day</DashboardButton>
-                  <DashboardButton onClick={handleApplyRange} active>Apply</DashboardButton>
-                </Box>
-                <Box className="flex flex-wrap items-center gap-3">
-                  <ToggleButtonGroup exclusive size="small" value={chartCount} onChange={(_, value) => value && setChartCount(value)} aria-label="Number of graphs" sx={{ bgcolor: "#0b1220", "& .MuiToggleButton-root": { color: "#94a3b8", borderColor: "#334155", px: 2, textTransform: "none", "&.Mui-selected": { color: "#fff", bgcolor: "#155dfc" } } }}>
-                    <ToggleButton value={1}>1 graph</ToggleButton>
-                    <ToggleButton value={4}>4 graphs</ToggleButton>
-                  </ToggleButtonGroup>
-                  {chartCount === 1 && (
-                    <TextField select size="small" label="Engine" value={selectedEngine} onChange={(event) => setSelectedEngine(Number(event.target.value))} sx={{ minWidth: 130, "& .MuiInputLabel-root": { color: "#94a3b8" }, "& .MuiOutlinedInput-root": { color: "#f8fafc", bgcolor: "#0b1220", "& fieldset": { borderColor: "#334155" } } }}>
-                      {ENGINE_NUMBERS.map((engine) => <MenuItem key={engine} value={engine}>Engine {engine}</MenuItem>)}
-                    </TextField>
-                  )}
-                </Box>
-              </Box>
-            </Box>
-            <Box className={`grid grid-cols-1 ${chartCount === 4 ? "xl:grid-cols-2" : ""} gap-4 w-full`}>
-              {visibleEngines.map((engine) => (
-                <Box key={engine} className="rounded-[12px] border border-[#334155] bg-[#0f172a] !p-4">
-                  <FuelConsumptionBarChart
-                    records={recordsByEngine[engine]}
-                    engineNumber={engine}
-                    height={chartCount === 1 ? 520 : 330}
-                  />
-                </Box>
-              ))}
+            <Box className="flex flex-wrap items-center gap-3">
+              <ToggleButtonGroup exclusive size="small" value={chartCount} onChange={(_, value) => value && setChartCount(value)} aria-label="Number of graphs" sx={{ bgcolor: "#0b1220", "& .MuiToggleButton-root": { color: "#94a3b8", borderColor: "#334155", px: 2, textTransform: "none", "&.Mui-selected": { color: "#fff", bgcolor: "#155dfc" } } }}>
+                <ToggleButton value={1}>1 graph</ToggleButton>
+                <ToggleButton value={4}>4 graphs</ToggleButton>
+              </ToggleButtonGroup>
+              {chartCount === 1 && (
+                <TextField select size="small" label="Engine" value={selectedEngine} onChange={(event) => setSelectedEngine(Number(event.target.value))} sx={{ minWidth: 130, "& .MuiInputLabel-root": { color: "#94a3b8" }, "& .MuiOutlinedInput-root": { color: "#f8fafc", bgcolor: "#0b1220", "& fieldset": { borderColor: "#334155" } } }}>
+                  {ENGINE_NUMBERS.map((engine) => <MenuItem key={engine} value={engine}>Engine {engine}</MenuItem>)}
+                </TextField>
+              )}
             </Box>
           </Box>
         </Box>
-      </section>
-    </PageLayout>
+        <Box className={`grid grid-cols-1 ${chartCount === 4 ? "xl:grid-cols-2" : ""} gap-4 w-full`}>
+          {visibleEngines.map((engine) => (
+            <Box key={engine} className="rounded-[12px] border border-[#334155] bg-[#0f172a] !p-4">
+              <FuelConsumptionBarChart
+                records={recordsByEngine[engine]}
+                engineNumber={engine}
+                height={chartCount === 1 ? 520 : 300}
+              />
+            </Box>
+          ))}
+        </Box>
+      </Box>
+    </HistoryPageLayout>
   );
 };
 

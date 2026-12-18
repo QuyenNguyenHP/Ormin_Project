@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { Box, CircularProgress, Typography } from "@mui/material";
-import PageLayout from "./PageLayout";
+import HistoryPageLayout from "./HistoryPageLayout";
 import DashboardButton from "./DashboardButton";
 import TimeSeriesLineChart from "./TimeSeriesLineChart";
 import { usePolling, useModbusStatus } from "../hooks/usePolling";
@@ -213,105 +213,100 @@ const TrendPage = ({ fetchHistory, series: seriesConfig, chartTitle, yAxes, subj
   const engineLabel = buildEngineLabel(effectiveSelectedEngine);
 
   return (
-    <PageLayout
-      layout="fluid"
+    <HistoryPageLayout
       modbusConnected={modbusConnected}
       lastUpdated={lastUpdated}
       pollIntervalMs={isLiveMode ? LIVE_POLL_INTERVAL_MS : null}
     >
-      <section className="flex-1 overflow-hidden flex items-start justify-center !p-4 box-border gap-4 max-w-full text-left text-[#f8fafc] font-[Roboto] mq925:h-auto">
-        <Box className="relative flex-1 min-h-[916px] overflow-auto rounded-[10px] bg-[#1e2939] border-[#364153] border-solid border-[1px] box-border flex flex-col items-start !p-6 max-w-full shrink-0">
-          {isLoading ? (
-            <Box className="absolute inset-0 z-10 flex items-center justify-center rounded-[10px] bg-[#0f172ab3] backdrop-blur-[2px]">
-              <Box className="flex flex-col items-center gap-3 rounded-[14px] border border-[#334155] bg-[#111827] !px-6 !py-5 shadow-[0_18px_40px_rgba(15,23,42,0.45)]">
-                <CircularProgress size={40} thickness={4.5} sx={{ color: "#38bdf8" }} />
-                <Typography className="text-[14px] font-semibold text-[#dbeafe]">Loading data</Typography>
-              </Box>
-            </Box>
-          ) : null}
-          <Box className="w-full flex flex-col gap-6">
-            <Box className="w-full flex flex-col gap-4">
-              <Box className="w-full rounded-[14px] border border-[#334155] bg-[#111827] !px-3 !py-3">
-                <Box className="flex flex-col gap-3">
-                  <Box className="flex flex-wrap items-center gap-3">
-                    {[
-                      ["From (UTC)", draftStartInput, setDraftStartInput],
-                      ["To (UTC)", draftEndInput, setDraftEndInput],
-                    ].map(([label, value, setValue]) => (
-                      <Box
-                        key={label}
-                        className="flex items-center gap-2 rounded-[12px] border border-[#334155] bg-[#0b1220] !px-3 !py-2"
-                      >
-                        <Typography className="text-[13px] font-semibold text-[#8fb4ef]">{label}</Typography>
-                        <input
-                          type="datetime-local"
-                          className="min-w-[220px] border-0 bg-transparent text-[14px] font-semibold text-[#f8fafc] outline-none [color-scheme:dark]"
-                          value={value}
-                          onChange={(event) => setValue(event.target.value)}
-                        />
-                      </Box>
-                    ))}
-                    <DashboardButton onClick={() => handleShiftRange(-1)} active>
-                      Prev 24h
-                    </DashboardButton>
-                    <DashboardButton onClick={() => handleShiftRange(1)} active>
-                      Next 24h
-                    </DashboardButton>
-                    <DashboardButton onClick={handleApplyRange} active>
-                      Apply
-                    </DashboardButton>
-                    <DashboardButton
-                      onClick={() => setIsLiveMode((current) => !current)}
-                      active={isLiveMode}
-                      sx={isLiveMode ? LIVE_BUTTON_SX : {}}
-                    >
-                      Live
-                    </DashboardButton>
+      {isLoading ? (
+        <Box className="absolute inset-0 z-10 flex items-center justify-center rounded-[10px] bg-[#0f172ab3] backdrop-blur-[2px]">
+          <Box className="flex flex-col items-center gap-3 rounded-[14px] border border-[#334155] bg-[#111827] !px-6 !py-5 shadow-[0_18px_40px_rgba(15,23,42,0.45)]">
+            <CircularProgress size={40} thickness={4.5} sx={{ color: "#38bdf8" }} />
+            <Typography className="text-[14px] font-semibold text-[#dbeafe]">Loading data</Typography>
+          </Box>
+        </Box>
+      ) : null}
+      <Box className="w-full flex flex-col gap-6">
+        <Box className="w-full flex flex-col gap-4">
+          <Box className="w-full box-border rounded-[14px] border border-[#334155] bg-[#111827] !px-3 !py-3">
+            <Box className="flex flex-col gap-3">
+              <Box className="flex flex-wrap items-center gap-3">
+                {[
+                  ["From (UTC)", draftStartInput, setDraftStartInput],
+                  ["To (UTC)", draftEndInput, setDraftEndInput],
+                ].map(([label, value, setValue]) => (
+                  <Box
+                    key={label}
+                    className="flex items-center gap-2 rounded-[12px] border border-[#334155] bg-[#0b1220] !px-3 !py-2"
+                  >
+                    <Typography className="text-[13px] font-semibold text-[#8fb4ef]">{label}</Typography>
+                    <input
+                      type="datetime-local"
+                      className="min-w-[220px] border-0 bg-transparent text-[14px] font-semibold text-[#f8fafc] outline-none [color-scheme:dark]"
+                      value={value}
+                      onChange={(event) => setValue(event.target.value)}
+                    />
                   </Box>
-
-                  <Box className="flex flex-wrap items-center justify-end gap-3">
-                    <Typography className="text-[13px] font-semibold text-[#8fb4ef]">Select engine</Typography>
-                    {availableEngines.map((engineNumber) => (
-                      <DashboardButton
-                        key={engineNumber}
-                        active={engineNumber === effectiveSelectedEngine}
-                        onClick={() => setSelectedEngine(engineNumber)}
-                      >
-                        {buildEngineLabel(engineNumber)}
-                      </DashboardButton>
-                    ))}
-                  </Box>
-                </Box>
+                ))}
+                <DashboardButton onClick={() => handleShiftRange(-1)} active>
+                  Prev 24h
+                </DashboardButton>
+                <DashboardButton onClick={() => handleShiftRange(1)} active>
+                  Next 24h
+                </DashboardButton>
+                <DashboardButton onClick={handleApplyRange} active>
+                  Apply
+                </DashboardButton>
+                <DashboardButton
+                  onClick={() => setIsLiveMode((current) => !current)}
+                  active={isLiveMode}
+                  sx={isLiveMode ? LIVE_BUTTON_SX : {}}
+                >
+                  Live
+                </DashboardButton>
               </Box>
-            </Box>
 
-            {error ? (
-              <Box className="w-full rounded-[12px] border border-[#7f1d1d] bg-[#450a0a66] !px-4 !py-3">
-                <Typography className="text-[14px] text-[#fecaca]">{error}</Typography>
+              <Box className="flex flex-wrap items-center justify-end gap-3">
+                <Typography className="text-[13px] font-semibold text-[#8fb4ef]">Select engine</Typography>
+                {availableEngines.map((engineNumber) => (
+                  <DashboardButton
+                    key={engineNumber}
+                    active={engineNumber === effectiveSelectedEngine}
+                    onClick={() => setSelectedEngine(engineNumber)}
+                  >
+                    {buildEngineLabel(engineNumber)}
+                  </DashboardButton>
+                ))}
               </Box>
-            ) : null}
-
-            <Box className="w-full rounded-[12px] border border-[#334155] bg-[#0f172a] !p-4">
-              <TimeSeriesLineChart
-                chartData={chartData}
-                series={chartSeries}
-                rangeStartMs={chartRange.rangeStartMs}
-                rangeEndMs={chartRange.rangeEndMs}
-                mergeUpdates={isLiveMode}
-                chartHeight={660}
-                title={`${engineLabel} ${chartTitle}`}
-                yAxes={yAxes}
-                emptyMessage={
-                  isLoading
-                    ? `Loading load and ${subjectLabel} history...`
-                    : `No load or ${subjectLabel} history returned for ${engineLabel} in the selected window.`
-                }
-              />
             </Box>
           </Box>
         </Box>
-      </section>
-    </PageLayout>
+
+        {error ? (
+          <Box className="w-full box-border rounded-[12px] border border-[#7f1d1d] bg-[#450a0a66] !px-4 !py-3">
+            <Typography className="text-[14px] text-[#fecaca]">{error}</Typography>
+          </Box>
+        ) : null}
+
+        <Box className="w-full box-border rounded-[12px] border border-[#334155] bg-[#0f172a] !p-4">
+          <TimeSeriesLineChart
+            chartData={chartData}
+            series={chartSeries}
+            rangeStartMs={chartRange.rangeStartMs}
+            rangeEndMs={chartRange.rangeEndMs}
+            mergeUpdates={isLiveMode}
+            chartHeight={620}
+            title={`${engineLabel} ${chartTitle}`}
+            yAxes={yAxes}
+            emptyMessage={
+              isLoading
+                ? `Loading load and ${subjectLabel} history...`
+                : `No load or ${subjectLabel} history returned for ${engineLabel} in the selected window.`
+            }
+          />
+        </Box>
+      </Box>
+    </HistoryPageLayout>
   );
 };
 
