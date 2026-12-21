@@ -183,7 +183,7 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                 <Box>
                     <Typography sx={{ color: "#94a3b8", fontSize: 13, mb: 2 }}>
                       Each ZIP is signed and encrypted with GPG.
-                      SCP sends to the primary server first, then the secondary. Failed transfers retry every minute.
+                      Failed SCP transfers retry every minute.
                     </Typography>
                     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(280px, 1fr) 180px" }, gap: 2 }}>
                       {[
@@ -191,17 +191,15 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                         ["archive_directory", "Sent ASC archive directory"],
                         ["recipient", "GPG recipient email or fingerprint"],
                         ["prefix", "ZIP filename prefix"],
-                        ["primary", "Primary SCP (user@host:/directory)"],
-                        ["primary_port", "Primary port"],
-                        ["secondary", "Secondary SCP (user@host:/directory)"],
-                        ["secondary_port", "Secondary port"],
+                        ["primary", "SCP server (user@host:/directory)"],
+                        ["primary_port", "SCP port"],
                       ].map(([key, label]) => (
                         <TextField
                           key={key}
                           sx={key.endsWith("_directory") ? { ...fieldSx, gridColumn: "1 / -1" } : fieldSx}
                           helperText={{
                             queue_directory: "Relative to CSV storage or absolute. ZIP and ASC processing uses .delivery inside this folder.",
-                            archive_directory: "Absolute path. The encrypted file is saved here after both servers receive it.",
+                            archive_directory: "Absolute path. The encrypted file is saved here after a successful SCP transfer.",
                           }[key]}
                           required
                           label={label}

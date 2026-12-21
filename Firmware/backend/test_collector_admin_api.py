@@ -150,10 +150,12 @@ class CollectorAdminApiTests(unittest.TestCase):
         self.assertEqual(self.client.put(endpoint + "/settings", json=settings).status_code, 400)
         settings["delivery"]["zip_interval_minutes"] = "5"
         settings["csv_directory"] = "history"
-        settings["delivery"].update(enabled=True, primary_port="2222")
+        settings["delivery"].update(enabled=True, primary_port="2222", secondary="old@host:/data", secondary_port=22)
         saved = self.client.put(endpoint + "/settings", json=settings)
         self.assertEqual(saved.status_code, 200)
         self.assertEqual(saved.json["settings"]["delivery"]["primary_port"], 2222)
+        self.assertNotIn("secondary", saved.json["settings"]["delivery"])
+        self.assertNotIn("secondary_port", saved.json["settings"]["delivery"])
         inbox = self.collector_config.parent / "history" / ".delivery" / "inbox"
         inbox.mkdir(parents=True)
         (inbox / "sample.csv").touch()

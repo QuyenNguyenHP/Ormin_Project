@@ -20,23 +20,25 @@ DEFAULTS = {
     "archive_directory": str(Path.home() / "archive"),
     "primary": "opc@129.150.37.135:/input/H429",
     "primary_port": 22,
-    "secondary": "ubuntu@56.10.100.112:/opt/drums_preprocessor/incoming/jemla/shanaya",
-    "secondary_port": 22,
 }
 
 
-def validate_interval(value, label, maximum):
+def validate_integer(value, label, maximum):
     digits = str(value)
     if not re.fullmatch(r"[0-9]{1,5}", digits) or not 1 <= int(digits) <= maximum:
         raise ValueError(f"{label} must be a whole number from 1 to {maximum}.")
     return int(digits)
 
 
+def with_defaults(settings):
+    return {key: settings.get(key, value) for key, value in DEFAULTS.items()}
+
+
 def validate(settings):
     if not isinstance(settings, dict) or not isinstance(settings.get("enabled"), bool):
         raise ValueError("Delivery requires an enabled flag.")
-    result = {key: settings.get(key, value) for key, value in DEFAULTS.items()}
-    result["zip_interval_minutes"] = validate_interval(
+    result = with_defaults(settings)
+    result["zip_interval_minutes"] = validate_integer(
         result["zip_interval_minutes"], "ZIP interval (minutes)", 1440
     )
     for key in ("queue_directory", "archive_directory"):
@@ -51,15 +53,11 @@ def validate(settings):
         "recipient": r"(?:[A-Fa-f0-9]{40}|[\w.+-]+@[\w.-]+)",
         "primary": r"[\w][\w.-]*@[\w][\w.-]*:/[\w./-]*",
     }
-    patterns["secondary"] = patterns["primary"]
     for key, pattern in patterns.items():
         value = result[key]
         if not isinstance(value, str) or len(value) > 512 or not re.fullmatch(pattern, value, re.ASCII):
             raise ValueError(f"Invalid delivery {key}.")
-    for key in ("primary_port", "secondary_port"):
-        if not re.fullmatch(r"[0-9]{1,5}", str(result[key])) or not 1 <= int(result[key]) <= 65535:
-            raise ValueError("SCP ports must be between 1 and 65535.")
-        result[key] = int(result[key])
+    result["primary_port"] = validate_integer(result["primary_port"], "SCP port", 65535)
     return result
 
 
@@ -134,20 +132,19 @@ def prepare(batch: Path, settings):
 
 def deliver(batch: Path, settings):
     encrypted = batch / (batch.name + ".zip.asc")
-    for destination in ("primary", "secondary"):
-        marker = batch / destination
-        if marker.exists():
-            continue
+    # Reuse the acknowledgement from batches sent by the two-server collector.
+    marker = batch / "primary"
+    if not marker.exists():
+        target = settings["primary"].rstrip("/") + "/" + encrypted.name
         execute(["scp", "-B", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
-                 "-P", str(settings[destination + "_port"]), str(encrypted),
-                 settings[destination].rstrip("/") + "/" + encrypted.name], f"SCP {destination}")
+                 "-P", str(settings["primary_port"]), str(encrypted), target], "SCP")
         marker.touch()
     archived = archive_encrypted(encrypted, Path(settings["archive_directory"]))
     completed = batch.parent.parent / "archive" / batch.name
     completed.parent.mkdir(exist_ok=True)
     batch.rename(completed)
     (completed / encrypted.name).unlink()
-    report(batch.parent.parent, f"Delivered to both servers. Archived {archived}.")
+    report(batch.parent.parent, f"SCP transfer complete. Archived {archived}.")
 
 
 def process_queue(root, settings, pack):

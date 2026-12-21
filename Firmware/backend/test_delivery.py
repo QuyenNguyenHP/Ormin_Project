@@ -23,13 +23,13 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual([call.args[0] for call in clock.sleep.call_args_list], [60, 50, 60])
 
     def test_reject_unsafe_destinations_and_ports(self):
-        for changes in ({"primary": "-oProxyCommand=x"}, {"secondary_port": 65536},
+        for changes in ({"primary": "-oProxyCommand=x"}, {"primary_port": 65536},
                         {"prefix": "../other"}, {"recipient": ""}):
             with self.assertRaises(ValueError):
                 delivery.validate({**delivery.DEFAULTS, **changes})
 
     @unittest.skipUnless(shutil.which("gpg"), "GPG is required")
-    def test_signed_batch_resumes_after_secondary_failure(self):
+    def test_single_server_retries_upload_then_archive(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             inbox = root / "inbox"
@@ -45,16 +45,16 @@ class DeliveryTests(unittest.TestCase):
             def local_transfer(command, stage):
                 if command[0] == "gpg":
                     return execute(command, stage)
-                attempts.append(stage)
-                if len(attempts) == 2:
-                    raise RuntimeError("secondary unavailable")
+                attempts.append(command[-1])
+                if len(attempts) == 1:
+                    raise RuntimeError("server unavailable")
 
             with patch.dict(os.environ, GNUPGHOME=directory), patch.object(
                 delivery, "execute", side_effect=local_transfer
             ):
                 subprocess.run(["gpg", "--batch", "--passphrase", "", "--quick-generate-key",
                                 recipient, "rsa2048", "sign,encr", "1d"], check=True, capture_output=True)
-                with self.assertRaisesRegex(RuntimeError, "secondary unavailable"):
+                with self.assertRaisesRegex(RuntimeError, "server unavailable"):
                     delivery.process_queue(root, settings, True)
                 encrypted = next((root / "pending").glob("*/*.asc"))
                 result = subprocess.run(["gpg", "--batch", "--status-fd", "2", "--decrypt", encrypted],
@@ -68,7 +68,8 @@ class DeliveryTests(unittest.TestCase):
                 self.assertTrue(encrypted.exists())
                 delivery.process_queue(root, settings, False)
                 self.assertEqual((root / "sent" / encrypted.name).read_bytes(), original)
-                self.assertEqual(attempts, ["SCP primary", "SCP secondary", "SCP secondary"])
+                target = settings["primary"] + "/" + encrypted.name
+                self.assertEqual(attempts, [target, target])
                 self.assertFalse(any((root / "pending").iterdir()))
                 archive = next((root / "archive").glob("*/*.zip"))
                 self.assertEqual(archive.read_bytes(), result.stdout)

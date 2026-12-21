@@ -32,7 +32,7 @@ def load_collector_settings() -> dict[str, Any]:
     output = config.get("output", {})
     legacy_csv_path = str(output.get("csv_path", "database/modbus_history.csv"))
     return {
-        "delivery": {**delivery.DEFAULTS, **config.get("delivery", {})},
+        "delivery": delivery.with_defaults(config.get("delivery", {})),
         "auto_start": bool(config.get("auto_start", False)),
         "collection_interval_seconds": int(
             config.get("modbus", {}).get("poll_interval_seconds", 30)
@@ -46,7 +46,7 @@ def load_collector_settings() -> dict[str, Any]:
 def validate_collector_settings(payload: Any) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("Request body must be a JSON object.")
-    interval = delivery.validate_interval(
+    interval = delivery.validate_integer(
         payload.get("collection_interval_seconds"), "Collection interval (seconds)", 86400
     )
     csv_directory = str(payload.get("csv_directory", "")).strip()
@@ -248,9 +248,9 @@ def update_collector_settings() -> Any:
         if any((root / "pending").glob("*")) or any((root / "inbox").glob("*.csv")):
             new = settings.get("delivery", current["delivery"])
             if settings["csv_directory"] != current["csv_directory"] or any(
-                new[key] != current["delivery"][key] for key in ("queue_directory", "recipient", "primary", "secondary")
+                new[key] != current["delivery"][key] for key in ("queue_directory", "recipient", "primary", "primary_port")
             ):
-                raise ValueError("Finish pending deliveries before changing directory, recipient or servers.")
+                raise ValueError("Finish pending deliveries before changing directory, recipient or server.")
         save_collector_settings(settings)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
