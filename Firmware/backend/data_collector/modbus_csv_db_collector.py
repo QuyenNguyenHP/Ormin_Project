@@ -17,7 +17,7 @@ from pymodbus.exceptions import ModbusException
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from data_collector import delivery  # noqa: E402
+from data_collector import delivery, stability  # noqa: E402
 import config_store  # noqa: E402
 import modbus_core  # noqa: E402
 
@@ -329,11 +329,13 @@ def run_collection(
     transfer = config.get("delivery", {})
     inbox = delivery.queue_root(csv_directory, transfer) / "inbox"
     retrying = False
+    stability.record("collector", starts=1)
     while True:
         collection_started_at = time.monotonic()
         try:
             rows = read_snapshot(config["modbus"], points)
         except (ModbusException, OSError, RuntimeError) as exc:
+            stability.record("collector", connected=False, read_failures=1)
             if once:
                 raise
             print(
@@ -346,15 +348,18 @@ def run_collection(
         if retrying:
             print("Modbus connection restored. Resuming collection.", flush=True)
             retrying = False
-        inserted_count, updated_count = import_rows_to_database(
-            database_path,
-            table_name,
-            rows,
-            retention_days,
-        )
-        enqueue = transfer.get("enabled") and rows
-        destination = inbox if enqueue else csv_directory
-        csv_path = write_rows_to_new_csv(destination, rows)
+        try:
+            inserted_count, updated_count = import_rows_to_database(
+                database_path, table_name, rows, retention_days,
+            )
+            stability.record("collector", connected=True, snapshots=1,
+                             inserted_rows=inserted_count, updated_rows=updated_count)
+            destination = inbox if transfer.get("enabled") and rows else csv_directory
+            csv_path = write_rows_to_new_csv(destination, rows)
+            stability.record("collector", csv_files=1, file=csv_path)
+        except (sqlite3.Error, OSError):
+            stability.record("collector", connected=True, storage_failures=1)
+            raise
         print_snapshot_summary(
             rows,
             inserted_count,

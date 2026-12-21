@@ -14,6 +14,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __package__:
+    from . import stability
+else:
+    import stability
+
 FILENAME_PREFIX = "modbus_data"
 DEFAULTS = {
     "enabled": False,
@@ -157,6 +162,7 @@ def prepare(batch: Path, settings):
             for snapshot in snapshots:
                 package.write(snapshot, snapshot.name)
         temporary.replace(archive)
+        stability.record("sender", zips=1)
         report(root, "ZIP", f"Created {archive.name}", "ok")
     for snapshot in batch.glob("*.csv"):
         snapshot.unlink()
@@ -169,6 +175,7 @@ def prepare(batch: Path, settings):
         report(root, "GPG", shlex.join(command))
         execute(command, "GPG signing/encryption")
         temporary.replace(encrypted)
+        stability.record("sender", encrypted=1)
         report(root, "GPG", f"Signed and encrypted {encrypted.name}", "ok")
 
 
@@ -182,14 +189,20 @@ def deliver(batch: Path, settings):
         command = ["scp", "-B", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
                  "-P", str(settings["primary_port"]), str(encrypted), target]
         report(root, "SCP", shlex.join(command))
-        execute(command, "SCP")
+        try:
+            execute(command, "SCP")
+        except RuntimeError:
+            stability.record("sender", scp_failures=1)
+            raise
         marker.touch()
+        stability.record("sender", sent_files=1, file=encrypted)
         report(root, "SCP", f"Sent {encrypted.name}", "ok")
     report(root, "ARCHIVE", f"Saving {encrypted.name} to {settings['archive_directory']}")
     archived = archive_encrypted(encrypted, Path(settings["archive_directory"]))
     completed = batch.parent.parent / "archive" / batch.name
     completed.parent.mkdir(exist_ok=True)
     batch.rename(completed)
+    stability.record("sender", archived=1)
     (completed / encrypted.name).unlink()
     report(root, "ARCHIVE", f"Saved {archived}", "ok")
 
@@ -221,6 +234,7 @@ def process_queue(root, settings, pack):
 
 
 def worker(root, settings):
+    stability.record("sender", starts=1)
     interval = settings["zip_interval_minutes"] * 60
     # Resume the current batch interval after a sender restart.
     try:
@@ -237,6 +251,7 @@ def worker(root, settings):
                 next_pack = time.monotonic() + interval
             process_queue(root, settings, pack)
         except Exception as exc:
+            stability.record("sender", delivery_failures=1)
             message = f"{exc}. Retrying in 60 seconds."
             report(root, "ERROR", message, "error")
             print("Delivery failed. See the Admin delivery log.", flush=True)

@@ -1,0 +1,15 @@
+[Unit]
+Description=Record ORMIN firmware stability metrics
+Requires=drums-secure-home.service
+After=drums-secure-home.service
+ConditionPathIsMountPoint=/home/drums
+
+[Service]
+Type=oneshot
+User=drums
+UMask=0077
+Nice=10
+Environment=HMI_CONFIG=/home/drums/.local/share/ormin-hmi/config
+Environment=ORMIN_METRICS_DIR=/home/drums/.local/share/ormin-hmi/stability
+ExecStart=/home/drums/.local/share/ormin-hmi/venv/bin/python /home/drums/Ormin_Project/Firmware/backend/data_collector/stability.py
+TimeoutStartSec=45
