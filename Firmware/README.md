@@ -148,13 +148,18 @@ New CSV names follow `modbus_data_YYYYMMDD_HHMMSS.csv` in UTC. Each batch uses
 the newest CSV stem for its `.zip` and `.asc` files. Admin displays the CSV, queue
 and archive directories, GPG recipient and filename prefix as read-only.
 After the SCP server receives the signed, armored `.asc` file, the
-collector saves the exact encrypted file to the ASC archive directory
+sender saves the exact encrypted file to the ASC archive directory
 (default `~/archive` for the service user). A failed archive write retries locally.
 The queue directory accepts absolute paths or paths relative to CSV storage.
 The ASC archive requires an absolute path on a filesystem supporting hard links.
 The queue’s
 `.delivery/archive` retains unencrypted ZIPs locally. Restrict access and manage
-disk space separately from SQLite retention. Stopping the collector pauses delivery.
+disk space separately from SQLite retention. The backend launches `data_collector/delivery.py` as
+a separate process whenever encrypted delivery is enabled. Use File delivery log
+to pause or start it independently. A pause lasts until resumed or the next
+backend startup. The collector queues CSVs while delivery is paused. During a
+Modbus outage it reconnects every 60 seconds and the sender drains the queue.
+The collector's `--once` option writes one snapshot for the sender to pick up.
 
 ### Automatic daily fuel calculation
 

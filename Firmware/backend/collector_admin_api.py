@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import atexit
+import os
+import signal
 import subprocess
 import sys
 from collections import deque
@@ -21,6 +23,7 @@ from admin_api import require_admin
 BASE_DIR = Path(__file__).resolve().parent
 COLLECTOR_DIR = BASE_DIR / "data_collector"
 COLLECTOR_SCRIPT = COLLECTOR_DIR / "modbus_csv_db_collector.py"
+DELIVERY_SCRIPT = COLLECTOR_DIR / "delivery.py"
 FUEL_SCRIPT = COLLECTOR_DIR / "daily_fuel_consumption.py"
 # None = the shared backend configuration; tests may point this at a file.
 COLLECTOR_CONFIG: Path | None = None
@@ -30,16 +33,13 @@ collector_admin_api = Blueprint("collector_admin_api", __name__)
 def load_collector_settings() -> dict[str, Any]:
     config = config_store.snapshot(COLLECTOR_CONFIG)["data_collector"]
     output = config.get("output", {})
-    legacy_csv_path = str(output.get("csv_path", "database/modbus_history.csv"))
     return {
         "delivery": delivery.with_defaults(config.get("delivery", {})),
         "auto_start": bool(config.get("auto_start", False)),
         "collection_interval_seconds": int(
             config.get("modbus", {}).get("poll_interval_seconds", 30)
         ),
-        "csv_directory": str(
-            output.get("csv_directory", str(Path(legacy_csv_path).parent))
-        ),
+        "csv_directory": str(delivery.csv_storage(output)),
     }
 
 
@@ -138,6 +138,7 @@ class ManagedProcess:
                 errors="replace",
                 bufsize=1,
                 creationflags=creation_flags,
+                start_new_session=os.name == "posix",
             )
             self.started_at = self.timestamp()
             process = self.process
@@ -152,7 +153,14 @@ class ManagedProcess:
                 if process is not None:
                     self._finish(process)
                 return False
-            process.terminate()
+            if os.name == "posix":
+                # Stop any active GPG/SCP subprocess along with its worker.
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+            else:
+                process.terminate()
 
         try:
             process.wait(timeout=5)
@@ -179,6 +187,7 @@ class ManagedProcess:
 
 
 history_collector = ManagedProcess("Data collector")
+file_sender = ManagedProcess("File delivery")
 fuel_calculator = ManagedProcess("Fuel calculation")
 
 
@@ -235,14 +244,28 @@ def initialize_fuel_schedule() -> None:
     Thread(target=fuel_schedule, args=(marker,), daemon=True, name="fuel-schedule").start()
 
 
-def collector_command() -> list[str]:
+def collector_command(script: Path = COLLECTOR_SCRIPT) -> list[str]:
     return [
         sys.executable,
         "-u",
-        str(COLLECTOR_SCRIPT),
+        str(script),
         "--config",
         str(COLLECTOR_CONFIG or config_store.CONFIG_SOURCE),
     ]
+
+
+def start_sender():
+    if not DELIVERY_SCRIPT.is_file():
+        raise FileNotFoundError(f"Delivery script not found: {DELIVERY_SCRIPT}")
+    file_sender.start(collector_command(DELIVERY_SCRIPT))
+
+
+def initialize_delivery_auto_start():
+    try:
+        if load_collector_settings()["delivery"]["enabled"] and not file_sender.status()["running"]:
+            start_sender()
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"Unable to start file delivery: {exc}", flush=True)
 
 
 def initialize_collector_auto_start() -> bool:
@@ -273,6 +296,7 @@ def combined_status() -> dict[str, Any]:
         },
         "settings": settings,
         "delivery_status": delivery.status(queue_root(settings)),
+        "sender": file_sender.status(),
     }
 
 
@@ -311,12 +335,47 @@ def update_collector_settings() -> Any:
                     new[key] != current["delivery"][key] for key in ("primary", "primary_port")
                 ):
                     raise ValueError("Finish pending deliveries before changing the server.")
+            updated = settings.get("delivery", current["delivery"])
+            changed = updated != current["delivery"]
+            was_running = file_sender.status()["running"]
             save_collector_settings(settings)
+            if changed:
+                if was_running:
+                    file_sender.stop()
+                if updated["enabled"] and (was_running or not current["delivery"]["enabled"]):
+                    start_sender()
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
-    except OSError as exc:
-        return jsonify({"error": f"Unable to save collector settings: {exc}"}), 500
+    except (OSError, RuntimeError) as exc:
+        return jsonify({"error": f"Unable to apply settings: {exc}"}), 500
     return jsonify({**combined_status(), "message": "Data collection settings saved."})
+
+
+@collector_admin_api.post("/api/admin/file-delivery/start")
+def start_file_delivery():
+    denied = require_admin()
+    if denied:
+        return denied
+    with config_store.lock:
+        if not load_collector_settings()["delivery"]["enabled"]:
+            return jsonify({"error": "Enable encrypted delivery and save settings first."}), 409
+        try:
+            start_sender()
+        except RuntimeError as exc:
+            return jsonify({"error": str(exc)}), 409
+        except OSError as exc:
+            return jsonify({"error": f"Unable to start file delivery: {exc}"}), 500
+    return jsonify({**combined_status(), "message": "File delivery started."}), 201
+
+
+@collector_admin_api.delete("/api/admin/file-delivery")
+def pause_file_delivery():
+    denied = require_admin()
+    if denied:
+        return denied
+    with config_store.lock:
+        file_sender.stop()
+    return jsonify({**combined_status(), "message": "File delivery paused."})
 
 
 @collector_admin_api.post("/api/admin/data-collector/start")
@@ -414,6 +473,7 @@ def stop_fuel_calculation() -> Any:
 
 def stop_managed_processes() -> None:
     fuel_shutdown.set()
+    file_sender.stop()
     history_collector.stop()
     fuel_calculator.stop()
 

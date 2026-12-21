@@ -39,6 +39,10 @@ class CollectorAdminApiTests(unittest.TestCase):
     def setUp(self):
         self.collector = FakeProcess()
         self.fuel = FakeProcess()
+        self.sender = FakeProcess()
+        sender_patch = patch.object(collector_admin_api, "file_sender", self.sender)
+        sender_patch.start()
+        self.addCleanup(sender_patch.stop)
         collector_patch = patch.object(
             collector_admin_api, "history_collector", self.collector
         )
@@ -81,6 +85,8 @@ class CollectorAdminApiTests(unittest.TestCase):
             ("post", "/api/admin/data-collector/start"),
             ("put", "/api/admin/data-collector/auto-start"),
             ("delete", "/api/admin/data-collector"),
+            ("post", "/api/admin/file-delivery/start"),
+            ("delete", "/api/admin/file-delivery"),
             ("post", "/api/admin/fuel-calculation/start"),
             ("delete", "/api/admin/fuel-calculation"),
         ):
@@ -216,6 +222,27 @@ class CollectorAdminApiTests(unittest.TestCase):
 
         self.assertTrue(collector_admin_api.initialize_collector_auto_start())
         self.assertTrue(self.collector.running)
+
+    def test_sender_and_collector_run_independently(self):
+        self.authenticate()
+        endpoint = "/api/admin/data-collector"
+        sender = "/api/admin/file-delivery"
+        self.assertEqual(self.client.post(sender + "/start").status_code, 409)
+        settings = self.client.get(endpoint + "/status").json["settings"]
+        settings["delivery"]["enabled"] = True
+        saved = self.client.put(endpoint + "/settings", json=settings)
+        self.assertTrue(saved.json["sender"]["running"])
+        self.assertFalse(self.collector.running)
+        self.assertIn(str(collector_admin_api.DELIVERY_SCRIPT), self.sender.command)
+        self.client.post(endpoint + "/start")
+        self.assertTrue(self.client.delete(sender).json["collector"]["running"])
+        self.assertFalse(self.sender.running)
+        self.assertEqual(self.client.post(sender + "/start").status_code, 201)
+        self.assertTrue(self.client.delete(endpoint).json["sender"]["running"])
+        self.sender.stop()
+        collector_admin_api.initialize_delivery_auto_start()
+        self.assertTrue(self.sender.running)
+        self.assertFalse(self.collector.running)
 
     def test_automatic_fuel_run_and_restart(self):
         marker = self.collector_config.parent / "last-success"

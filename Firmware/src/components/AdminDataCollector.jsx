@@ -37,12 +37,13 @@ function ProcessStatus({ title, process }) {
   );
 }
 
-function DeliveryLog({ delivery = {}, enabled, running }) {
+function DeliveryLog({ delivery = {}, enabled, sender = {}, busy, runAction }) {
+  const running = sender.running;
   const events = delivery.events ?? [];
   const colors = { error: "#fca5a5", ok: "#86efac", running: "#93c5fd" };
   let label = "Waiting for CSV batch";
   if (!enabled) label = "Disabled";
-  else if (!running) label = "Paused";
+  else if (!running) label = sender.last_exit_code > 0 ? "Failed" : "Paused";
   else if (delivery.state === "error") label = "Retry pending";
   else if (delivery.state === "running") label = delivery.stage;
   else if (delivery.stage === "ARCHIVE") label = "Archived";
@@ -54,8 +55,23 @@ function DeliveryLog({ delivery = {}, enabled, running }) {
         <Chip size="small" label={label} sx={{ color: enabled && running ? colors[delivery.state] ?? "#cbd5e1" : "#cbd5e1", bgcolor: "#334155" }} />
       </Box>
       <Typography sx={{ color: "#94a3b8", fontSize: 13, my: 1.5 }}>
-        Waiting for ZIP: {delivery.snapshots ?? 0} CSV · Pending batches: {delivery.batches ?? 0}
+        {running && `Sender PID ${sender.pid} · `}Waiting for ZIP: {delivery.snapshots ?? 0} CSV · Pending batches: {delivery.batches ?? 0}
       </Typography>
+      {enabled && (
+        <Button
+          variant="outlined"
+          disabled={Boolean(busy)}
+          sx={{ mb: 1.5, textTransform: "none" }}
+          onClick={() => running
+            ? runAction("sender-stop", "/api/admin/file-delivery", { method: "DELETE" })
+            : runAction("sender-start", "/api/admin/file-delivery/start", { method: "POST" })}
+        >
+          {running ? "Pause delivery" : "Start delivery"}
+        </Button>
+      )}
+      {sender.last_exit_code > 0 && sender.output?.length > 0 && (
+        <Alert severity="error">{sender.output.at(-1)}</Alert>
+      )}
       <Box
         aria-label="File delivery log"
         role="region"
@@ -128,6 +144,9 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
   };
 
   const collector = status.collector ?? emptyStatus.collector;
+  const reconnecting = collector.running && collector.output?.findLast(
+    (line) => line.startsWith("Modbus collection failed:") || line.startsWith("Collected rows:"),
+  )?.startsWith("Modbus collection failed:");
   const fuel = status.fuel_calculation ?? emptyStatus.fuel_calculation;
 
   const updateSetting = (event) => {
@@ -231,7 +250,7 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                 />
                 <Box>
                     <Typography sx={{ color: "#94a3b8", fontSize: 13, mb: 2 }}>
-                      Each ZIP is signed and encrypted with GPG.
+                      Delivery runs independently at backend startup. Pausing delivery keeps new CSV files queued.
                       Failed SCP transfers retry every minute.
                     </Typography>
                     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(280px, 1fr) 180px" }, gap: 2 }}>
@@ -294,12 +313,15 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
         </Box>
       </Box>
 
+      {reconnecting && <Alert severity="warning">Modbus unavailable. The collector retries every 60 seconds.</Alert>}
       <ProcessStatus title="Modbus CSV/SQLite collector" process={collector} />
 
       <DeliveryLog
         delivery={status.delivery_status}
         enabled={status.settings?.delivery?.enabled}
-        running={collector.running}
+        sender={status.sender}
+        busy={busy}
+        runAction={runAction}
       />
 
       <Box sx={{ p: 2.5, border: "1px solid #364153", borderRadius: 2, bgcolor: "#182231" }}>

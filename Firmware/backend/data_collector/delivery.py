@@ -1,4 +1,5 @@
 """Durable, ordered delivery of completed history snapshots."""
+import argparse
 import filecmp
 import json
 import os
@@ -8,6 +9,7 @@ import tempfile
 import re
 import subprocess
 import time
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -62,6 +64,11 @@ def validate(settings):
             raise ValueError(f"Invalid delivery {key}.")
     result["primary_port"] = validate_integer(result["primary_port"], "SCP port", 65535)
     return result
+
+
+def csv_storage(output):
+    legacy_path = Path(output.get("csv_path", "database/modbus_history.csv"))
+    return Path(output.get("csv_directory", legacy_path.parent))
 
 
 def queue_root(csv_directory, settings):
@@ -215,7 +222,7 @@ def process_queue(root, settings, pack):
 
 def worker(root, settings):
     interval = settings["zip_interval_minutes"] * 60
-    # Resume the current batch interval after a collector restart.
+    # Resume the current batch interval after a sender restart.
     try:
         oldest = min((p.stat().st_mtime for p in (root / "inbox").glob("*.csv")), default=None)
     except OSError:
@@ -234,3 +241,22 @@ def worker(root, settings):
             report(root, "ERROR", message, "error")
             print("Delivery failed. See the Admin delivery log.", flush=True)
         time.sleep(max(0, min(60, next_pack - time.monotonic())))
+
+
+def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import config_store
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=config_store.CONFIG_SOURCE)
+    source = parser.parse_args().config.resolve()
+    collector = config_store.load(source)["data_collector"]
+    settings = collector.get("delivery", {})
+    if not settings.get("enabled"):
+        return
+    directory = config_store.base_dir(source) / csv_storage(collector["output"])
+    worker(queue_root(directory, settings), validate(settings))
+
+
+if __name__ == "__main__":
+    main()
