@@ -95,7 +95,17 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
   };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
+    <Box sx={{
+      display: "flex", flexDirection: "column", gap: 3, minWidth: 0,
+      "& .MuiTextField-root:has(input:disabled)": {
+        opacity: 0.65,
+        pointerEvents: "none",
+        userSelect: "none",
+        "& .MuiInputBase-input": { WebkitTextFillColor: "#dbeafe", color: "#dbeafe" },
+        "& .MuiInputLabel-root, & .MuiFormHelperText-root": { color: "#cbd5e1" },
+        "& fieldset": { borderColor: "#475569" },
+      },
+    }}>
       {error && <Alert severity="error">{error}</Alert>}
       {message && <Alert severity="success">{message}</Alert>}
 
@@ -157,14 +167,12 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
               )}
             </Box>
             <TextField
-              required
+              disabled
               sx={fieldSx}
               fullWidth
               name="csv_directory"
               label="CSV storage directory"
               value={settings.csv_directory}
-              onChange={updateSetting}
-              disabled={collector.running || Boolean(busy)}
               helperText="Relative paths use the backend configuration base directory."
             />
             {settings.delivery && (
@@ -202,10 +210,9 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                             archive_directory: "Absolute path. The encrypted file is saved here after a successful SCP transfer.",
                           }[key]}
                           required={!readOnly}
-                          slotProps={{ htmlInput: { readOnly } }}
                           label={label}
                           value={settings.delivery[key]}
-                          disabled={collector.running || Boolean(busy)}
+                          disabled={readOnly || collector.running || Boolean(busy)}
                           onChange={readOnly ? undefined : ({ target }) => setSettings({
                             ...settings, delivery: { ...settings.delivery, [key]: target.value },
                           })}

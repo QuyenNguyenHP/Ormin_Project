@@ -55,7 +55,7 @@ class CollectorAdminApiTests(unittest.TestCase):
         self.collector_config.write_text(json.dumps({"signals": {"keep": {}}, "data_collector": {
             "modbus": {"poll_interval_seconds": 30},
             "auto_start": False,
-            "output": {"csv_directory": "../database/csv_history"},
+            "output": {"csv_directory": "history"},
             "points": [],
         }}), encoding="utf-8")
         config_patch = patch.object(
@@ -130,20 +130,25 @@ class CollectorAdminApiTests(unittest.TestCase):
 
         response = self.client.put(
             "/api/admin/data-collector/settings",
-            json={"collection_interval_seconds": 15, "csv_directory": "D:/history"},
+            json={"collection_interval_seconds": 15},
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["settings"]["collection_interval_seconds"], 15)
         saved = json.loads(self.collector_config.read_text(encoding="utf-8"))
         self.assertEqual(saved["signals"], {"keep": {}})
         self.assertEqual(saved["data_collector"]["modbus"]["poll_interval_seconds"], 15)
-        self.assertEqual(saved["data_collector"]["output"]["csv_directory"], "D:/history")
+        self.assertEqual(saved["data_collector"]["output"]["csv_directory"], "history")
 
     def test_delivery_identity_and_storage_are_read_only(self):
         self.authenticate()
         endpoint = "/api/admin/data-collector"
         settings = self.client.get(endpoint + "/status").json["settings"]
         self.assertEqual(settings["delivery"]["prefix"], "modbus_data")
+        changed = {**settings, "csv_directory": "other"}
+        response = self.client.put(endpoint + "/settings", json=changed)
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("read-only", response.json["error"])
+        self.assertEqual(self.client.get(endpoint + "/status").json["settings"]["csv_directory"], "history")
         for key in ("queue_directory", "archive_directory", "recipient", "prefix"):
             changed = {**settings, "delivery": {**settings["delivery"], key: "changed"}}
             response = self.client.put(endpoint + "/settings", json=changed)
@@ -160,7 +165,6 @@ class CollectorAdminApiTests(unittest.TestCase):
         settings["delivery"]["zip_interval_minutes"] = "2.5"
         self.assertEqual(self.client.put(endpoint + "/settings", json=settings).status_code, 400)
         settings["delivery"]["zip_interval_minutes"] = "5"
-        settings["csv_directory"] = "history"
         settings["delivery"].update(enabled=True, primary_port="2222", secondary="old@host:/data", secondary_port=22)
         saved = self.client.put(endpoint + "/settings", json=settings)
         self.assertEqual(saved.status_code, 200)

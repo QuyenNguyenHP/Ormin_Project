@@ -145,7 +145,7 @@ Admin accepts independent whole-number intervals for Modbus collection
 Pending transfers retry every 60 seconds while running.
 The receiver should accept repeated filenames if interrupted before local acknowledgement.
 New CSV names follow `modbus_data_YYYYMMDD_HHMMSS.csv` in UTC. Each batch uses
-the newest CSV stem for its `.zip` and `.asc` files. Admin displays the queue
+the newest CSV stem for its `.zip` and `.asc` files. Admin displays the CSV, queue
 and archive directories, GPG recipient and filename prefix as read-only.
 After the SCP server receives the signed, armored `.asc` file, the
 collector saves the exact encrypted file to the ASC archive directory

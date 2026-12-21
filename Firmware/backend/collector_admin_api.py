@@ -49,10 +49,9 @@ def validate_collector_settings(payload: Any, current: dict[str, Any]) -> dict[s
     interval = delivery.validate_integer(
         payload.get("collection_interval_seconds"), "Collection interval (seconds)", 86400
     )
-    csv_directory = str(payload.get("csv_directory", "")).strip()
-    if not csv_directory or len(csv_directory) > 2048:
-        raise ValueError("CSV directory is required and must not exceed 2048 characters.")
-    settings = {"collection_interval_seconds": interval, "csv_directory": csv_directory}
+    if "csv_directory" in payload and payload["csv_directory"] != current["csv_directory"]:
+        raise ValueError("CSV storage directory is read-only.")
+    settings = {"collection_interval_seconds": interval}
     if "delivery" in payload:
         incoming = payload["delivery"]
         if not isinstance(incoming, dict):
@@ -74,9 +73,6 @@ def _update_collector_config(mutator) -> None:
 def save_collector_settings(settings: dict[str, Any]) -> None:
     def apply(collector: dict[str, Any]) -> None:
         collector.setdefault("modbus", {})["poll_interval_seconds"] = settings["collection_interval_seconds"]
-        output = collector.setdefault("output", {})
-        output["csv_directory"] = settings["csv_directory"]
-        output.pop("csv_path", None)
         if "delivery" in settings:
             collector["delivery"] = settings["delivery"]
     _update_collector_config(apply)
@@ -253,10 +249,10 @@ def update_collector_settings() -> Any:
             root = queue_root(current)
             if any((root / "pending").glob("*")) or any((root / "inbox").glob("*.csv")):
                 new = settings.get("delivery", current["delivery"])
-                if settings["csv_directory"] != current["csv_directory"] or any(
+                if any(
                     new[key] != current["delivery"][key] for key in ("primary", "primary_port")
                 ):
-                    raise ValueError("Finish pending deliveries before changing directory or server.")
+                    raise ValueError("Finish pending deliveries before changing the server.")
             save_collector_settings(settings)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
