@@ -1,0 +1,69 @@
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from data_collector import delivery
+
+
+class DeliveryTests(unittest.TestCase):
+    def test_zip_schedule_is_independent_of_upload_retries(self):
+        with patch.object(delivery, "process_queue") as process, patch.object(
+            delivery, "time"
+        ) as clock:
+            clock.monotonic.side_effect = [0, 0, 4, 64, 70, 120, 120, 125]
+            clock.sleep.side_effect = [None, None, StopIteration]
+            with self.assertRaises(StopIteration):
+                delivery.worker(Path("queue"), {"zip_interval_minutes": 2})
+            self.assertEqual([call.args[2] for call in process.call_args_list], [False, False, True])
+            self.assertEqual([call.args[0] for call in clock.sleep.call_args_list], [60, 50, 60])
+
+    def test_reject_unsafe_destinations_and_ports(self):
+        for changes in ({"primary": "-oProxyCommand=x"}, {"secondary_port": 65536},
+                        {"prefix": "../other"}, {"recipient": ""}):
+            with self.assertRaises(ValueError):
+                delivery.validate({**delivery.DEFAULTS, **changes})
+
+    @unittest.skipUnless(shutil.which("gpg"), "GPG is required")
+    def test_signed_batch_resumes_after_secondary_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            inbox = root / "inbox"
+            inbox.mkdir()
+            (inbox / "sample.csv").write_text("test")
+            (inbox / "unfinished.part").write_text("partial")
+            recipient = "test@example.invalid"
+            settings = dict(delivery.DEFAULTS, enabled=True, recipient=recipient)
+            execute = delivery.execute
+            attempts = []
+
+            def local_transfer(command, stage):
+                if command[0] == "gpg":
+                    return execute(command, stage)
+                attempts.append(stage)
+                if len(attempts) == 2:
+                    raise RuntimeError("secondary unavailable")
+
+            with patch.dict(os.environ, GNUPGHOME=directory), patch.object(
+                delivery, "execute", side_effect=local_transfer
+            ):
+                subprocess.run(["gpg", "--batch", "--passphrase", "", "--quick-generate-key",
+                                recipient, "rsa2048", "sign,encr", "1d"], check=True, capture_output=True)
+                with self.assertRaisesRegex(RuntimeError, "secondary unavailable"):
+                    delivery.process_queue(root, settings, True)
+                encrypted = next((root / "pending").glob("*/*.asc"))
+                result = subprocess.run(["gpg", "--batch", "--status-fd", "2", "--decrypt", encrypted],
+                                        check=True, capture_output=True)
+                self.assertIn(b"[GNUPG:] VALIDSIG", result.stderr)
+                delivery.process_queue(root, settings, False)
+                self.assertEqual(attempts, ["SCP primary", "SCP secondary", "SCP secondary"])
+                self.assertFalse(any((root / "pending").iterdir()))
+                archive = next((root / "archive").glob("*/*.zip"))
+                self.assertEqual(archive.read_bytes(), result.stdout)
+                with ZipFile(archive) as package:
+                    self.assertEqual(package.namelist(), ["sample.csv"])
+                    self.assertEqual(package.read("sample.csv"), b"test")

@@ -13,3 +13,6 @@ HMI/.venv/
 
 # Backend runtime secrets
 HMI/backend/instance/
+/Reference/*_sec.key
+/Firmware/backend/database/csv_history/
+.delivery/

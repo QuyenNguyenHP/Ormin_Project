@@ -14,6 +14,7 @@ from typing import Any
 from flask import Blueprint, jsonify, request
 
 import config_store
+from data_collector import delivery
 from admin_api import require_admin
 
 
@@ -31,6 +32,7 @@ def load_collector_settings() -> dict[str, Any]:
     output = config.get("output", {})
     legacy_csv_path = str(output.get("csv_path", "database/modbus_history.csv"))
     return {
+        "delivery": {**delivery.DEFAULTS, **config.get("delivery", {})},
         "auto_start": bool(config.get("auto_start", False)),
         "collection_interval_seconds": int(
             config.get("modbus", {}).get("poll_interval_seconds", 30)
@@ -44,16 +46,14 @@ def load_collector_settings() -> dict[str, Any]:
 def validate_collector_settings(payload: Any) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("Request body must be a JSON object.")
-    try:
-        interval = int(payload.get("collection_interval_seconds"))
-    except (TypeError, ValueError) as exc:
-        raise ValueError("Collection interval must be 15 or 30 seconds.") from exc
-    if interval not in (15, 30):
-        raise ValueError("Collection interval must be 15 or 30 seconds.")
+    interval = delivery.validate_interval(
+        payload.get("collection_interval_seconds"), "Collection interval (seconds)", 86400
+    )
     csv_directory = str(payload.get("csv_directory", "")).strip()
     if not csv_directory or len(csv_directory) > 2048:
         raise ValueError("CSV directory is required and must not exceed 2048 characters.")
     return {
+        **({"delivery": delivery.validate(payload["delivery"])} if "delivery" in payload else {}),
         "collection_interval_seconds": interval,
         "csv_directory": csv_directory,
     }
@@ -72,6 +72,8 @@ def save_collector_settings(settings: dict[str, Any]) -> None:
         output = collector.setdefault("output", {})
         output["csv_directory"] = settings["csv_directory"]
         output.pop("csv_path", None)
+        if "delivery" in settings:
+            collector["delivery"] = settings["delivery"]
     _update_collector_config(apply)
 
 
@@ -200,11 +202,17 @@ def initialize_collector_auto_start() -> bool:
         return False
 
 
+def queue_root(settings):
+    return config_store.base_dir(COLLECTOR_CONFIG) / settings["csv_directory"] / ".delivery"
+
+
 def combined_status() -> dict[str, Any]:
+    settings = load_collector_settings()
     return {
         "collector": history_collector.status(),
         "fuel_calculation": fuel_calculator.status(),
-        "settings": load_collector_settings(),
+        "settings": settings,
+        "delivery_status": delivery.status(queue_root(settings)),
     }
 
 
@@ -234,6 +242,14 @@ def update_collector_settings() -> Any:
         return jsonify({"error": "Stop data collection before changing its settings."}), 409
     try:
         settings = validate_collector_settings(request.get_json(silent=True))
+        current = load_collector_settings()
+        root = queue_root(current)
+        if any((root / "pending").glob("*")) or any((root / "inbox").glob("*.csv")):
+            new = settings.get("delivery", current["delivery"])
+            if settings["csv_directory"] != current["csv_directory"] or any(
+                new[key] != current["delivery"][key] for key in ("recipient", "primary", "secondary")
+            ):
+                raise ValueError("Finish pending deliveries before changing directory, recipient or servers.")
         save_collector_settings(settings)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400

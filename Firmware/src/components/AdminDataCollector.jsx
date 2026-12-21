@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Box, Button, Checkbox, Chip, FormControlLabel, MenuItem, TextField, Typography } from "@mui/material";
+import { Alert, Box, Button, Checkbox, Chip, FormControlLabel, TextField, Typography } from "@mui/material";
 
 const emptyStatus = {
   collector: { running: false, output: [] },
@@ -76,6 +76,7 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
     try {
       const payload = await requestJson(url, options);
       setStatus(payload);
+      if (name === "collector-save") setSettings(payload.settings);
       setMessage(payload.message || "Action completed.");
     } catch (requestError) {
       setError(requestError.message);
@@ -101,7 +102,7 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
       <Box sx={{ p: 2.5, border: "1px solid #364153", borderRadius: 2, bgcolor: "#182231" }}>
         <Typography sx={{ color: "#e2e8f0", fontWeight: 600 }}>History data collection</Typography>
         <Typography sx={{ color: "#94a3b8", fontSize: 13, mt: 0.5, mb: 2 }}>
-          Reads the configured Modbus points every 15 or 30 seconds. Each snapshot is written to a new timestamped CSV file and to SQLite.
+          Each Modbus reading is saved to SQLite and a timestamped CSV file. Stop collection to edit settings, then save and restart.
         </Typography>
         {settings && (
           <Box sx={{ mb: 2 }}>
@@ -126,30 +127,102 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
             <Typography sx={{ color: "#94a3b8", fontSize: 12, mb: 2 }}>
               This setting is saved across reboots. If Modbus is unavailable, collection stays active and retries every 60 seconds.
             </Typography>
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "220px minmax(280px, 1fr)" }, gap: 2 }}>
-            <TextField
-              select
-              sx={fieldSx}
-              name="collection_interval_seconds"
-              label="Collection interval"
-              value={String(settings.collection_interval_seconds)}
-              onChange={updateSetting}
-              disabled={collector.running || Boolean(busy)}
-            >
-              <MenuItem value="15">Every 15 seconds</MenuItem>
-              <MenuItem value="30">Every 30 seconds</MenuItem>
-            </TextField>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2, mb: 2 }}>
+              <TextField
+                required
+                type="number"
+                inputProps={{ min: 1, max: 86400, step: 1 }}
+                sx={fieldSx}
+                name="collection_interval_seconds"
+                label="Modbus collection interval (seconds)"
+                value={settings.collection_interval_seconds}
+                onChange={updateSetting}
+                disabled={collector.running || Boolean(busy)}
+              />
+              {settings.delivery && (
+                <TextField
+                  required
+                  type="number"
+                  inputProps={{ min: 1, max: 1440, step: 1 }}
+                  sx={fieldSx}
+                  name="zip_interval_minutes"
+                  label="CSV ZIP interval (minutes)"
+                  value={settings.delivery.zip_interval_minutes}
+                  onChange={({ target }) => setSettings({
+                    ...settings, delivery: { ...settings.delivery, zip_interval_minutes: target.value },
+                  })}
+                  disabled={collector.running || Boolean(busy)}
+                  helperText="Applies when encrypted delivery is enabled."
+                />
+              )}
+            </Box>
             <TextField
               required
               sx={fieldSx}
+              fullWidth
               name="csv_directory"
               label="CSV storage directory"
               value={settings.csv_directory}
               onChange={updateSetting}
               disabled={collector.running || Boolean(busy)}
-              helperText="Relative paths are resolved from backend/data_collector; absolute paths are also supported."
+              helperText="Relative paths are resolved from backend; absolute paths are also supported."
             />
-            </Box>
+            {settings.delivery && (
+              <Box sx={{ mt: 2, borderTop: "1px solid #364153", pt: 1 }}>
+                <FormControlLabel
+                  sx={{ color: "#e2e8f0" }}
+                  control={<Checkbox
+                    checked={settings.delivery.enabled}
+                    disabled={collector.running || Boolean(busy)}
+                    onChange={({ target }) => setSettings({
+                      ...settings, delivery: { ...settings.delivery, enabled: target.checked },
+                    })}
+                  />}
+                  label="Sign, encrypt and send new CSV snapshots"
+                />
+                {settings.delivery.enabled && (
+                  <>
+                    <Typography sx={{ color: "#94a3b8", fontSize: 13, mb: 2 }}>
+                      Each ZIP is signed and encrypted with GPG.
+                      SCP sends to the primary server first, then the secondary. Failed transfers retry every minute.
+                    </Typography>
+                    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(280px, 1fr) 180px" }, gap: 2 }}>
+                      {[
+                        ["recipient", "GPG recipient email or fingerprint"],
+                        ["prefix", "ZIP filename prefix"],
+                        ["primary", "Primary SCP (user@host:/directory)"],
+                        ["primary_port", "Primary port"],
+                        ["secondary", "Secondary SCP (user@host:/directory)"],
+                        ["secondary_port", "Secondary port"],
+                      ].map(([key, label]) => (
+                        <TextField
+                          key={key}
+                          sx={fieldSx}
+                          required
+                          label={label}
+                          value={settings.delivery[key]}
+                          disabled={collector.running || Boolean(busy)}
+                          onChange={({ target }) => setSettings({
+                            ...settings, delivery: { ...settings.delivery, [key]: target.value },
+                          })}
+                        />
+                      ))}
+                    </Box>
+                  </>
+                )}
+                {status.settings?.delivery?.enabled && status.delivery_status && (
+                  <Typography sx={{ color: "#cbd5e1", fontSize: 13, mt: 1 }}>
+                    Waiting for ZIP: {status.delivery_status.snapshots} CSV · Pending batches: {status.delivery_status.batches}
+                    {!collector.running && " · Delivery paused"}
+                  </Typography>
+                )}
+                {status.delivery_status?.message && (
+                  <Typography sx={{ color: "#cbd5e1", fontSize: 13, mt: 1 }}>
+                    {formatTimestamp(status.delivery_status.time)} · {status.delivery_status.message}
+                  </Typography>
+                )}
+              </Box>
+            )}
           </Box>
         )}
         <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>

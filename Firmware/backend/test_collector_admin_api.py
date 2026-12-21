@@ -124,7 +124,7 @@ class CollectorAdminApiTests(unittest.TestCase):
         self.authenticate()
         invalid = self.client.put(
             "/api/admin/data-collector/settings",
-            json={"collection_interval_seconds": 10, "csv_directory": "history"},
+            json={"collection_interval_seconds": 0, "csv_directory": "history"},
         )
         self.assertEqual(invalid.status_code, 400)
 
@@ -138,6 +138,31 @@ class CollectorAdminApiTests(unittest.TestCase):
         self.assertEqual(saved["signals"], {"keep": {}})
         self.assertEqual(saved["data_collector"]["modbus"]["poll_interval_seconds"], 15)
         self.assertEqual(saved["data_collector"]["output"]["csv_directory"], "D:/history")
+
+    def test_delivery_settings_and_pending_queue(self):
+        self.authenticate()
+        endpoint = "/api/admin/data-collector"
+        settings = self.client.get(endpoint + "/status").json["settings"]
+        self.assertFalse(settings["delivery"]["enabled"])
+        self.assertEqual(settings["delivery"]["zip_interval_minutes"], 3)
+        settings["collection_interval_seconds"] = "10"
+        settings["delivery"]["zip_interval_minutes"] = "2.5"
+        self.assertEqual(self.client.put(endpoint + "/settings", json=settings).status_code, 400)
+        settings["delivery"]["zip_interval_minutes"] = "5"
+        settings["csv_directory"] = "history"
+        settings["delivery"].update(enabled=True, primary_port="2222")
+        saved = self.client.put(endpoint + "/settings", json=settings)
+        self.assertEqual(saved.status_code, 200)
+        self.assertEqual(saved.json["settings"]["delivery"]["primary_port"], 2222)
+        inbox = self.collector_config.parent / "history" / ".delivery" / "inbox"
+        inbox.mkdir(parents=True)
+        (inbox / "sample.csv").touch()
+        status = self.client.get(endpoint + "/status").json
+        self.assertEqual(status["settings"]["collection_interval_seconds"], 10)
+        self.assertEqual(status["settings"]["delivery"]["zip_interval_minutes"], 5)
+        self.assertEqual(status["delivery_status"]["snapshots"], 1)
+        settings["delivery"]["primary"] = "other@localhost:/incoming"
+        self.assertEqual(self.client.put(endpoint + "/settings", json=settings).status_code, 400)
 
     def test_collector_settings_cannot_change_while_running(self):
         self.authenticate()

@@ -1,0 +1,157 @@
+"""Durable, ordered delivery of completed history snapshots."""
+import json
+import re
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+DEFAULTS = {
+    "enabled": False,
+    "zip_interval_minutes": 3,
+    "prefix": "EAD_NK",
+    "recipient": "romel@daikai.com",
+    "primary": "opc@129.150.37.135:/input/H429",
+    "primary_port": 22,
+    "secondary": "ubuntu@56.10.100.112:/opt/drums_preprocessor/incoming/jemla/shanaya",
+    "secondary_port": 22,
+}
+
+
+def validate_interval(value, label, maximum):
+    digits = str(value)
+    if not re.fullmatch(r"[0-9]{1,5}", digits) or not 1 <= int(digits) <= maximum:
+        raise ValueError(f"{label} must be a whole number from 1 to {maximum}.")
+    return int(digits)
+
+
+def validate(settings):
+    if not isinstance(settings, dict) or not isinstance(settings.get("enabled"), bool):
+        raise ValueError("Delivery requires an enabled flag.")
+    result = {key: settings.get(key, value) for key, value in DEFAULTS.items()}
+    result["zip_interval_minutes"] = validate_interval(
+        result["zip_interval_minutes"], "ZIP interval (minutes)", 1440
+    )
+    patterns = {
+        "prefix": r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}",
+        "recipient": r"(?:[A-Fa-f0-9]{40}|[\w.+-]+@[\w.-]+)",
+        "primary": r"[\w][\w.-]*@[\w][\w.-]*:/[\w./-]*",
+    }
+    patterns["secondary"] = patterns["primary"]
+    for key, pattern in patterns.items():
+        value = result[key]
+        if not isinstance(value, str) or len(value) > 512 or not re.fullmatch(pattern, value, re.ASCII):
+            raise ValueError(f"Invalid delivery {key}.")
+    for key in ("primary_port", "secondary_port"):
+        if not re.fullmatch(r"[0-9]{1,5}", str(result[key])) or not 1 <= int(result[key]) <= 65535:
+            raise ValueError("SCP ports must be between 1 and 65535.")
+        result[key] = int(result[key])
+    return result
+
+
+def report(root, message):
+    temporary = root / "status.tmp"
+    temporary.write_text(json.dumps({
+        "message": message, "time": datetime.now(timezone.utc).isoformat()
+    }), encoding="utf-8")
+    temporary.replace(root / "status.json")
+
+
+def status(root):
+    try:
+        last = json.loads((root / "status.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        last = {}
+    return {
+        **last,
+        "snapshots": sum(1 for _ in (root / "inbox").glob("*.csv")),
+        "batches": sum(1 for _ in (root / "pending").glob("*")),
+    }
+
+
+def execute(command, stage):
+    try:
+        subprocess.run(command, check=True, timeout=120, stdin=subprocess.DEVNULL,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(f"{stage} failed ({exc.__class__.__name__})") from exc
+
+
+def prepare(batch: Path, settings):
+    archive = batch / (batch.name + ".zip")
+    encrypted = archive.with_suffix(".zip.asc")
+    if not archive.exists():
+        temporary = batch / "archive.tmp"
+        with ZipFile(temporary, "w", ZIP_DEFLATED) as package:
+            for snapshot in sorted(batch.glob("*.csv")):
+                package.write(snapshot, snapshot.name)
+        temporary.replace(archive)
+    for snapshot in batch.glob("*.csv"):
+        snapshot.unlink()
+    if not encrypted.exists():
+        temporary = batch / "encrypted.tmp"
+        execute(["gpg", "--batch", "--yes", "--pinentry-mode", "error",
+                 "--trust-model", "always", "--sign", "--encrypt", "--armor",
+                 "--recipient", settings["recipient"], "--output", str(temporary),
+                 str(archive)], "GPG signing/encryption")
+        temporary.replace(encrypted)
+
+
+def deliver(batch: Path, settings):
+    encrypted = batch / (batch.name + ".zip.asc")
+    for destination in ("primary", "secondary"):
+        marker = batch / destination
+        if marker.exists():
+            continue
+        execute(["scp", "-B", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
+                 "-P", str(settings[destination + "_port"]), str(encrypted),
+                 settings[destination].rstrip("/") + "/" + encrypted.name], f"SCP {destination}")
+        marker.touch()
+    completed = batch.parent.parent / "archive" / batch.name
+    completed.parent.mkdir(exist_ok=True)
+    batch.rename(completed)
+    (completed / encrypted.name).unlink()
+    report(batch.parent.parent, f"Delivered {encrypted.name} to both servers.")
+
+
+def process_queue(root, settings, pack):
+    pending = root / "pending"
+    pending.mkdir(parents=True, exist_ok=True)
+    if pack:
+        snapshots = sorted((root / "inbox").glob("*.csv"))
+        if snapshots:
+            name = settings["prefix"] + datetime.now().strftime("-%m-%d-%Y-%H-%M-%S")
+            batch = pending / name
+            batch.mkdir()
+            for snapshot in snapshots:
+                snapshot.rename(batch / snapshot.name)
+    batches = []
+    for batch in sorted(pending.iterdir(), key=lambda path: path.stat().st_mtime):
+        if batch.is_dir():
+            if not any(batch.iterdir()):
+                batch.rmdir()
+                continue
+            prepare(batch, settings)
+            batches.append(batch)
+    for batch in batches:
+        deliver(batch, settings)
+
+
+def worker(root, settings):
+    interval = settings["zip_interval_minutes"] * 60
+    next_pack = time.monotonic() + interval
+    while True:
+        try:
+            pack = time.monotonic() >= next_pack
+            if pack:
+                next_pack = time.monotonic() + interval
+            process_queue(root, settings, pack)
+        except Exception as exc:
+            message = f"{exc}. Retrying in 60 seconds."
+            print(f"Delivery: {message}", flush=True)
+            try:
+                report(root, message)
+            except OSError:
+                pass
+        time.sleep(max(0, min(60, next_pack - time.monotonic())))

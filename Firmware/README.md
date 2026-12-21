@@ -130,6 +130,25 @@ HMI/
 Opening more browsers does **not** add load on the PLC, and a failed address range only
 affects the pages that use it.
 
+### Encrypted history delivery
+
+Stop collection in Admin → Data Collector. Enable delivery, check the ZIP prefix,
+GPG recipient and both SCP directories and ports, save settings and start collection.
+Delivery defaults to off. The suggested values come from the reference scripts.
+Use a verified recipient fingerprint where possible. The backend service account
+needs GnuPG, the recipient public key, a default signing key usable without a prompt,
+OpenSSH scp, verified known_hosts entries and SSH key access to both existing directories.
+Keep private keys in the service account keyring.
+
+Only new snapshots enter `.delivery/inbox` under the configured CSV directory.
+Admin accepts independent whole-number intervals for Modbus collection
+(1–86400 seconds, default 30) and CSV compression (1–1440 minutes, default 3).
+Pending transfers retry every 60 seconds while running. After the primary succeeds, retries resume at the secondary.
+Receivers should accept repeated filenames if interrupted before local acknowledgement.
+Both servers receive signed, armored `.zip.asc` files. After both succeed,
+`.delivery/archive` retains unencrypted ZIPs locally. Restrict access and manage
+disk space separately from SQLite retention. Stopping the collector pauses delivery.
+
 ### History screens (Pressure/Exhaust trend, Fuel consumption)
 
 The collector (`data_collector/modbus_csv_db_collector.py`) stores every signal in a

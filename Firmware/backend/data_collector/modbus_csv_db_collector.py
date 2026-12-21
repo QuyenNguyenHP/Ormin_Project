@@ -7,6 +7,7 @@ import re
 import sqlite3
 import sys
 import time
+from threading import Thread
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -15,6 +16,7 @@ from typing import Any, NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from data_collector import delivery  # noqa: E402
 import config_store  # noqa: E402
 import modbus_core  # noqa: E402
 
@@ -161,11 +163,12 @@ def write_rows_to_new_csv(
     while csv_path.exists():
         csv_path = csv_directory / f"{filename_prefix}_{timestamp}_{sequence:02d}.csv"
         sequence += 1
-    with csv_path.open("x", encoding="utf-8-sig", newline="") as csv_file:
+    temporary = csv_path.with_suffix(".part")
+    with temporary.open("w", encoding="utf-8-sig", newline="") as csv_file:
         writer = csv.writer(csv_file)
         writer.writerow(CSV_COLUMNS)
         writer.writerows(rows)
-    return csv_path
+    return temporary.replace(csv_path)
 
 
 def create_table(connection: sqlite3.Connection, table_name: str) -> None:
@@ -328,6 +331,13 @@ def run_collection(
     poll_interval_seconds = max(0.1, float(config["modbus"].get("poll_interval_seconds", 5)))
     retry_interval_seconds = 60.0
 
+    transfer = config.get("delivery", {})
+    queue = csv_directory / ".delivery"
+    if transfer.get("enabled"):
+        transfer = delivery.validate(transfer)
+        if not once:
+            Thread(target=delivery.worker, args=(queue, transfer), daemon=True).start()
+
     while True:
         collection_started_at = time.monotonic()
         try:
@@ -341,13 +351,17 @@ def run_collection(
             )
             time.sleep(retry_interval_seconds)
             continue
-        csv_path = write_rows_to_new_csv(csv_directory, rows, csv_filename_prefix)
         inserted_count, updated_count = import_rows_to_database(
             database_path,
             table_name,
             rows,
             retention_days,
         )
+        enqueue = transfer.get("enabled") and rows
+        destination = queue / "inbox" if enqueue else csv_directory
+        csv_path = write_rows_to_new_csv(destination, rows, csv_filename_prefix)
+        if enqueue and once:
+            delivery.process_queue(queue, transfer, pack=True)
         print_snapshot_summary(
             rows,
             inserted_count,
