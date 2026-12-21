@@ -17,8 +17,8 @@ class DeliveryTests(unittest.TestCase):
         ) as clock:
             clock.monotonic.side_effect = [0, 0, 4, 64, 70, 120, 120, 125]
             clock.sleep.side_effect = [None, None, StopIteration]
-            with self.assertRaises(StopIteration):
-                delivery.worker(Path("queue"), {"zip_interval_minutes": 2})
+            with tempfile.TemporaryDirectory() as directory, self.assertRaises(StopIteration):
+                delivery.worker(Path(directory), {"zip_interval_minutes": 2})
             self.assertEqual([call.args[2] for call in process.call_args_list], [False, False, True])
             self.assertEqual([call.args[0] for call in clock.sleep.call_args_list], [60, 50, 60])
 
@@ -71,6 +71,11 @@ class DeliveryTests(unittest.TestCase):
                 self.assertEqual((root / "sent" / encrypted.name).read_bytes(), original)
                 target = settings["primary"] + "/" + encrypted.name
                 self.assertEqual(attempts, [target, target])
+                events = delivery.status(root)["events"]
+                self.assertEqual([e["stage"] for e in events if e["state"] == "ok"],
+                                 ["ZIP", "GPG", "SCP", "ARCHIVE"])
+                self.assertTrue(any(e["message"].startswith("scp -B") for e in events))
+                self.assertTrue(any(e["message"].startswith("gpg --batch") for e in events))
                 self.assertFalse(any((root / "pending").iterdir()))
                 archive = next((root / "archive").glob("*/*.zip"))
                 self.assertEqual(archive.stem, encrypted.stem)

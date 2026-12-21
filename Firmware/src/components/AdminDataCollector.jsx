@@ -37,6 +37,47 @@ function ProcessStatus({ title, process }) {
   );
 }
 
+function DeliveryLog({ delivery = {}, enabled, running }) {
+  const events = delivery.events ?? [];
+  const colors = { error: "#fca5a5", ok: "#86efac", running: "#93c5fd" };
+  let label = "Waiting for CSV batch";
+  if (!enabled) label = "Disabled";
+  else if (!running) label = "Paused";
+  else if (delivery.state === "error") label = "Retry pending";
+  else if (delivery.state === "running") label = delivery.stage;
+  else if (delivery.stage === "ARCHIVE") label = "Archived";
+
+  return (
+    <Box sx={{ p: 2.5, border: "1px solid #364153", borderRadius: 2, bgcolor: "#182231", minWidth: 0 }}>
+      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
+        <Typography sx={{ color: "#e2e8f0", fontWeight: 600 }}>File delivery log</Typography>
+        <Chip size="small" label={label} sx={{ color: enabled && running ? colors[delivery.state] ?? "#cbd5e1" : "#cbd5e1", bgcolor: "#334155" }} />
+      </Box>
+      <Typography sx={{ color: "#94a3b8", fontSize: 13, my: 1.5 }}>
+        Waiting for ZIP: {delivery.snapshots ?? 0} CSV · Pending batches: {delivery.batches ?? 0}
+      </Typography>
+      <Box
+        aria-label="File delivery log"
+        role="region"
+        tabIndex={0}
+        sx={{ p: 1.5, minHeight: 82, maxHeight: 250, overflow: "auto", overflowWrap: "anywhere",
+          borderRadius: 1.5, bgcolor: "#0b1220", border: "1px solid #334155",
+          color: "#cbd5e1", fontFamily: "monospace", fontSize: 12, lineHeight: 1.6 }}
+      >
+        {!events.length && (enabled ? "No delivery events yet." : "Encrypted delivery is disabled.")}
+        {events.slice().reverse().map((event) => (
+          <Box key={event.time + event.message}>
+            <Box component="span" sx={{ color: "#94a3b8" }}>{formatTimestamp(event.time)} </Box>
+            <Box component="span" sx={{ color: colors[event.state] ?? "#cbd5e1" }}>
+              [{event.stage ?? "INFO"}] {event.message}
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
 export default function AdminDataCollector({ requestJson, fieldSx }) {
   const [status, setStatus] = useState(emptyStatus);
   const [busy, setBusy] = useState("");
@@ -220,17 +261,6 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                       ))}
                     </Box>
                 </Box>
-                {status.settings?.delivery?.enabled && status.delivery_status && (
-                  <Typography sx={{ color: "#cbd5e1", fontSize: 13, mt: 1 }}>
-                    Waiting for ZIP: {status.delivery_status.snapshots} CSV · Pending batches: {status.delivery_status.batches}
-                    {!collector.running && " · Delivery paused"}
-                  </Typography>
-                )}
-                {status.delivery_status?.message && (
-                  <Typography sx={{ color: "#cbd5e1", fontSize: 13, mt: 1 }}>
-                    {formatTimestamp(status.delivery_status.time)} · {status.delivery_status.message}
-                  </Typography>
-                )}
               </Box>
             )}
           </Box>
@@ -265,6 +295,12 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
       </Box>
 
       <ProcessStatus title="Modbus CSV/SQLite collector" process={collector} />
+
+      <DeliveryLog
+        delivery={status.delivery_status}
+        enabled={status.settings?.delivery?.enabled}
+        running={collector.running}
+      />
 
       <Box sx={{ p: 2.5, border: "1px solid #364153", borderRadius: 2, bgcolor: "#182231" }}>
         <Typography sx={{ color: "#e2e8f0", fontWeight: 600 }}>Daily fuel consumption</Typography>

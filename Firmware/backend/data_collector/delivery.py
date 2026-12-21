@@ -2,6 +2,7 @@
 import filecmp
 import json
 import os
+import shlex
 import shutil
 import tempfile
 import re
@@ -84,21 +85,37 @@ def archive_encrypted(source, directory):
     return target
 
 
-def report(root, message):
-    temporary = root / "status.tmp"
-    temporary.write_text(json.dumps({
-        "message": message, "time": datetime.now(timezone.utc).isoformat()
-    }), encoding="utf-8")
-    temporary.replace(root / "status.json")
+def read_log(root):
+    try:
+        data = json.loads((root / "status.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(data, dict):
+        return []
+    if isinstance(data.get("events"), list):
+        return data["events"][-100:]
+    return [data] if data.get("message") else []
+
+
+def report(root, stage, message, state="running"):
+    entry = {"stage": stage, "state": state, "message": message,
+             "time": datetime.now(timezone.utc).isoformat()}
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        events = read_log(root)[-99:] + [entry]
+        temporary = root / "status.tmp"
+        temporary.write_text(json.dumps({**entry, "events": events}), encoding="utf-8")
+        temporary.replace(root / "status.json")
+    except OSError:
+        # Log failures must not interrupt delivery or trigger a duplicate upload.
+        print("Unable to update delivery log.", flush=True)
 
 
 def status(root):
-    try:
-        last = json.loads((root / "status.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        last = {}
+    events = read_log(root)
     return {
-        **last,
+        **(events[-1] if events else {}),
+        "events": events,
         "snapshots": sum(1 for _ in (root / "inbox").glob("*.csv")),
         "batches": sum(1 for _ in (root / "pending").glob("*")),
     }
@@ -107,7 +124,10 @@ def status(root):
 def execute(command, stage):
     try:
         subprocess.run(command, check=True, timeout=120, stdin=subprocess.DEVNULL,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace")
+    except subprocess.CalledProcessError as exc:
+        detail = " ".join((exc.stderr or "").split())[-400:]
+        raise RuntimeError(f"{stage} failed (exit {exc.returncode}): {detail}") from exc
     except (OSError, subprocess.SubprocessError) as exc:
         raise RuntimeError(f"{stage} failed ({exc.__class__.__name__})") from exc
 
@@ -119,40 +139,52 @@ def encrypted_path(batch):
 
 
 def prepare(batch: Path, settings):
+    root = batch.parent.parent
     archive = batch / (batch.name + ".zip")
     encrypted = encrypted_path(batch)
     if not archive.exists():
+        snapshots = sorted(batch.glob("*.csv"))
+        report(root, "ZIP", f"Compressing {len(snapshots)} CSV → {archive.name}")
         temporary = batch / "archive.tmp"
         with ZipFile(temporary, "w", ZIP_DEFLATED) as package:
-            for snapshot in sorted(batch.glob("*.csv")):
+            for snapshot in snapshots:
                 package.write(snapshot, snapshot.name)
         temporary.replace(archive)
+        report(root, "ZIP", f"Created {archive.name}", "ok")
     for snapshot in batch.glob("*.csv"):
         snapshot.unlink()
     if not encrypted.exists():
         temporary = batch / "encrypted.tmp"
-        execute(["gpg", "--batch", "--yes", "--pinentry-mode", "error",
+        command = ["gpg", "--batch", "--yes", "--pinentry-mode", "error",
                  "--trust-model", "always", "--sign", "--encrypt", "--armor",
                  "--recipient", settings["recipient"], "--output", str(temporary),
-                 str(archive)], "GPG signing/encryption")
+                 str(archive)]
+        report(root, "GPG", shlex.join(command))
+        execute(command, "GPG signing/encryption")
         temporary.replace(encrypted)
+        report(root, "GPG", f"Signed and encrypted {encrypted.name}", "ok")
 
 
 def deliver(batch: Path, settings):
+    root = batch.parent.parent
     encrypted = encrypted_path(batch)
     # Reuse the acknowledgement from batches sent by the two-server collector.
     marker = batch / "primary"
     if not marker.exists():
         target = settings["primary"].rstrip("/") + "/" + encrypted.name
-        execute(["scp", "-B", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
-                 "-P", str(settings["primary_port"]), str(encrypted), target], "SCP")
+        command = ["scp", "-B", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
+                 "-P", str(settings["primary_port"]), str(encrypted), target]
+        report(root, "SCP", shlex.join(command))
+        execute(command, "SCP")
         marker.touch()
+        report(root, "SCP", f"Sent {encrypted.name}", "ok")
+    report(root, "ARCHIVE", f"Saving {encrypted.name} to {settings['archive_directory']}")
     archived = archive_encrypted(encrypted, Path(settings["archive_directory"]))
     completed = batch.parent.parent / "archive" / batch.name
     completed.parent.mkdir(exist_ok=True)
     batch.rename(completed)
     (completed / encrypted.name).unlink()
-    report(batch.parent.parent, f"SCP transfer complete. Archived {archived}.")
+    report(root, "ARCHIVE", f"Saved {archived}", "ok")
 
 
 def process_queue(root, settings, pack):
@@ -184,6 +216,7 @@ def process_queue(root, settings, pack):
 def worker(root, settings):
     interval = settings["zip_interval_minutes"] * 60
     next_pack = time.monotonic() + interval
+    report(root, "QUEUE", f"Started. ZIP interval: {settings['zip_interval_minutes']} min.", "waiting")
     while True:
         try:
             pack = time.monotonic() >= next_pack
@@ -192,9 +225,6 @@ def worker(root, settings):
             process_queue(root, settings, pack)
         except Exception as exc:
             message = f"{exc}. Retrying in 60 seconds."
-            print(f"Delivery: {message}", flush=True)
-            try:
-                report(root, message)
-            except OSError:
-                pass
+            report(root, "ERROR", message, "error")
+            print("Delivery failed. See the Admin delivery log.", flush=True)
         time.sleep(max(0, min(60, next_pack - time.monotonic())))
