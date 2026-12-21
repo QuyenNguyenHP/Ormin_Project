@@ -165,7 +165,7 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
               value={settings.csv_directory}
               onChange={updateSetting}
               disabled={collector.running || Boolean(busy)}
-              helperText="Relative paths are resolved from backend; absolute paths are also supported."
+              helperText="Relative paths use the backend configuration base directory."
             />
             {settings.delivery && (
               <Box sx={{ mt: 2, borderTop: "1px solid #364153", pt: 1 }}>
@@ -180,14 +180,15 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                   />}
                   label="Sign, encrypt and send new CSV snapshots"
                 />
-                {settings.delivery.enabled && (
-                  <>
+                <Box>
                     <Typography sx={{ color: "#94a3b8", fontSize: 13, mb: 2 }}>
                       Each ZIP is signed and encrypted with GPG.
                       SCP sends to the primary server first, then the secondary. Failed transfers retry every minute.
                     </Typography>
                     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(280px, 1fr) 180px" }, gap: 2 }}>
                       {[
+                        ["queue_directory", "Local queue directory"],
+                        ["archive_directory", "Sent ASC archive directory"],
                         ["recipient", "GPG recipient email or fingerprint"],
                         ["prefix", "ZIP filename prefix"],
                         ["primary", "Primary SCP (user@host:/directory)"],
@@ -197,7 +198,11 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                       ].map(([key, label]) => (
                         <TextField
                           key={key}
-                          sx={fieldSx}
+                          sx={key.endsWith("_directory") ? { ...fieldSx, gridColumn: "1 / -1" } : fieldSx}
+                          helperText={{
+                            queue_directory: "Relative to CSV storage or absolute. ZIP and ASC processing uses .delivery inside this folder.",
+                            archive_directory: "Absolute path. The encrypted file is saved here after both servers receive it.",
+                          }[key]}
                           required
                           label={label}
                           value={settings.delivery[key]}
@@ -208,8 +213,7 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                         />
                       ))}
                     </Box>
-                  </>
-                )}
+                </Box>
                 {status.settings?.delivery?.enabled && status.delivery_status && (
                   <Typography sx={{ color: "#cbd5e1", fontSize: 13, mt: 1 }}>
                     Waiting for ZIP: {status.delivery_status.snapshots} CSV · Pending batches: {status.delivery_status.batches}

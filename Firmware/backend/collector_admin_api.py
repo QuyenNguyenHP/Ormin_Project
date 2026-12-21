@@ -203,7 +203,8 @@ def initialize_collector_auto_start() -> bool:
 
 
 def queue_root(settings):
-    return config_store.base_dir(COLLECTOR_CONFIG) / settings["csv_directory"] / ".delivery"
+    csv_directory = config_store.base_dir(COLLECTOR_CONFIG) / settings["csv_directory"]
+    return delivery.queue_root(csv_directory, settings["delivery"])
 
 
 def combined_status() -> dict[str, Any]:
@@ -247,7 +248,7 @@ def update_collector_settings() -> Any:
         if any((root / "pending").glob("*")) or any((root / "inbox").glob("*.csv")):
             new = settings.get("delivery", current["delivery"])
             if settings["csv_directory"] != current["csv_directory"] or any(
-                new[key] != current["delivery"][key] for key in ("recipient", "primary", "secondary")
+                new[key] != current["delivery"][key] for key in ("queue_directory", "recipient", "primary", "secondary")
             ):
                 raise ValueError("Finish pending deliveries before changing directory, recipient or servers.")
         save_collector_settings(settings)

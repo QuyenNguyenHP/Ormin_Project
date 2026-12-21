@@ -140,12 +140,17 @@ needs GnuPG, the recipient public key, a default signing key usable without a pr
 OpenSSH scp, verified known_hosts entries and SSH key access to both existing directories.
 Keep private keys in the service account keyring.
 
-Only new snapshots enter `.delivery/inbox` under the configured CSV directory.
+Only new snapshots enter `.delivery/inbox` under the queue directory (defaults to the CSV directory).
 Admin accepts independent whole-number intervals for Modbus collection
 (1–86400 seconds, default 30) and CSV compression (1–1440 minutes, default 3).
 Pending transfers retry every 60 seconds while running. After the primary succeeds, retries resume at the secondary.
 Receivers should accept repeated filenames if interrupted before local acknowledgement.
-Both servers receive signed, armored `.zip.asc` files. After both succeed,
+Both servers receive signed, armored `.zip.asc` files. After both succeed, the
+collector saves the exact encrypted file to the Admin ASC archive directory
+(default `~/archive` for the service user). A failed archive write retries locally.
+The queue directory accepts absolute paths or paths relative to CSV storage.
+The ASC archive requires an absolute path on a filesystem supporting hard links.
+The queue’s
 `.delivery/archive` retains unencrypted ZIPs locally. Restrict access and manage
 disk space separately from SQLite retention. Stopping the collector pauses delivery.
 

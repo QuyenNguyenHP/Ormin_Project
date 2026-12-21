@@ -37,7 +37,8 @@ class DeliveryTests(unittest.TestCase):
             (inbox / "sample.csv").write_text("test")
             (inbox / "unfinished.part").write_text("partial")
             recipient = "test@example.invalid"
-            settings = dict(delivery.DEFAULTS, enabled=True, recipient=recipient)
+            settings = dict(delivery.DEFAULTS, enabled=True, recipient=recipient,
+                            archive_directory=str(root / "sent"))
             execute = delivery.execute
             attempts = []
 
@@ -59,7 +60,14 @@ class DeliveryTests(unittest.TestCase):
                 result = subprocess.run(["gpg", "--batch", "--status-fd", "2", "--decrypt", encrypted],
                                         check=True, capture_output=True)
                 self.assertIn(b"[GNUPG:] VALIDSIG", result.stderr)
+                original = encrypted.read_bytes()
+                self.assertFalse((root / "sent").exists())
+                with patch.object(delivery, "archive_encrypted", side_effect=OSError("disk full")):
+                    with self.assertRaisesRegex(OSError, "disk full"):
+                        delivery.process_queue(root, settings, False)
+                self.assertTrue(encrypted.exists())
                 delivery.process_queue(root, settings, False)
+                self.assertEqual((root / "sent" / encrypted.name).read_bytes(), original)
                 self.assertEqual(attempts, ["SCP primary", "SCP secondary", "SCP secondary"])
                 self.assertFalse(any((root / "pending").iterdir()))
                 archive = next((root / "archive").glob("*/*.zip"))

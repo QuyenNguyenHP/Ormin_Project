@@ -1,5 +1,9 @@
 """Durable, ordered delivery of completed history snapshots."""
+import filecmp
 import json
+import os
+import shutil
+import tempfile
 import re
 import subprocess
 import time
@@ -11,7 +15,9 @@ DEFAULTS = {
     "enabled": False,
     "zip_interval_minutes": 3,
     "prefix": "EAD_NK",
-    "recipient": "romel@daikai.com",
+    "recipient": "B72D87847AEEDD0CE21DD9D269823AEA74CFB430",
+    "queue_directory": ".",
+    "archive_directory": str(Path.home() / "archive"),
     "primary": "opc@129.150.37.135:/input/H429",
     "primary_port": 22,
     "secondary": "ubuntu@56.10.100.112:/opt/drums_preprocessor/incoming/jemla/shanaya",
@@ -33,6 +39,13 @@ def validate(settings):
     result["zip_interval_minutes"] = validate_interval(
         result["zip_interval_minutes"], "ZIP interval (minutes)", 1440
     )
+    for key in ("queue_directory", "archive_directory"):
+        value = result[key]
+        if not isinstance(value, str) or not value.strip() or len(value) > 2048 or "\x00" in value:
+            raise ValueError(f"Invalid {key}.")
+        result[key] = value.strip()
+    if not Path(result["archive_directory"]).is_absolute():
+        raise ValueError("Use an absolute path for the ASC archive.")
     patterns = {
         "prefix": r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}",
         "recipient": r"(?:[A-Fa-f0-9]{40}|[\w.+-]+@[\w.-]+)",
@@ -48,6 +61,27 @@ def validate(settings):
             raise ValueError("SCP ports must be between 1 and 65535.")
         result[key] = int(result[key])
     return result
+
+
+def queue_root(csv_directory, settings):
+    return csv_directory / settings.get("queue_directory", ".") / ".delivery"
+
+
+def archive_encrypted(source, directory):
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    target = directory / source.name
+    if target.exists():
+        if filecmp.cmp(source, target, shallow=False):
+            return target
+        raise FileExistsError(f"Different archived file already exists: {target}")
+    # Publish only a complete copy, even on a separate archive filesystem.
+    with tempfile.NamedTemporaryFile(dir=directory) as temporary:
+        with source.open("rb") as stream:
+            shutil.copyfileobj(stream, temporary)
+        temporary.flush()
+        os.fsync(temporary.fileno())
+        os.link(temporary.name, target)
+    return target
 
 
 def report(root, message):
@@ -108,11 +142,12 @@ def deliver(batch: Path, settings):
                  "-P", str(settings[destination + "_port"]), str(encrypted),
                  settings[destination].rstrip("/") + "/" + encrypted.name], f"SCP {destination}")
         marker.touch()
+    archived = archive_encrypted(encrypted, Path(settings["archive_directory"]))
     completed = batch.parent.parent / "archive" / batch.name
     completed.parent.mkdir(exist_ok=True)
     batch.rename(completed)
     (completed / encrypted.name).unlink()
-    report(batch.parent.parent, f"Delivered {encrypted.name} to both servers.")
+    report(batch.parent.parent, f"Delivered to both servers. Archived {archived}.")
 
 
 def process_queue(root, settings, pack):

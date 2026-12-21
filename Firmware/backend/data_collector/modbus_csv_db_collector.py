@@ -332,7 +332,7 @@ def run_collection(
     retry_interval_seconds = 60.0
 
     transfer = config.get("delivery", {})
-    queue = csv_directory / ".delivery"
+    queue = delivery.queue_root(csv_directory, transfer)
     if transfer.get("enabled"):
         transfer = delivery.validate(transfer)
         if not once:
