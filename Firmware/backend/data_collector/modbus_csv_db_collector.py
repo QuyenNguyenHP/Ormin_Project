@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, NamedTuple
 
+from pymodbus.exceptions import ModbusException
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from data_collector import delivery  # noqa: E402
@@ -340,7 +342,7 @@ def run_collection(
         collection_started_at = time.monotonic()
         try:
             rows = read_snapshot(config["modbus"], points)
-        except (ConnectionError, TimeoutError, OSError, RuntimeError) as exc:
+        except (ModbusException, OSError, RuntimeError) as exc:
             if once:
                 raise
             print(

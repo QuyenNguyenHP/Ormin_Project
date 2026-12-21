@@ -215,7 +215,13 @@ def process_queue(root, settings, pack):
 
 def worker(root, settings):
     interval = settings["zip_interval_minutes"] * 60
-    next_pack = time.monotonic() + interval
+    # Resume the current batch interval after a collector restart.
+    try:
+        oldest = min((p.stat().st_mtime for p in (root / "inbox").glob("*.csv")), default=None)
+    except OSError:
+        oldest = None
+    age = max(0, time.time() - oldest) if oldest is not None else 0
+    next_pack = time.monotonic() + max(0, interval - age)
     report(root, "QUEUE", f"Started. ZIP interval: {settings['zip_interval_minutes']} min.", "waiting")
     while True:
         try:

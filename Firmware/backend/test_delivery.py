@@ -22,6 +22,20 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual([call.args[2] for call in process.call_args_list], [False, False, True])
             self.assertEqual([call.args[0] for call in clock.sleep.call_args_list], [60, 50, 60])
 
+    def test_overdue_csv_packs_immediately_on_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "inbox").mkdir()
+            snapshot = root / "inbox" / "sample.csv"
+            snapshot.touch()
+            os.utime(snapshot, (1, 1))
+            settings = {"zip_interval_minutes": 3}
+            with patch.object(delivery, "process_queue") as process, patch.object(
+                delivery.time, "sleep", side_effect=StopIteration
+            ), self.assertRaises(StopIteration):
+                delivery.worker(root, settings)
+            process.assert_called_once_with(root, settings, True)
+
     def test_reject_unsafe_destinations_and_ports(self):
         for changes in ({"primary": "-oProxyCommand=x"}, {"primary_port": 65536},
                         {"recipient": ""}):

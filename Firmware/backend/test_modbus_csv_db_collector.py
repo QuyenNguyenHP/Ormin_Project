@@ -8,6 +8,8 @@ from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from pymodbus.exceptions import ModbusIOException
+
 import config_store
 from data_collector.modbus_csv_db_collector import (
     import_rows_to_database, parse_points, collection_config, HistoryRow, CSV_COLUMNS,
@@ -16,6 +18,23 @@ from data_collector.modbus_csv_db_collector import (
 
 
 class EngineStatusCollectorTests(unittest.TestCase):
+    def test_modbus_timeout_retries_and_recovers(self):
+        module = "data_collector.modbus_csv_db_collector"
+        config = Path(__file__).resolve().parent / "config"
+        rows = [HistoryRow(1, 40001, "Power", "2026-12-21 06:30:00", 1.0, "kW")]
+        with patch(module + ".read_snapshot", side_effect=[ModbusIOException("timeout"), rows]) as read, \
+             patch(module + ".time.sleep", side_effect=[None, StopIteration]) as sleep, \
+             patch(module + ".import_rows_to_database", return_value=(1, 0)) as save, \
+             patch(module + ".write_rows_to_new_csv") as csv_write, \
+             patch(module + ".print_snapshot_summary"):
+            with self.assertRaises(StopIteration):
+                run_collection(config, once=False)
+        self.assertEqual(sleep.call_args_list[0].args, (60.0,))
+        self.assertEqual(read.call_count, 2)
+        save.assert_called_once()
+        csv_write.assert_called_once()
+        self.assertEqual(csv_write.call_args.args[1], rows)
+
     def test_all_backend_signals_reach_csv_and_database(self):
         base = Path(__file__).resolve().parent
         backend = config_store.load(base / "config")
