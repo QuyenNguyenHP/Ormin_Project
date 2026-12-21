@@ -38,6 +38,49 @@ cd backend && ../.venv/Scripts/python -m unittest discover -p "test_*.py"
 
 Deployment on the Raspberry Pi: [docs/DEPLOY_RASPBERRY_PI.md](docs/DEPLOY_RASPBERRY_PI.md).
 
+## Cooling the Waveshare IPCBOX-CM5-A
+
+The aluminum enclosure is part of the CM5 cooling path. With the box shut down and
+disconnected from power, check that the supplied pink thermal pads are in the
+positions shown in step 4 and make contact with the metal base when the carrier is
+seated in step 5. [Waveshare assembly guide](https://docs.waveshare.com/IPCBOX-CM5-A/Assembly-Guide)
+
+### Check whether an internal fan fits
+
+The assembly guide shows how to fit the thermal pads and assemble the enclosure.
+It gives no internal fan mounting location, bracket, or supported fan size.
+Waveshare separately lists a **5 V, 4-pin JST-SH PWM** fan header and documents
+its speed control. A compatible connector establishes electrical compatibility
+only after the pinout and fan requirements have been checked. [Waveshare assembly guide](https://docs.waveshare.com/IPCBOX-CM5-A/Assembly-Guide) · [Hardware specifications](https://www.waveshare.com/product/raspberry-pi/boards-kits/cm5/ipcbox-cm5-a.htm) · [Fan control guide](https://docs.waveshare.com/IPCBOX-CM5-A-Tutorials-FAN)
+
+Before buying an internal fan, shut down and disconnect power, then confirm the
+available space with the lid fitted and find a secure mounting point or suitable
+bracket. Check clearance from the PCB, cables, and blades. Use the external
+option below if you cannot confirm the fit. If a suitable mount and fan are
+available, connect the fan before powering up so the board can detect it.
+
+### Install a fan outside the box
+
+1. Keep the enclosure assembled. Secure a guarded fan to a nearby bracket or
+   panel so it blows across the enclosure fins or vent openings. Leave room
+   for air to exit and keep the fan and cable clear of the connectors.
+2. Power the fan from a supply rated for that fan, for example a separate
+   5 V USB supply for a 5 V USB fan. The external fan can run independently
+   of the CM5 fan header.
+
+After installing either fan, run the HMI with the lid closed and compare CPU
+temperature under the same workload for 15–20 minutes. For an internal fan,
+also read `fan1_input` when the sensor is available. A fan in automatic mode
+may stop while the CPU is cool. [Raspberry Pi monitoring commands](https://www.raspberrypi.com/documentation/computers/os.html#vcgencmd) · [Waveshare fan speed check](https://docs.waveshare.com/IPCBOX-CM5-A-Tutorials-FAN#view-current-speed)
+
+```bash
+vcgencmd measure_temp
+vcgencmd get_throttled
+for sensor in /sys/class/hwmon/hwmon*/fan1_input; do
+  if [ -r "$sensor" ]; then cat "$sensor"; fi
+done
+```
+
 ## Project layout
 
 ```text
