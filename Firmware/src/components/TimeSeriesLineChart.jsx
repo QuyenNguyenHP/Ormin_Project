@@ -121,21 +121,26 @@ const buildChartOption = ({
     color: normalizedSeries.map((item) => item.color),
     dataset: [{ id: "raw", source }],
     legend: {
+      type: "scroll",
       left: "center",
-      top: 8,
+      width: "95%",
+      itemWidth: 18,
+      pageTextStyle: { color: "#cbd5e1" },
+      top: 0,
       data: normalizedSeries.map((item) => item.name),
       textStyle: {
         color: "#cbd5e1",
       },
     },
     grid: {
-      top: 42,
+      top: 56,
       right: resolvedYAxes.length > 1 ? 64 : 28,
       bottom: 28,
       left: resolvedYAxes.length > 1 ? 64 : 58,
     },
     tooltip: {
       trigger: "axis",
+      confine: true,
       backgroundColor: "#0f172a",
       borderColor: "#334155",
       textStyle: {
@@ -282,7 +287,6 @@ const TimeSeriesLineChart = ({
   series,
   rangeStartMs,
   rangeEndMs,
-  chartHeight = 420,
   title = "",
   emptyMessage = "No data returned for the selected window.",
   yAxisName = "",
@@ -368,7 +372,7 @@ const TimeSeriesLineChart = ({
     <>
       <style>{timeSeriesLineChartPopInKeyframes}</style>
       <div
-        className="w-full box-border rounded-[12px] bg-[#11182766] border border-[#334155] p-1 pb-0"
+        className="relative h-full flex flex-col w-full box-border rounded-[12px] bg-[#11182766] border border-[#334155] p-1 pb-0"
         style={{
           animation: "timeSeriesLineChartPopIn 900ms ease-out",
           transformOrigin: "center",
@@ -376,12 +380,12 @@ const TimeSeriesLineChart = ({
         }}
       >
         {title && (
-          <div className="mb-3 flex flex-col gap-1 px-2 pt-2">
+          <div className="mb-3 flex flex-col gap-1 pl-2 pr-14 pt-2">
             <h3 className="m-0 text-[18px] font-roboto text-[#f8fafc]">{title}</h3>
           </div>
         )}
-        <div className="relative w-full">
-          <div ref={chartRef} className="w-full" style={{ height: `${chartHeight}px` }} />
+        <div className="flex flex-1 min-h-0 w-full gap-2">
+          <div ref={chartRef} className="min-w-0 flex-1 h-full" />
           {seriesAverages.length ? (
             <button
               type="button"
@@ -434,7 +438,7 @@ const TimeSeriesLineChart = ({
             </button>
           ) : null}
           {seriesAverages.length && isAverageVisible ? (
-            <div className="pointer-events-none absolute right-3 top-1 rounded-[10px] border border-[#334155] bg-[#0b1220cc] px-3 py-2 text-left shadow-[0_10px_30px_rgba(2,6,23,0.3)] backdrop-blur-sm">
+            <div className="self-start shrink-0 rounded-[10px] border border-[#334155] bg-[#0b1220cc] px-3 py-2 text-left shadow-[0_10px_30px_rgba(2,6,23,0.3)] backdrop-blur-sm">
               <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748b]">
                 Average
               </p>
@@ -449,7 +453,7 @@ const TimeSeriesLineChart = ({
                       style={{ backgroundColor: seriesItem.color ?? "#38bdf8" }}
                     />
                     <span className="font-medium text-[#cbd5e1]">{seriesItem.name}:</span>
-                    <span className="font-semibold text-[#f8fafc]">
+                    <span className="ml-auto font-semibold tabular-nums text-[#f8fafc]">
                       {formatAverageValue(
                         seriesItem.average,
                         seriesItem.precision,
@@ -474,7 +478,6 @@ TimeSeriesLineChart.propTypes = {
       timestampMs: PropTypes.number,
     })
   ).isRequired,
-  chartHeight: PropTypes.number,
   emptyMessage: PropTypes.string,
   rangeEndMs: PropTypes.number,
   rangeStartMs: PropTypes.number,

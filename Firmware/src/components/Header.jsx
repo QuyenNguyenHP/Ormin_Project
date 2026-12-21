@@ -67,10 +67,11 @@ const Header = ({ className = "", modbusConnected = null }) => {
         className="flex items-center gap-4 bg-transparent border-0 p-0 text-left text-inherit cursor-pointer"
       >
         <img
-          className="h-[66px] w-[66px] [filter:drop-shadow(0px_4px_6px_#0000001a)_drop-shadow(0px_2px_4px_#0000001a)] rounded-[10px] object-cover shrink-0"
-          loading="lazy"
-          alt=""
-          src="/DRUMS_logo.png"
+          className="h-[66px] w-auto [filter:drop-shadow(0px_4px_6px_#0000001a)_drop-shadow(0px_2px_4px_#0000001a)] object-contain shrink-0"
+          width="1863"
+          height="463"
+          alt="DRUMS"
+          src="/DRUMS_LOGO.png"
         />
         <Box className="flex flex-col items-start shrink-0">
           <Typography

@@ -8,7 +8,8 @@ import Footer from "./Footer";
  * Shared frame of every HMI screen: header, sidebar, page content, footer.
  *
  * layout="fixed"  1080 px tall kiosk screen (live data pages)
- * layout="fluid"  grows with the content (history/trend pages)
+ * layout="fluid"  grows with the content
+ * layout="history"  charts share the space between the header and footer
  */
 const LAYOUTS = {
   fixed: {
@@ -18,6 +19,11 @@ const LAYOUTS = {
   fluid: {
     outer: "min-h-screen relative bg-[#101828] w-full overflow-hidden shrink-0 flex flex-col items-start leading-[normal] tracking-[normal] mq925:h-auto",
     main: "self-stretch flex-1 overflow-hidden flex items-start [row-gap:20px] max-w-full mq1825:flex-wrap",
+  },
+  history: {
+    outer: "h-dvh bg-[#101828] w-full flex flex-col leading-[normal] tracking-[normal]",
+    main: "flex flex-1 min-h-0 !pb-2.5",
+    sidebar: "!h-auto !mb-4 [&_.navigation-link]:!min-h-0",
   },
   admin: {
     outer: "min-h-screen bg-[#101828] w-full flex flex-col items-start",
@@ -38,7 +44,7 @@ const PageLayout = ({
     <Box className={classes.outer}>
       <Header modbusConnected={modbusConnected} />
       <main className={classes.main}>
-        <NavigationSidebar />
+        <NavigationSidebar className={classes.sidebar} />
         {children}
       </main>
       {showFooterStatus ? (

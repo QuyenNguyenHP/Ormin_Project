@@ -108,13 +108,13 @@ const Consumption = () => {
           </Box>
         </Box>
       )}
-      <Box className="w-full flex flex-col gap-6">
+      <Box className="w-full h-full flex flex-col gap-4">
         {error && (
           <Box role="alert" className="rounded-[10px] border border-[#ef4444] bg-[#7f1d1d] !p-3 text-[14px] text-[#fee2e2]">
             {error}
           </Box>
         )}
-        <Box className="w-full box-border rounded-[14px] border border-[#334155] bg-[#111827] !px-3 !py-3">
+        <Box className="w-full shrink-0 box-border rounded-[14px] border border-[#334155] bg-[#111827] !px-3 !py-3">
           <Box className="flex flex-wrap items-center justify-between gap-3">
             <Box className="flex flex-wrap items-center gap-3">
               <Box className="flex items-center gap-2 rounded-[12px] border border-[#334155] bg-[#0b1220] !px-3 !py-2">
@@ -142,13 +142,12 @@ const Consumption = () => {
             </Box>
           </Box>
         </Box>
-        <Box className={`grid grid-cols-1 ${chartCount === 4 ? "xl:grid-cols-2" : ""} gap-4 w-full`}>
+        <Box className={`grid flex-1 min-h-0 ${chartCount === 4 ? "grid-cols-2 grid-rows-2" : "grid-cols-1 grid-rows-1"} gap-3 w-full`}>
           {visibleEngines.map((engine) => (
-            <Box key={engine} className="rounded-[12px] border border-[#334155] bg-[#0f172a] !p-4">
+            <Box key={engine} className="min-h-0 min-w-0 rounded-[12px] border border-[#334155] bg-[#0f172a] !p-3">
               <FuelConsumptionBarChart
                 records={recordsByEngine[engine]}
                 engineNumber={engine}
-                height={chartCount === 1 ? 520 : 300}
               />
             </Box>
           ))}

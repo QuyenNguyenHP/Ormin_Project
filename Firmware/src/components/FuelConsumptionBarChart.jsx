@@ -27,6 +27,7 @@ const buildOption = (records, selected) => {
     },
     tooltip: {
       trigger: "axis",
+      confine: true,
       axisPointer: { type: "shadow" },
       backgroundColor: "#0f172a",
       borderColor: "#334155",
@@ -62,7 +63,7 @@ const buildOption = (records, selected) => {
   };
 };
 
-const FuelConsumptionBarChart = ({ records, engineNumber, height = 280 }) => {
+const FuelConsumptionBarChart = ({ records, engineNumber }) => {
   const chartRef = useRef(null);
   const instanceRef = useRef(null);
   const selectedRef = useRef({ "D.O": true, "H.O": true });
@@ -93,14 +94,14 @@ const FuelConsumptionBarChart = ({ records, engineNumber, height = 280 }) => {
   }, [option]);
 
   return (
-    <section aria-label={`Engine ${engineNumber} daily fuel consumption`}>
+    <section className="flex flex-col h-full" aria-label={`Engine ${engineNumber} daily fuel consumption`}>
       <h3 className="mt-0 mb-2 text-[15px] font-semibold text-[#f8fafc]">
         Engine {engineNumber} Fuel Consumption by Day
       </h3>
       {records.length ? (
-        <div ref={chartRef} role="img" aria-label={`D.O and H.O consumption in litres by UTC day for Engine ${engineNumber}; click the legend to show or hide a fuel type`} style={{ width: "100%", height }} />
+        <div ref={chartRef} role="img" aria-label={`D.O and H.O consumption in litres by UTC day for Engine ${engineNumber}; click the legend to show or hide a fuel type`} className="w-full flex-1 min-h-0" />
       ) : (
-        <div className="flex items-center justify-center text-[13px] text-[#94a3b8]" style={{ height }}>
+        <div className="flex flex-1 items-center justify-center text-[13px] text-[#94a3b8]">
           No daily fuel consumption data for this range.
         </div>
       )}
@@ -115,7 +116,6 @@ FuelConsumptionBarChart.propTypes = {
     consumption: PropTypes.number.isRequired,
   })).isRequired,
   engineNumber: PropTypes.number.isRequired,
-  height: PropTypes.number,
 };
 
 export default FuelConsumptionBarChart;

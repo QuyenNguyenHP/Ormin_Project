@@ -226,10 +226,10 @@ const TrendPage = ({ fetchHistory, series: seriesConfig, chartTitle, yAxes, subj
           </Box>
         </Box>
       ) : null}
-      <Box className="w-full flex flex-col gap-6">
-        <Box className="w-full flex flex-col gap-4">
+      <Box className="w-full h-full flex flex-col gap-4">
+        <Box className="w-full shrink-0 flex flex-col gap-4">
           <Box className="w-full box-border rounded-[14px] border border-[#334155] bg-[#111827] !px-3 !py-3">
-            <Box className="flex flex-col gap-3">
+            <Box className="flex flex-wrap items-center justify-between gap-3">
               <Box className="flex flex-wrap items-center gap-3">
                 {[
                   ["From (UTC)", draftStartInput, setDraftStartInput],
@@ -266,7 +266,7 @@ const TrendPage = ({ fetchHistory, series: seriesConfig, chartTitle, yAxes, subj
                 </DashboardButton>
               </Box>
 
-              <Box className="flex flex-wrap items-center justify-end gap-3">
+              <Box className="flex flex-wrap items-center justify-end gap-3 ml-auto">
                 <Typography className="text-[13px] font-semibold text-[#8fb4ef]">Select engine</Typography>
                 {availableEngines.map((engineNumber) => (
                   <DashboardButton
@@ -288,14 +288,13 @@ const TrendPage = ({ fetchHistory, series: seriesConfig, chartTitle, yAxes, subj
           </Box>
         ) : null}
 
-        <Box className="w-full box-border rounded-[12px] border border-[#334155] bg-[#0f172a] !p-4">
+        <Box className="w-full flex-1 min-h-[300px] box-border rounded-[12px] border border-[#334155] bg-[#0f172a] !p-3">
           <TimeSeriesLineChart
             chartData={chartData}
             series={chartSeries}
             rangeStartMs={chartRange.rangeStartMs}
             rangeEndMs={chartRange.rangeEndMs}
             mergeUpdates={isLiveMode}
-            chartHeight={620}
             title={`${engineLabel} ${chartTitle}`}
             yAxes={yAxes}
             emptyMessage={
