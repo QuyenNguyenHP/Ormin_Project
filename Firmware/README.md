@@ -132,8 +132,7 @@ affects the pages that use it.
 
 ### Encrypted history delivery
 
-Stop collection in Admin → Data Collector. Enable delivery, check the ZIP prefix,
-GPG recipient and the SCP server, directory and port, save settings and start collection.
+Stop collection in Admin → Data Collector. Enable delivery, check the SCP server, directory and port, save settings and start collection.
 Delivery defaults to off. The suggested values come from the reference scripts.
 Use a verified recipient fingerprint where possible. The backend service account
 needs GnuPG, the recipient public key, a default signing key usable without a prompt,
@@ -145,8 +144,11 @@ Admin accepts independent whole-number intervals for Modbus collection
 (1–86400 seconds, default 30) and CSV compression (1–1440 minutes, default 3).
 Pending transfers retry every 60 seconds while running.
 The receiver should accept repeated filenames if interrupted before local acknowledgement.
-After the single SCP server receives the signed, armored `.zip.asc` file, the
-collector saves the exact encrypted file to the Admin ASC archive directory
+New CSV names follow `modbus_data_YYYYMMDD_HHMMSS.csv` in UTC. Each batch uses
+the newest CSV stem for its `.zip` and `.asc` files. Admin displays the queue
+and archive directories, GPG recipient and filename prefix as read-only.
+After the SCP server receives the signed, armored `.asc` file, the
+collector saves the exact encrypted file to the ASC archive directory
 (default `~/archive` for the service user). A failed archive write retries locally.
 The queue directory accepts absolute paths or paths relative to CSV storage.
 The ASC archive requires an absolute path on a filesystem supporting hard links.

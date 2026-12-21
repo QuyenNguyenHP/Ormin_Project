@@ -139,6 +139,17 @@ class CollectorAdminApiTests(unittest.TestCase):
         self.assertEqual(saved["data_collector"]["modbus"]["poll_interval_seconds"], 15)
         self.assertEqual(saved["data_collector"]["output"]["csv_directory"], "D:/history")
 
+    def test_delivery_identity_and_storage_are_read_only(self):
+        self.authenticate()
+        endpoint = "/api/admin/data-collector"
+        settings = self.client.get(endpoint + "/status").json["settings"]
+        self.assertEqual(settings["delivery"]["prefix"], "modbus_data")
+        for key in ("queue_directory", "archive_directory", "recipient", "prefix"):
+            changed = {**settings, "delivery": {**settings["delivery"], key: "changed"}}
+            response = self.client.put(endpoint + "/settings", json=changed)
+            self.assertEqual(response.status_code, 400)
+            self.assertIn("read-only", response.json["error"])
+
     def test_delivery_settings_and_pending_queue(self):
         self.authenticate()
         endpoint = "/api/admin/data-collector"

@@ -154,14 +154,13 @@ def read_snapshot(
 def write_rows_to_new_csv(
     csv_directory: Path,
     rows: list[HistoryRow],
-    filename_prefix: str = "modbus_history",
 ) -> Path:
     csv_directory.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    csv_path = csv_directory / f"{filename_prefix}_{timestamp}.csv"
+    csv_path = csv_directory / f"{delivery.FILENAME_PREFIX}_{timestamp}.csv"
     sequence = 1
     while csv_path.exists():
-        csv_path = csv_directory / f"{filename_prefix}_{timestamp}_{sequence:02d}.csv"
+        csv_path = csv_directory / f"{delivery.FILENAME_PREFIX}_{timestamp}_{sequence:02d}.csv"
         sequence += 1
     temporary = csv_path.with_suffix(".part")
     with temporary.open("w", encoding="utf-8-sig", newline="") as csv_file:
@@ -324,7 +323,6 @@ def run_collection(
         base_dir,
         str(output_config.get("csv_directory", Path(legacy_csv_path).parent)),
     )
-    csv_filename_prefix = str(output_config.get("csv_filename_prefix", "modbus_history"))
     database_path = resolve_path(base_dir, str(config["output"]["database_path"]))
     table_name = str(config["output"].get("table_name", "database"))
     retention_days = int(config["output"].get("retention_days", 60))
@@ -359,7 +357,7 @@ def run_collection(
         )
         enqueue = transfer.get("enabled") and rows
         destination = queue / "inbox" if enqueue else csv_directory
-        csv_path = write_rows_to_new_csv(destination, rows, csv_filename_prefix)
+        csv_path = write_rows_to_new_csv(destination, rows)
         if enqueue and once:
             delivery.process_queue(queue, transfer, pack=True)
         print_snapshot_summary(

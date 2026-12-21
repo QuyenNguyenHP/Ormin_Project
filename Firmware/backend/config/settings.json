@@ -163,7 +163,6 @@
     },
     "output": {
       "csv_directory": "database/csv_history",
-      "csv_filename_prefix": "modbus_history",
       "table_name": "database",
       "retention_days": 60
     }

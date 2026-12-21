@@ -24,7 +24,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_reject_unsafe_destinations_and_ports(self):
         for changes in ({"primary": "-oProxyCommand=x"}, {"primary_port": 65536},
-                        {"prefix": "../other"}, {"recipient": ""}):
+                        {"recipient": ""}):
             with self.assertRaises(ValueError):
                 delivery.validate({**delivery.DEFAULTS, **changes})
 
@@ -34,7 +34,7 @@ class DeliveryTests(unittest.TestCase):
             root = Path(directory)
             inbox = root / "inbox"
             inbox.mkdir()
-            (inbox / "sample.csv").write_text("test")
+            (inbox / "modbus_data_20261221_055652.csv").write_text("test")
             (inbox / "unfinished.part").write_text("partial")
             recipient = "test@example.invalid"
             settings = dict(delivery.DEFAULTS, enabled=True, recipient=recipient,
@@ -57,6 +57,7 @@ class DeliveryTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "server unavailable"):
                     delivery.process_queue(root, settings, True)
                 encrypted = next((root / "pending").glob("*/*.asc"))
+                self.assertEqual(encrypted.name, "modbus_data_20261221_055652.asc")
                 result = subprocess.run(["gpg", "--batch", "--status-fd", "2", "--decrypt", encrypted],
                                         check=True, capture_output=True)
                 self.assertIn(b"[GNUPG:] VALIDSIG", result.stderr)
@@ -72,7 +73,8 @@ class DeliveryTests(unittest.TestCase):
                 self.assertEqual(attempts, [target, target])
                 self.assertFalse(any((root / "pending").iterdir()))
                 archive = next((root / "archive").glob("*/*.zip"))
+                self.assertEqual(archive.stem, encrypted.stem)
                 self.assertEqual(archive.read_bytes(), result.stdout)
                 with ZipFile(archive) as package:
-                    self.assertEqual(package.namelist(), ["sample.csv"])
-                    self.assertEqual(package.read("sample.csv"), b"test")
+                    self.assertEqual(package.namelist(), ["modbus_data_20261221_055652.csv"])
+                    self.assertEqual(package.read("modbus_data_20261221_055652.csv"), b"test")

@@ -187,13 +187,13 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                     </Typography>
                     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(280px, 1fr) 180px" }, gap: 2 }}>
                       {[
-                        ["queue_directory", "Local queue directory"],
-                        ["archive_directory", "Sent ASC archive directory"],
-                        ["recipient", "GPG recipient email or fingerprint"],
-                        ["prefix", "ZIP filename prefix"],
+                        ["queue_directory", "Local queue directory", true],
+                        ["archive_directory", "Sent ASC archive directory", true],
+                        ["recipient", "GPG recipient", true],
+                        ["prefix", "Filename prefix", true],
                         ["primary", "SCP server (user@host:/directory)"],
                         ["primary_port", "SCP port"],
-                      ].map(([key, label]) => (
+                      ].map(([key, label, readOnly = false]) => (
                         <TextField
                           key={key}
                           sx={key.endsWith("_directory") ? { ...fieldSx, gridColumn: "1 / -1" } : fieldSx}
@@ -201,11 +201,12 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
                             queue_directory: "Relative to CSV storage or absolute. ZIP and ASC processing uses .delivery inside this folder.",
                             archive_directory: "Absolute path. The encrypted file is saved here after a successful SCP transfer.",
                           }[key]}
-                          required
+                          required={!readOnly}
+                          slotProps={{ htmlInput: { readOnly } }}
                           label={label}
                           value={settings.delivery[key]}
                           disabled={collector.running || Boolean(busy)}
-                          onChange={({ target }) => setSettings({
+                          onChange={readOnly ? undefined : ({ target }) => setSettings({
                             ...settings, delivery: { ...settings.delivery, [key]: target.value },
                           })}
                         />

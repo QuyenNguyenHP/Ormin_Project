@@ -43,7 +43,7 @@ def load_collector_settings() -> dict[str, Any]:
     }
 
 
-def validate_collector_settings(payload: Any) -> dict[str, Any]:
+def validate_collector_settings(payload: Any, current: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("Request body must be a JSON object.")
     interval = delivery.validate_integer(
@@ -52,11 +52,16 @@ def validate_collector_settings(payload: Any) -> dict[str, Any]:
     csv_directory = str(payload.get("csv_directory", "")).strip()
     if not csv_directory or len(csv_directory) > 2048:
         raise ValueError("CSV directory is required and must not exceed 2048 characters.")
-    return {
-        **({"delivery": delivery.validate(payload["delivery"])} if "delivery" in payload else {}),
-        "collection_interval_seconds": interval,
-        "csv_directory": csv_directory,
-    }
+    settings = {"collection_interval_seconds": interval, "csv_directory": csv_directory}
+    if "delivery" in payload:
+        incoming = payload["delivery"]
+        if not isinstance(incoming, dict):
+            raise ValueError("Invalid delivery settings.")
+        for key in ("queue_directory", "archive_directory", "recipient", "prefix"):
+            if key in incoming and incoming[key] != current["delivery"][key]:
+                raise ValueError(f"{key} is read-only.")
+        settings["delivery"] = delivery.validate({**current["delivery"], **incoming})
+    return settings
 
 
 def _update_collector_config(mutator) -> None:
@@ -242,16 +247,17 @@ def update_collector_settings() -> Any:
     if history_collector.status()["running"]:
         return jsonify({"error": "Stop data collection before changing its settings."}), 409
     try:
-        settings = validate_collector_settings(request.get_json(silent=True))
-        current = load_collector_settings()
-        root = queue_root(current)
-        if any((root / "pending").glob("*")) or any((root / "inbox").glob("*.csv")):
-            new = settings.get("delivery", current["delivery"])
-            if settings["csv_directory"] != current["csv_directory"] or any(
-                new[key] != current["delivery"][key] for key in ("queue_directory", "recipient", "primary", "primary_port")
-            ):
-                raise ValueError("Finish pending deliveries before changing directory, recipient or server.")
-        save_collector_settings(settings)
+        with config_store.lock:
+            current = load_collector_settings()
+            settings = validate_collector_settings(request.get_json(silent=True), current)
+            root = queue_root(current)
+            if any((root / "pending").glob("*")) or any((root / "inbox").glob("*.csv")):
+                new = settings.get("delivery", current["delivery"])
+                if settings["csv_directory"] != current["csv_directory"] or any(
+                    new[key] != current["delivery"][key] for key in ("primary", "primary_port")
+                ):
+                    raise ValueError("Finish pending deliveries before changing directory or server.")
+            save_collector_settings(settings)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
     except OSError as exc:

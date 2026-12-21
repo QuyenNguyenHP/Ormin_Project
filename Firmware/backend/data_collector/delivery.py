@@ -11,10 +11,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+FILENAME_PREFIX = "modbus_data"
 DEFAULTS = {
     "enabled": False,
     "zip_interval_minutes": 3,
-    "prefix": "EAD_NK",
+    "prefix": FILENAME_PREFIX,
     "recipient": "B72D87847AEEDD0CE21DD9D269823AEA74CFB430",
     "queue_directory": ".",
     "archive_directory": str(Path.home() / "archive"),
@@ -31,7 +32,9 @@ def validate_integer(value, label, maximum):
 
 
 def with_defaults(settings):
-    return {key: settings.get(key, value) for key, value in DEFAULTS.items()}
+    result = {key: settings.get(key, value) for key, value in DEFAULTS.items()}
+    result["prefix"] = FILENAME_PREFIX
+    return result
 
 
 def validate(settings):
@@ -49,7 +52,6 @@ def validate(settings):
     if not Path(result["archive_directory"]).is_absolute():
         raise ValueError("Use an absolute path for the ASC archive.")
     patterns = {
-        "prefix": r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}",
         "recipient": r"(?:[A-Fa-f0-9]{40}|[\w.+-]+@[\w.-]+)",
         "primary": r"[\w][\w.-]*@[\w][\w.-]*:/[\w./-]*",
     }
@@ -110,9 +112,15 @@ def execute(command, stage):
         raise RuntimeError(f"{stage} failed ({exc.__class__.__name__})") from exc
 
 
+def encrypted_path(batch):
+    # Pending uploads from earlier versions may already have a remote acknowledgement.
+    legacy = batch / (batch.name + ".zip.asc")
+    return legacy if legacy.exists() else batch / (batch.name + ".asc")
+
+
 def prepare(batch: Path, settings):
     archive = batch / (batch.name + ".zip")
-    encrypted = archive.with_suffix(".zip.asc")
+    encrypted = encrypted_path(batch)
     if not archive.exists():
         temporary = batch / "archive.tmp"
         with ZipFile(temporary, "w", ZIP_DEFLATED) as package:
@@ -131,7 +139,7 @@ def prepare(batch: Path, settings):
 
 
 def deliver(batch: Path, settings):
-    encrypted = batch / (batch.name + ".zip.asc")
+    encrypted = encrypted_path(batch)
     # Reuse the acknowledgement from batches sent by the two-server collector.
     marker = batch / "primary"
     if not marker.exists():
@@ -153,7 +161,10 @@ def process_queue(root, settings, pack):
     if pack:
         snapshots = sorted((root / "inbox").glob("*.csv"))
         if snapshots:
-            name = settings["prefix"] + datetime.now().strftime("-%m-%d-%Y-%H-%M-%S")
+            name = snapshots[-1].stem
+            if not re.fullmatch(r"modbus_data_[0-9]{8}_[0-9]{6}(?:_[0-9]+)?", name):
+                # Older inbox files can have arbitrary configured prefixes.
+                name = FILENAME_PREFIX + datetime.now(timezone.utc).strftime("_%Y%m%d_%H%M%S")
             batch = pending / name
             batch.mkdir()
             for snapshot in snapshots:
