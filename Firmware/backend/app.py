@@ -22,7 +22,7 @@ from flask import Flask
 from flask_cors import CORS
 
 from admin_api import admin_api, uses_default_password
-from collector_admin_api import collector_admin_api, initialize_collector_auto_start
+from collector_admin_api import collector_admin_api, initialize_collector_auto_start, initialize_fuel_schedule
 from database_api import database_api
 from modbus_api import modbus_api, poller
 from sqlite_admin_api import sqlite_admin_api
@@ -69,6 +69,7 @@ def main() -> None:
               "Change it with: python backend/manage.py set-password", flush=True)
     poller.ensure_started()
     initialize_collector_auto_start()
+    initialize_fuel_schedule()
     if os.environ.get("HMI_DEBUG") == "1":
         app.run(host=host, port=port, debug=True, use_reloader=False)
         return

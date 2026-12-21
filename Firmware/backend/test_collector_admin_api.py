@@ -2,7 +2,8 @@ import unittest
 import json
 import tempfile
 from pathlib import Path
-from unittest.mock import patch
+from datetime import datetime, timedelta, timezone
+from unittest.mock import MagicMock, patch
 
 from flask import Flask
 
@@ -215,6 +216,28 @@ class CollectorAdminApiTests(unittest.TestCase):
 
         self.assertTrue(collector_admin_api.initialize_collector_auto_start())
         self.assertTrue(self.collector.running)
+
+    def test_automatic_fuel_run_and_restart(self):
+        marker = self.collector_config.parent / "last-success"
+        calculator = MagicMock()
+        calculator.start.return_value.wait.return_value = 0
+        with patch.object(collector_admin_api, "fuel_calculator", calculator), patch.object(
+            collector_admin_api, "fuel_shutdown"
+        ) as shutdown, patch.object(collector_admin_api, "next_fuel_run", None):
+            shutdown.is_set.side_effect = [False, False, True]
+            collector_admin_api.fuel_schedule(marker)
+            calculator.start.assert_called_once_with(collector_admin_api.fuel_command())
+            last = datetime.fromtimestamp(marker.stat().st_mtime, timezone.utc)
+            shutdown.is_set.side_effect = [False, True]
+            collector_admin_api.fuel_schedule(marker)
+            self.assertEqual(collector_admin_api.next_fuel_run, last + timedelta(hours=8))
+            self.assertEqual(calculator.start.call_count, 1)
+
+    def test_manual_fuel_calculation_all_days(self):
+        self.authenticate()
+        response = self.client.post("/api/admin/fuel-calculation/start", json={"day": None})
+        self.assertEqual(response.status_code, 201)
+        self.assertNotIn("--day", self.fuel.command)
 
     def test_fuel_calculation_validates_and_passes_day(self):
         self.authenticate()

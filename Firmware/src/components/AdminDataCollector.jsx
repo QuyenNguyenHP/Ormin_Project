@@ -269,7 +269,11 @@ export default function AdminDataCollector({ requestJson, fieldSx }) {
       <Box sx={{ p: 2.5, border: "1px solid #364153", borderRadius: 2, bgcolor: "#182231" }}>
         <Typography sx={{ color: "#e2e8f0", fontWeight: 600 }}>Daily fuel consumption</Typography>
         <Typography sx={{ color: "#94a3b8", fontSize: 13, mt: 0.5, mb: 2 }}>
-          Leave the day empty to recalculate every available UTC day, or choose one specific UTC day.
+          All available UTC days are recalculated automatically every 8 hours.
+          {fuel.next_run && ` Next automatic run: ${formatTimestamp(fuel.next_run)} (local time).`}
+        </Typography>
+        <Typography sx={{ color: "#94a3b8", fontSize: 13, mb: 2 }}>
+          For a manual calculation, choose a UTC day or leave it blank for all days.
         </Typography>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
           <TextField

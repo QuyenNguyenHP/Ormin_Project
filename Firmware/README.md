@@ -156,6 +156,14 @@ The queue’s
 `.delivery/archive` retains unencrypted ZIPs locally. Restrict access and manage
 disk space separately from SQLite retention. Stopping the collector pauses delivery.
 
+### Automatic daily fuel calculation
+
+The backend recalculates all available UTC days on first start and every eight hours
+after a successful automatic run, even with collection paused. The last success
+is recorded beside the SQLite database so an overdue run starts on restart.
+Admin shows the next run in local time. Manual runs share the same process slot
+and leave the automatic schedule in place.
+
 ### History screens (Pressure/Exhaust trend, Fuel consumption)
 
 The collector (`data_collector/modbus_csv_db_collector.py`) stores every signal in a

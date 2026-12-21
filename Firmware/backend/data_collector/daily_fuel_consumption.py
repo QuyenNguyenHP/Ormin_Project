@@ -187,7 +187,7 @@ def main() -> None:
     if not database_path.is_file():
         raise FileNotFoundError(f"SQLite database not found: {database_path}")
 
-    written = 0
+    results = []
     with sqlite3.connect(database_path) as connection:
         if connection.execute(
             "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
@@ -200,26 +200,27 @@ def main() -> None:
                 connection, source_table, source_engine, inlet, outlet,
                 None if migrated else args.day,
             ):
-                connection.execute(
-                    f"""
-                    INSERT INTO {quote_identifier(DESTINATION_TABLE)}
-                        ("Engine", "Day", "Fuel_type", {quote_identifier(CONSUMPTION_COLUMN)},
-                         {quote_identifier(INLET_COLUMN)}, {quote_identifier(OUTLET_COLUMN)})
-                    VALUES (?, ?, ?, ?, ?, ?)
-                    ON CONFLICT("Engine", "Day", "Fuel_type")
-                    DO UPDATE SET
-                        {quote_identifier(CONSUMPTION_COLUMN)} = excluded.{quote_identifier(CONSUMPTION_COLUMN)},
-                        {quote_identifier(INLET_COLUMN)} = excluded.{quote_identifier(INLET_COLUMN)},
-                        {quote_identifier(OUTLET_COLUMN)} = excluded.{quote_identifier(OUTLET_COLUMN)}
-                    """,
-                    (engine, day, fuel_type, consumption, average_inlet, average_outlet),
-                )
-                written += 1
+                results.append((engine, day, fuel_type, consumption, average_inlet, average_outlet))
+        # Keep the SQLite write transaction short while the collector is sampling.
+        connection.executemany(
+            f"""
+            INSERT INTO {quote_identifier(DESTINATION_TABLE)}
+                ("Engine", "Day", "Fuel_type", {quote_identifier(CONSUMPTION_COLUMN)},
+                 {quote_identifier(INLET_COLUMN)}, {quote_identifier(OUTLET_COLUMN)})
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT("Engine", "Day", "Fuel_type")
+            DO UPDATE SET
+                {quote_identifier(CONSUMPTION_COLUMN)} = excluded.{quote_identifier(CONSUMPTION_COLUMN)},
+                {quote_identifier(INLET_COLUMN)} = excluded.{quote_identifier(INLET_COLUMN)},
+                {quote_identifier(OUTLET_COLUMN)} = excluded.{quote_identifier(OUTLET_COLUMN)}
+            """,
+            results,
+        )
         connection.commit()
 
     print(f"Database: {database_path}")
     print(f"Table: {DESTINATION_TABLE}")
-    print(f"Daily rows inserted or updated: {written}")
+    print(f"Daily rows inserted or updated: {len(results)}")
 
 
 if __name__ == "__main__":

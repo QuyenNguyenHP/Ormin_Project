@@ -6,9 +6,9 @@ import atexit
 import subprocess
 import sys
 from collections import deque
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from threading import RLock, Thread
+from threading import Event, RLock, Thread
 from typing import Any
 
 from flask import Blueprint, jsonify, request
@@ -119,7 +119,7 @@ class ManagedProcess:
         process.wait()
         self._finish(process)
 
-    def start(self, command: list[str]) -> None:
+    def start(self, command: list[str]) -> subprocess.Popen[str]:
         with self.lock:
             if self.process is not None and self.process.poll() is None:
                 raise RuntimeError(f"{self.name} is already running.")
@@ -143,6 +143,7 @@ class ManagedProcess:
             process = self.process
 
         Thread(target=self._read_output, args=(process,), daemon=True).start()
+        return process
 
     def stop(self) -> bool:
         with self.lock:
@@ -181,6 +182,59 @@ history_collector = ManagedProcess("Data collector")
 fuel_calculator = ManagedProcess("Fuel calculation")
 
 
+FUEL_INTERVAL = timedelta(hours=8)
+fuel_shutdown = Event()
+next_fuel_run: datetime | None = None
+
+
+def fuel_command() -> list[str]:
+    return [sys.executable, "-u", str(FUEL_SCRIPT)]
+
+
+def fuel_schedule(marker: Path) -> None:
+    """Persist successful automatic runs independently of manual recalculations."""
+    global next_fuel_run
+    try:
+        last = datetime.fromtimestamp(marker.stat().st_mtime, timezone.utc)
+        next_fuel_run = last + FUEL_INTERVAL
+    except OSError:
+        next_fuel_run = datetime.now(timezone.utc)
+
+    while not fuel_shutdown.is_set():
+        remaining = (next_fuel_run - datetime.now(timezone.utc)).total_seconds()
+        if remaining > 0:
+            fuel_shutdown.wait(min(remaining, 60))
+            continue
+        try:
+            with fuel_calculator.lock:
+                if fuel_shutdown.is_set():
+                    return
+                process = fuel_calculator.start(fuel_command())
+                next_fuel_run = None
+            code = process.wait()
+            if code == 0:
+                next_fuel_run = datetime.now(timezone.utc) + FUEL_INTERVAL
+                marker.touch()
+            elif code < 0:
+                # Respect an operator stopping the active calculation.
+                next_fuel_run = datetime.now(timezone.utc) + FUEL_INTERVAL
+            else:
+                next_fuel_run = datetime.now(timezone.utc) + timedelta(minutes=5)
+        except RuntimeError:
+            # A manual calculation owns the process slot.
+            next_fuel_run = datetime.now(timezone.utc) + timedelta(minutes=1)
+        except OSError as exc:
+            print(f"Fuel schedule: {exc}", flush=True)
+            if next_fuel_run is None or next_fuel_run <= datetime.now(timezone.utc):
+                next_fuel_run = datetime.now(timezone.utc) + timedelta(minutes=5)
+
+
+def initialize_fuel_schedule() -> None:
+    database = config_store.resolve_path(config_store.snapshot()["database_path"])
+    marker = database.with_name(f".{database.name}.fuel-last-success")
+    Thread(target=fuel_schedule, args=(marker,), daemon=True, name="fuel-schedule").start()
+
+
 def collector_command() -> list[str]:
     return [
         sys.executable,
@@ -210,9 +264,13 @@ def queue_root(settings):
 
 def combined_status() -> dict[str, Any]:
     settings = load_collector_settings()
+    scheduled = next_fuel_run
     return {
         "collector": history_collector.status(),
-        "fuel_calculation": fuel_calculator.status(),
+        "fuel_calculation": {
+            **fuel_calculator.status(),
+            "next_run": scheduled.isoformat() if scheduled else None,
+        },
         "settings": settings,
         "delivery_status": delivery.status(queue_root(settings)),
     }
@@ -326,8 +384,8 @@ def start_fuel_calculation() -> Any:
         return jsonify({"error": f"Fuel calculation script not found: {FUEL_SCRIPT}"}), 500
 
     payload = request.get_json(silent=True) or {}
-    selected_day = str(payload.get("day", "")).strip()
-    command = [sys.executable, "-u", str(FUEL_SCRIPT)]
+    selected_day = str(payload.get("day") or "").strip()
+    command = fuel_command()
     if selected_day:
         try:
             date.fromisoformat(selected_day)
@@ -355,6 +413,7 @@ def stop_fuel_calculation() -> Any:
 
 
 def stop_managed_processes() -> None:
+    fuel_shutdown.set()
     history_collector.stop()
     fuel_calculator.stop()
 
