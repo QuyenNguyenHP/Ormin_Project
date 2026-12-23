@@ -1,160 +1,139 @@
-# Ormeco Sensor Update Guide
+# ORMECO Sensor Update Guide
 
-Tai lieu nay dung de cap nhat nhanh khi co thay doi trong 2 file nguon:
+Use this guide whenever either source file changes.
 
 - `Ormeco Sensor Analog List.md`
 - `Ormeco Sensor Digital List.md`
 
-Muc tieu:
+The guide brings the project's sensor mapping conventions together in one place. It identifies which files to update so you can apply changes quickly and avoid missing related mappings.
 
-- Giu mot noi tham chieu duy nhat cho cac quy uoc mapping dang duoc su dung trong project.
-- Khi file sensor list thay doi, chi can dua tai lieu nay la co the sua dung cac file lien quan nhanh va it sot hon.
-
-## 1. Nguon du lieu goc
+## 1. Source data
 
 ### Analog
 
-- File markdown: `Ormeco Sensor Analog List.md`
-- Nguon excel goc: `C:\Users\DAIKAI VR\Desktop\Ormeco Sensor List_Rev05_Fined.xlsx`
-- Noi dung chinh:
-  - Toan bo dia chi analog cua `D/G#1` den `D/G#4`
-  - Co ca gia tri `16 bit Int` va `32 bit Int`
+- Markdown file — `Ormeco Sensor Analog List.md`
+- Original Excel workbook — `C:\Users\DAIKAI VR\Desktop\Ormeco Sensor List_Rev05_Fined.xlsx`
+
+The list covers all analog addresses from `D/G#1` through `D/G#4` and includes both `16 bit Int` and `32 bit Int` values.
 
 ### Digital
 
-- File markdown: `Ormeco Sensor Digital List.md`
-- Nguon excel goc: `C:\Users\DAIKAI VR\Desktop\Ormeco Sensor Digital List.xlsx`
-- Noi dung chinh:
-  - Digital dung chung `D/G`
-  - Digital rieng theo `D/G#1`, `D/G#2`, `D/G#3`, `D/G#4`
-  - Du lieu la `Boolean`
+- Markdown file — `Ormeco Sensor Digital List.md`
+- Original Excel workbook — `C:\Users\DAIKAI VR\Desktop\Ormeco Sensor Digital List.xlsx`
 
-## 2. Cac file can sua khi doi sensor list
+The list includes shared `D/G` signals and signals specific to `D/G#1`, `D/G#2`, `D/G#3`, and `D/G#4`. All digital values are `Boolean`.
 
-### Bat buoc cho analog
+## 2. Files to update when a sensor list changes
+
+### Analog signals
 
 - `HMI/backend/backend_config.json`
 - `HMI/backend/data_collecting/modbus_csv_db_collector_config.json`
 
-### Bat buoc khi co 32-bit analog
+### 32-bit analog signals
 
 - `HMI/backend/modbus_api.py`
 - `HMI/backend/data_collecting/modbus_csv_db_collector.py`
 
-### Bat buoc cho flow mapping o frontend P&ID
+### Flow mappings in the P&ID frontend
 
 - `HMI/src/utils/PIDMonitor.js`
 - `HMI/src/pages/PAndID.jsx`
 
-### Bat buoc cho digital va alarm
+### Digital signals and alarms
 
 - `HMI/backend/backend_config.json`
 - `HMI/backend/data_collecting/modbus_csv_db_collector_config.json`
 - `HMI/src/utils/PIDMonitor.js`
 - `HMI/src/pages/Alarms.jsx`
 
-## 3. Quy uoc mapping dang duoc ap dung
+## 3. Current mapping conventions
 
-### 3.1. Analog
+### 3.1. Analog signals
 
-- Analog su dung `source_type = "holding_register"`.
-- Dia chi analog duoc dung nguyen gia tri trong list.
-- Cac gia tri `32 bit Int` dang duoc xu ly bang:
-  - `data_type: "int32"`
-  - `register_count: 2`
-- Quy uoc nay hien dang ap dung cho:
-  - `Running hours [Generator]`
-  - 6 flow meter cua moi engine:
-    - `D.O Transfer Flow`
-    - `D.O Engine Inlet Flow`
-    - `D.O Engine Return Flow`
-    - `H.O Transfer Flow`
-    - `H.O Engine Inlet Flow`
-    - `H.O Engine Return Flow`
+Use `source_type = "holding_register"` and keep each analog address exactly as listed.
 
-### 3.2. Digital
+For `32 bit Int` values, use both of these settings.
 
-- Digital su dung `source_type = "discrete_input"`.
-- File digital list dang dung dia chi goc kieu:
-  - `1`, `401`, `801`, `1201`
-  - `1601`, `1614`, `1646`
-- Digital list updated hien tai KHONG con cac dong address bat dau bang `40xxx`.
-- Trong backend hien dang map theo quy uoc:
+- `data_type: "int32"`
+- `register_count: 2`
+
+This convention applies to `Running hours [Generator]` and the six flow meters on each engine.
+
+- `D.O Transfer Flow`
+- `D.O Engine Inlet Flow`
+- `D.O Engine Return Flow`
+- `H.O Transfer Flow`
+- `H.O Engine Inlet Flow`
+- `H.O Engine Return Flow`
+
+### 3.2. Digital signals
+
+Use `source_type = "discrete_input"`. The updated digital list uses raw addresses such as `1`, `401`, `801`, `1201`, `1601`, `1614`, and `1646`. It no longer contains addresses in the `40xxx` range.
+
+The backend calculates the configured address using this formula.
 
 `discrete_input_address = 10000 + raw_digital_address`
 
-Vi du:
+| Raw address | Backend address |
+| --- | --- |
+| `1` | `10001` |
+| `401` | `10401` |
+| `1607` | `11607` |
+| `1766` | `11766` |
 
-- raw `1` -> backend `10001`
-- raw `401` -> backend `10401`
-- raw `1607` -> backend `11607`
-- raw `1766` -> backend `11766`
+#### Modbus master addressing
 
-Luu y quan trong ve Modbus master:
+The sensor list numbers inputs starting at `1`. When the Modbus master reads a `discrete input`, the start address in the request frame uses a zero-based offset beginning at `0x0000`.
 
-- So `1` trong sensor list la so thu tu/visible address theo quy uoc mapping cua project.
-- Khi Modbus master doc `discrete input`, start address tren frame thuc te van bat dau tu offset `0x0000`.
-- Tuong ung:
-  - sensor list `1`
-  - backend config `10001`
-  - pymodbus/request offset `0`
-  - Modbus frame start address `0x0000`
+| Where the first input appears | Value |
+| --- | --- |
+| Sensor list | `1` |
+| Backend configuration | `10001` |
+| pymodbus request offset | `0` |
+| Modbus frame start address | `0x0000` |
 
-Vi du voi `D/G#1 | Over Speed | Digital | 1 | Boolean |`:
+Consider the entry `D/G#1 | Over Speed | Digital | 1 | Boolean |`.
 
-- Khong query tu `0x0001`
-- Ma query tu `0x0000` de doc diem dau tien
-- Backend van giu `10001` de de doi chieu voi nhom `1xxxx` cho discrete input
+- Do not start the request at `0x0001`.
+- Start at `0x0000` to read the first input.
+- Keep `10001` in the backend so the input is easy to identify in the `1xxxx` discrete input range.
 
-Neu sau nay PLC/Modbus xac nhan quy uoc khac, can doi lai tai:
+If the PLC or Modbus implementation later confirms a different convention, update these files.
 
 - `HMI/backend/backend_config.json`
 - `HMI/backend/data_collecting/modbus_csv_db_collector_config.json`
 - `HMI/src/utils/PIDMonitor.js`
 
-## 4. Cac file da duoc doi theo version 2
+## 4. Changes made in version 2
 
-### Backend config chinh
+### Main backend configuration
 
-File:
+`HMI/backend/backend_config.json`
 
-- `HMI/backend/backend_config.json`
+- Set `version = 2`.
+- Updated all analog addresses to match the revised list.
+- Configured `int32` values for running hours and flow meters.
+- Updated `pages.pid.flows` to use the new addresses.
+- Updated `pages.pid.digitals` to match the revised digital list.
+- Updated `pages.alarm` so the frontend can read alarm bit states for all four engines.
 
-Da cap nhat:
+### Backend collector configuration
 
-- `version = 2`
-- Toan bo analog address theo list moi
-- Cac diem `int32` cho running hours va flow meter
-- `pages.pid.flows` theo address moi
-- `pages.pid.digitals` theo digital list moi
-- `pages.alarm` de frontend doc bit status theo 4 engine
+`HMI/backend/data_collecting/modbus_csv_db_collector_config.json`
 
-### Backend collector config
+- Updated analog addresses.
+- Added `int32` support for running hours and flow meters.
+- Updated digital P&ID mappings.
 
-File:
-
-- `HMI/backend/data_collecting/modbus_csv_db_collector_config.json`
-
-Da cap nhat:
-
-- Analog address moi
-- Ho tro `int32` cho running hours va flow meter
-- Digital P&ID mapping moi
-
-### Backend logic doc 32-bit
-
-Files:
+### Backend logic for 32-bit reads
 
 - `HMI/backend/modbus_api.py`
 - `HMI/backend/data_collecting/modbus_csv_db_collector.py`
 
-Da cap nhat:
+Both files now support `register_count` and `data_type`. They combine two 16-bit registers into one `int32` or `uint32` value.
 
-- Ho tro `register_count`
-- Ho tro `data_type`
-- Ghep 2 thanh ghi 16-bit thanh `int32`/`uint32`
-
-## 5. Cac mapping analog quan trong can nho
+## 5. Key analog mappings
 
 ### Running hours
 
@@ -163,7 +142,7 @@ Da cap nhat:
 - Engine 3: `40263-40264`
 - Engine 4: `40363-40364`
 
-### Flow meter
+### Flow meters
 
 - Engine 1:
   - `40051-40052`
@@ -194,144 +173,105 @@ Da cap nhat:
   - `40359-40360`
   - `40361-40362`
 
-## 6. Cac mapping digital quan trong can nho
+## 6. Key digital mappings
 
-### Digital P&ID
+### Digital signals on the P&ID
 
-P&ID frontend hien KHONG doc ten digital moi truc tiep tu SVG.
-
-No dang phu thuoc vao `id` cu trong file SVG, vi du:
+The P&ID frontend still uses existing SVG element IDs rather than reading the new digital signal names directly from the SVG. Examples of existing `id` values include the following.
 
 - `pump 1`
 - `pump 2`
 - `LC_D.O.service.tank`
 - `TSH_H.O.settling.tank`
 
-Do do:
+Keep each `label` in `pages.pid.digitals` identical to the corresponding SVG `id`. Update `key` and `address` to match the revised digital list.
 
-- `label` trong `pages.pid.digitals` can tiep tuc giu dung voi `id` trong SVG
-- `key` va `address` moi la phan duoc doi theo digital list moi
-
-Neu doi `label` cua `pid.digitals` ma khong doi file SVG, P&ID se mat mapping hien thi.
+Changing a `label` in `pid.digitals` without updating the SVG breaks the link between the signal and its display element.
 
 ### Alarm page
 
-Trang alarm frontend dang doc tu:
-
-- `pages.alarm.engines[].bits[]`
-
-Moi bit alarm nen co:
+The frontend reads alarm bits from `pages.alarm.engines[].bits[]`. Each alarm bit should have four fields.
 
 - `key`
 - `label`
 - `source_type`
 - `address`
 
-`label` o day nen la ten alarm that trong digital list de nguoi van hanh de doi chieu.
+Use the exact alarm name from the digital list as the `label` so operators can cross-check it easily.
 
-## 7. Giai thich vi sao can fallback o frontend alarm
+## 7. Why the alarm page needs a fallback
 
-File:
+`HMI/src/pages/Alarms.jsx` provides fallback labels for `Engine 1`, `Engine 2`, `Engine 3`, and `Engine 4`, along with all default alarm names.
 
-- `HMI/src/pages/Alarms.jsx`
+If the backend fails, the frontend must still display the engine selection buttons, all alarm names, and the default status `NORMAL`. This keeps the screen from going blank when the Modbus connection drops. During a connection loss, this status is a fallback display value.
 
-Dang co fallback cho:
+## 8. Current assumptions
 
-- `Engine 1`
-- `Engine 2`
-- `Engine 3`
-- `Engine 4`
-- Toan bo ten alarm mac dinh
+### Assumption 1. Add 10000 to each raw digital address
 
-Ly do:
+The project applies this convention to the remaining digital addresses in the updated list. Examples include `1 -> 10001`, `401 -> 10401`, and `1601 -> 11601`.
 
-- Neu backend bi loi, frontend van phai hien:
-  - Nut chon engine 1-4
-  - Toan bo ten alarm
-  - Trang thai mac dinh `NORMAL`
+If the PLC is confirmed to use a different addressing scheme, revise all digital mappings.
 
-Dieu nay giup khong bi man hinh trong khi mat ket noi Modbus.
+### Assumption 2. Some addresses in the digital worksheet are duplicates
 
-## 8. Cac gia dinh dang duoc dung
+Recheck the affected rows when a new digital list becomes available. In the previous worksheet, the entries for `T/C L.O filter differential press switch` on DG#1 through DG#3 duplicated addresses `12/412/812`, respectively.
 
-### Gia dinh 1: Digital address cong 10000
+The project currently uses the following consistent pattern.
 
-- Day la quy uoc mapping hien tai cua project.
-- Ap dung cho cac dia chi digital con lai trong list updated, vi du `1 -> 10001`, `401 -> 10401`, `1601 -> 11601`.
-- Neu sau nay xac nhan PLC tra truc tiep theo he address khac, can doi lai toan bo digital mapping.
+- DG#1 → `30`
+- DG#2 → `430`
+- DG#3 → `830`
+- DG#4 → `1230`
 
-### Gia dinh 2: Digital trung address trong sheet
+If the new source file confirms different addresses, update `backend_config.json`.
 
-Trong digital list co mot so dong can kiem tra lai khi co file moi.
+### Assumption 3. Some P&ID names differ from the digital list
 
-Vi du:
+Examples include `pump 1..14` and some `LC/LL/LH/TS/TSH` identifiers. These names come from the existing SVG. Keep them unchanged unless you also update the SVG.
 
-- `T/C L.O filter differential press switch` o DG#1-#3 trong sheet cu bi trung voi `12/412/812`
+## 9. Checklist for the next update
 
-Trong project hien da chuan hoa theo pattern:
+A short request is enough to start an update.
 
-- DG#1 -> `30`
-- DG#2 -> `430`
-- DG#3 -> `830`
-- DG#4 -> `1230`
+> Update the mappings using the new sensor list and `ORMECO_SENSOR_UPDATE_GUIDE.md`.
 
-Neu file nguon moi xac nhan dia chi khac, phai sua lai trong `backend_config.json`.
+Specify which of the following changes apply.
 
-### Gia dinh 3: Mot so ten P&ID khong trung 1-1 voi ten trong digital list
+1. Which analog addresses have changed?
+2. Have any `32 bit Int` points been added or removed?
+3. Have any digital addresses or alarm names changed?
+4. Does the P&ID SVG mapping need to change, or is the update limited to the backend and frontend configuration?
 
-Vi du:
+### Update steps
 
-- `pump 1..14`
-- mot so `LC/LL/LH/TS/TSH`
+1. Update `HMI/backend/backend_config.json`.
+2. Update `HMI/backend/data_collecting/modbus_csv_db_collector_config.json`.
+3. For 32-bit values, check `modbus_api.py` and `modbus_csv_db_collector.py`.
+4. If flow mappings change, update `HMI/src/utils/PIDMonitor.js`.
+5. If digital signals or alarms change, update `HMI/src/utils/PIDMonitor.js` and `HMI/src/pages/Alarms.jsx`.
+6. Parse the edited JSON files to verify their syntax.
+7. If needed, build the frontend to verify the changes.
 
-Nhung ten nay la ten SVG hien co, nen khong duoc doi tuy y neu chua sua SVG.
+## 10. Sample update requests
 
-## 9. Checklist khi ban muon cap nhat lan sau
+### Update analog and digital mappings
 
-Khi ban can cap nhat theo sensor list moi, chi can noi:
+> Follow `ORMECO_SENSOR_UPDATE_GUIDE.md` and update the analog and digital mappings using the supplied file. Keep the current `int32` and `discrete_input` conventions.
 
-`Cap nhat theo sensor list moi, dung ORMECO_SENSOR_UPDATE_GUIDE.md`
+### Update digital alarms only
 
-Va neu co thay doi, nen noi ro 4 nhom sau:
+> Follow `ORMECO_SENSOR_UPDATE_GUIDE.md` and update only the digital alarms. Leave the P&ID SVG labels unchanged.
 
-1. Analog co doi dia chi nao khong
-2. Co them/bot diem `32 bit Int` nao khong
-3. Digital co doi dia chi hay doi ten alarm nao khong
-4. Co can doi mapping P&ID SVG hay chi doi backend/frontend config
+### Update the P&ID mapping as well
 
-Checklist thao tac:
+> Follow `ORMECO_SENSOR_UPDATE_GUIDE.md` and update the P&ID mapping too if the names in the SVG have changed.
 
-1. Doi `HMI/backend/backend_config.json`
-2. Doi `HMI/backend/data_collecting/modbus_csv_db_collector_config.json`
-3. Neu co 32-bit thi kiem tra `modbus_api.py` va `modbus_csv_db_collector.py`
-4. Neu flow doi thi sua `HMI/src/utils/PIDMonitor.js`
-5. Neu digital/alarm doi thi sua `HMI/src/utils/PIDMonitor.js` va `HMI/src/pages/Alarms.jsx`
-6. Parse lai JSON sau khi sua
-7. Neu can, build frontend de kiem tra
+## 11. Maintaining this guide
 
-## 10. Cach mo ta yeu cau de sua nhanh nhat
+Update `ORMECO_SENSOR_UPDATE_GUIDE.md` whenever any of these changes occur.
 
-Mau cau lenh nen dung:
-
-`Can cu theo ORMECO_SENSOR_UPDATE_GUIDE.md, cap nhat lai analog/digital theo file ... va giu dung quy uoc int32/discrete_input hien tai`
-
-Hoac:
-
-`Can cu theo ORMECO_SENSOR_UPDATE_GUIDE.md, chi doi phan digital alarm, khong doi P&ID SVG label`
-
-Hoac:
-
-`Can cu theo ORMECO_SENSOR_UPDATE_GUIDE.md, doi ca P&ID mapping neu ten tren SVG cung da thay doi`
-
-## 11. File tai lieu nay
-
-File nay:
-
-- `ORMECO_SENSOR_UPDATE_GUIDE.md`
-
-Nen duoc cap nhat moi khi:
-
-- Co quy uoc mapping moi
-- Co them page moi lien quan sensor
-- Co doi logic doc `int32`
-- Co doi quy uoc map digital
+- The project adopts a new mapping convention.
+- A new page uses sensor data.
+- The logic for reading `int32` values changes.
+- The digital address mapping convention changes.
