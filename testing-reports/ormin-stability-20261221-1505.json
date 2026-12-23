@@ -1,0 +1,490 @@
+[
+  {
+    "schema": 1,
+    "time_utc": "2026-12-21T07:00:22+00:00",
+    "epoch_s": 1797836422.7611973,
+    "hostname": "ormin",
+    "boot_id": "e719ea6b-f5d6-4a9a-b9a0-3a201214dff5",
+    "uptime_s": 253558.8,
+    "interval_s": null,
+    "errors": {},
+    "settings": {
+      "poll_seconds": 30,
+      "delivery_enabled": true,
+      "zip_minutes": 3
+    },
+    "cpu": {
+      "ticks": {
+        "total": 101179305,
+        "idle": 94737218,
+        "iowait": 1096168
+      },
+      "load_1_5_15": [
+        1.70361328125,
+        1.13134765625,
+        0.994140625
+      ],
+      "cores": 4,
+      "busy_pct": 22.0,
+      "iowait_pct": 0.0,
+      "temperature_c": 84.8,
+      "frequency_khz": 2400000,
+      "throttle_mask": "0xe0006",
+      "under_voltage": false,
+      "under_voltage_since_boot": false,
+      "frequency_capped": true,
+      "frequency_capped_since_boot": true,
+      "throttled": true,
+      "throttled_since_boot": true,
+      "soft_temp_limit": false,
+      "soft_temp_limit_since_boot": true
+    },
+    "memory": {
+      "total_bytes": 4241489920,
+      "available_bytes": 2725003264,
+      "used_pct": 35.75,
+      "swap_used_bytes": 15400960,
+      "swap_total_bytes": 2147467264
+    },
+    "network": {
+      "eth0": {
+        "state": "down",
+        "rx_bytes": 0,
+        "rx_bytes_delta": null,
+        "tx_bytes": 0,
+        "tx_bytes_delta": null,
+        "rx_errors": 0,
+        "rx_errors_delta": null,
+        "tx_errors": 0,
+        "tx_errors_delta": null,
+        "rx_dropped": 0,
+        "rx_dropped_delta": null,
+        "tx_dropped": 0,
+        "tx_dropped_delta": null,
+        "carrier_down_count": 0,
+        "carrier_down_count_delta": null
+      },
+      "eth1": {
+        "state": "down",
+        "rx_bytes": 0,
+        "rx_bytes_delta": null,
+        "tx_bytes": 0,
+        "tx_bytes_delta": null,
+        "rx_errors": 0,
+        "rx_errors_delta": null,
+        "tx_errors": 0,
+        "tx_errors_delta": null,
+        "rx_dropped": 0,
+        "rx_dropped_delta": null,
+        "tx_dropped": 0,
+        "tx_dropped_delta": null,
+        "carrier_down_count": 1,
+        "carrier_down_count_delta": null
+      },
+      "wlan0": {
+        "state": "up",
+        "rx_bytes": 709155862,
+        "rx_bytes_delta": null,
+        "tx_bytes": 869963108,
+        "tx_bytes_delta": null,
+        "rx_errors": 0,
+        "rx_errors_delta": null,
+        "tx_errors": 0,
+        "tx_errors_delta": null,
+        "rx_dropped": 63782,
+        "rx_dropped_delta": null,
+        "tx_dropped": 0,
+        "tx_dropped_delta": null,
+        "carrier_down_count": 1,
+        "carrier_down_count_delta": null
+      }
+    },
+    "firmware": {
+      "state": "active",
+      "restarts": 0,
+      "backend": {
+        "pid": 2034555,
+        "rss_bytes": 44695552,
+        "threads": 13
+      },
+      "collector": {
+        "pid": 2034676,
+        "rss_bytes": 33079296,
+        "threads": 1
+      },
+      "sender": {
+        "pid": 2034674,
+        "rss_bytes": 17301504,
+        "threads": 1
+      }
+    },
+    "collector": {
+      "total": {
+        "starts": 1,
+        "snapshots": 0,
+        "inserted_rows": 0,
+        "updated_rows": 0,
+        "csv_files": 0,
+        "csv_bytes": 0,
+        "read_failures": 0,
+        "outages": 0,
+        "recoveries": 0,
+        "storage_failures": 0,
+        "offline_seconds": 0
+      },
+      "interval": {
+        "starts": null,
+        "snapshots": null,
+        "inserted_rows": null,
+        "updated_rows": null,
+        "csv_files": null,
+        "csv_bytes": null,
+        "read_failures": null,
+        "outages": null,
+        "recoveries": null,
+        "storage_failures": null,
+        "offline_seconds": null
+      },
+      "last_success_utc": null,
+      "last_event_utc": "2026-12-21T07:00:22+00:00",
+      "offline_since_utc": null,
+      "last_modbus_read_ok": null
+    },
+    "sender": {
+      "total": {
+        "starts": 1,
+        "zips": 0,
+        "encrypted": 0,
+        "sent_files": 0,
+        "sent_bytes": 0,
+        "sent_csv_files": 0,
+        "archived": 0,
+        "scp_failures": 0,
+        "delivery_failures": 0
+      },
+      "interval": {
+        "starts": null,
+        "zips": null,
+        "encrypted": null,
+        "sent_files": null,
+        "sent_bytes": null,
+        "sent_csv_files": null,
+        "archived": null,
+        "scp_failures": null,
+        "delivery_failures": null
+      },
+      "last_success_utc": null,
+      "last_event_utc": "2026-12-21T07:00:22+00:00",
+      "offline_since_utc": null
+    },
+    "queue": {
+      "waiting_csv": 4,
+      "pending_batches": 0,
+      "oldest_age_s": 116
+    },
+    "storage": {
+      "volumes": {
+        "179:2": {
+          "device": "179:2",
+          "source": "/dev/mmcblk0p2",
+          "luks": false,
+          "total_bytes": 251425570816,
+          "used_bytes": 222080589824,
+          "available_bytes": 19061051392,
+          "used_pct": 92.1
+        },
+        "253:0": {
+          "device": "253:0",
+          "source": "/dev/mapper/drums_home",
+          "luks": true,
+          "total_bytes": 212338520064,
+          "used_bytes": 1991704576,
+          "available_bytes": 199486087168,
+          "used_pct": 0.99
+        }
+      },
+      "locations": {
+        "root": {
+          "exists": true,
+          "device": "179:2",
+          "luks": false
+        },
+        "monitor": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "database": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "csv": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "queue": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "archive": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        }
+      },
+      "database_bytes": 1102372864,
+      "database_delta_bytes": null,
+      "wal_bytes": 0
+    }
+  },
+  {
+    "schema": 1,
+    "time_utc": "2026-12-21T07:05:00+00:00",
+    "epoch_s": 1797836700.2077968,
+    "hostname": "ormin",
+    "boot_id": "e719ea6b-f5d6-4a9a-b9a0-3a201214dff5",
+    "uptime_s": 253836.24,
+    "interval_s": 277.45,
+    "errors": {},
+    "settings": {
+      "poll_seconds": 30,
+      "delivery_enabled": true,
+      "zip_minutes": 3
+    },
+    "cpu": {
+      "ticks": {
+        "total": 101289952,
+        "idle": 94839926,
+        "iowait": 1097444
+      },
+      "load_1_5_15": [
+        0.22509765625,
+        0.66455078125,
+        0.84033203125
+      ],
+      "cores": 4,
+      "busy_pct": 7.18,
+      "iowait_pct": 1.15,
+      "temperature_c": 83.15,
+      "frequency_khz": 2400000,
+      "throttle_mask": "0xe0008",
+      "under_voltage": false,
+      "under_voltage_since_boot": false,
+      "frequency_capped": false,
+      "frequency_capped_since_boot": true,
+      "throttled": false,
+      "throttled_since_boot": true,
+      "soft_temp_limit": true,
+      "soft_temp_limit_since_boot": true
+    },
+    "memory": {
+      "total_bytes": 4241489920,
+      "available_bytes": 2793553920,
+      "used_pct": 34.14,
+      "swap_used_bytes": 15384576,
+      "swap_total_bytes": 2147467264
+    },
+    "network": {
+      "eth0": {
+        "state": "down",
+        "rx_bytes": 0,
+        "rx_bytes_delta": 0,
+        "tx_bytes": 0,
+        "tx_bytes_delta": 0,
+        "rx_errors": 0,
+        "rx_errors_delta": 0,
+        "tx_errors": 0,
+        "tx_errors_delta": 0,
+        "rx_dropped": 0,
+        "rx_dropped_delta": 0,
+        "tx_dropped": 0,
+        "tx_dropped_delta": 0,
+        "carrier_down_count": 0,
+        "carrier_down_count_delta": 0
+      },
+      "eth1": {
+        "state": "down",
+        "rx_bytes": 0,
+        "rx_bytes_delta": 0,
+        "tx_bytes": 0,
+        "tx_bytes_delta": 0,
+        "rx_errors": 0,
+        "rx_errors_delta": 0,
+        "tx_errors": 0,
+        "tx_errors_delta": 0,
+        "rx_dropped": 0,
+        "rx_dropped_delta": 0,
+        "tx_dropped": 0,
+        "tx_dropped_delta": 0,
+        "carrier_down_count": 1,
+        "carrier_down_count_delta": 0
+      },
+      "wlan0": {
+        "state": "up",
+        "rx_bytes": 710056380,
+        "rx_bytes_delta": 900518,
+        "tx_bytes": 871125323,
+        "tx_bytes_delta": 1162215,
+        "rx_errors": 0,
+        "rx_errors_delta": 0,
+        "tx_errors": 0,
+        "tx_errors_delta": 0,
+        "rx_dropped": 63885,
+        "rx_dropped_delta": 103,
+        "tx_dropped": 0,
+        "tx_dropped_delta": 0,
+        "carrier_down_count": 1,
+        "carrier_down_count_delta": 0,
+        "signal_dbm": -64.0
+      }
+    },
+    "firmware": {
+      "state": "active",
+      "restarts": 0,
+      "backend": {
+        "pid": 2034555,
+        "rss_bytes": 45203456,
+        "threads": 13
+      },
+      "collector": {
+        "pid": 2034676,
+        "rss_bytes": 35880960,
+        "threads": 1
+      },
+      "sender": {
+        "pid": 2034674,
+        "rss_bytes": 17383424,
+        "threads": 1
+      }
+    },
+    "hmi": {
+      "http_status": 200,
+      "collector_running": true,
+      "latency_ms": 3.2
+    },
+    "collector": {
+      "total": {
+        "starts": 1,
+        "snapshots": 10,
+        "inserted_rows": 7600,
+        "updated_rows": 0,
+        "csv_files": 10,
+        "csv_bytes": 524872,
+        "read_failures": 0,
+        "outages": 0,
+        "recoveries": 0,
+        "storage_failures": 0,
+        "offline_seconds": 0
+      },
+      "interval": {
+        "starts": 0,
+        "snapshots": 10,
+        "inserted_rows": 7600,
+        "updated_rows": 0,
+        "csv_files": 10,
+        "csv_bytes": 524872,
+        "read_failures": 0,
+        "outages": 0,
+        "recoveries": 0,
+        "storage_failures": 0,
+        "offline_seconds": 0
+      },
+      "last_success_utc": "2026-12-21T07:04:55+00:00",
+      "last_event_utc": "2026-12-21T07:04:55+00:00",
+      "offline_since_utc": null,
+      "last_modbus_read_ok": true
+    },
+    "sender": {
+      "total": {
+        "starts": 1,
+        "zips": 2,
+        "encrypted": 2,
+        "sent_files": 2,
+        "sent_bytes": 109790,
+        "sent_csv_files": 13,
+        "archived": 2,
+        "scp_failures": 0,
+        "delivery_failures": 0
+      },
+      "interval": {
+        "starts": 0,
+        "zips": 2,
+        "encrypted": 2,
+        "sent_files": 2,
+        "sent_bytes": 109790,
+        "sent_csv_files": 13,
+        "archived": 2,
+        "scp_failures": 0,
+        "delivery_failures": 0
+      },
+      "last_success_utc": "2026-12-21T07:04:26+00:00",
+      "last_event_utc": "2026-12-21T07:04:26+00:00",
+      "offline_since_utc": null
+    },
+    "queue": {
+      "waiting_csv": 1,
+      "pending_batches": 0,
+      "oldest_age_s": 5
+    },
+    "storage": {
+      "volumes": {
+        "179:2": {
+          "device": "179:2",
+          "source": "/dev/mmcblk0p2",
+          "luks": false,
+          "total_bytes": 251425570816,
+          "used_bytes": 222080602112,
+          "available_bytes": 19061039104,
+          "used_pct": 92.1
+        },
+        "253:0": {
+          "device": "253:0",
+          "source": "/dev/mapper/drums_home",
+          "luks": true,
+          "total_bytes": 212338520064,
+          "used_bytes": 1993084928,
+          "available_bytes": 199484706816,
+          "used_pct": 0.99
+        }
+      },
+      "locations": {
+        "root": {
+          "exists": true,
+          "device": "179:2",
+          "luks": false
+        },
+        "monitor": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "database": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "csv": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "queue": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        },
+        "archive": {
+          "exists": true,
+          "device": "253:0",
+          "luks": true
+        }
+      },
+      "database_bytes": 1103626240,
+      "database_delta_bytes": 1253376,
+      "wal_bytes": 0
+    }
+  }
+]
