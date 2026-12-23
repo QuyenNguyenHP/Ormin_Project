@@ -4,7 +4,6 @@ import {
   Alert,
   Box,
   Button,
-  Chip,
   CircularProgress,
   Tab,
   Tabs,
@@ -15,9 +14,9 @@ import AdminAddresses from "../components/AdminAddresses";
 import AdminDatabase from "../components/AdminDatabase";
 import AdminDataCollector from "../components/AdminDataCollector";
 import { requestJson } from "../services/api";
-import { usePolling, useModbusStatus } from "../hooks/usePolling";
+import AdminHealth from "../components/AdminHealth";
+import { useModbusStatus } from "../hooks/usePolling";
 
-const COLLECTOR_LOG_POLL_INTERVAL_MS = 2000;
 
 const emptyLogin = { username: "", password: "" };
 const emptyConfig = {
@@ -51,34 +50,13 @@ const Admin = () => {
   const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [loginInputsEnabled, setLoginInputsEnabled] = useState(false);
-  const [section, setSection] = useState("modbus");
-  const [collectorStatus, setCollectorStatus] = useState({ running: false, output: [] });
-  const [collectorLogError, setCollectorLogError] = useState("");
-
+  const [section, setSection] = useState("health");
   useEffect(() => {
     const clearAutofill = () => setLogin({ username: "", password: "" });
     clearAutofill();
     const timeoutId = window.setTimeout(clearAutofill, 150);
     return () => window.clearTimeout(timeoutId);
   }, []);
-
-  // Collector log shown on the login screen (public, read-only).
-  usePolling(
-    async (isActive) => {
-      try {
-        const payload = await requestJson("/api/data-collector/log");
-        if (isActive()) {
-          setCollectorStatus(payload.collector ?? { running: false, output: [] });
-          setCollectorLogError("");
-        }
-      } catch (requestError) {
-        if (isActive()) setCollectorLogError(requestError.message);
-      }
-    },
-    COLLECTOR_LOG_POLL_INTERVAL_MS,
-    { enabled: !authenticated }
-  );
-
 
   const loadConfig = async () => {
     const payload = await requestJson("/api/admin/modbus");
@@ -107,7 +85,7 @@ const Admin = () => {
     try {
       await requestJson("/api/admin/login", { method: "POST", body: JSON.stringify(login) });
       await loadConfig();
-      setSection("modbus");
+      setSection("health");
       setAuthenticated(true);
       setLogin(emptyLogin);
     } catch (requestError) {
@@ -135,7 +113,7 @@ const Admin = () => {
 
   const handleLogout = async () => {
     await requestJson("/api/admin/session", { method: "DELETE" });
-    setSection("modbus");
+    setSection("health");
     setAuthenticated(false);
     setSuccess("");
     setError("");
@@ -154,27 +132,28 @@ const Admin = () => {
   return (
     <PageLayout layout="admin" modbusConnected={modbusConnected} showFooterStatus={false}>
       <section className="flex-1 min-w-0 flex items-start !p-4 box-border max-w-full">
-        <Box sx={{ width: "100%", minWidth: 0, p: { xs: 2, md: 3 }, borderRadius: "10px", bgcolor: "#1e2939", border: "1px solid #364153", fontFamily: "Roboto", textAlign: "left" }}>
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, flexWrap: "wrap", pb: 2.5, mb: 3, borderBottom: "1px solid #364153" }}>
+        <Box sx={{ width: "100%", maxWidth: authenticated ? "100%" : 480, mx: "auto", mt: authenticated ? 0 : "6vh", minWidth: 0, p: { xs: 2, md: 3 }, borderRadius: "10px", bgcolor: "#1e2939", border: "1px solid #364153", fontFamily: "Roboto", textAlign: "left" }}>
+          {authenticated && <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, flexWrap: "wrap", pb: 2.5, mb: 3, borderBottom: "1px solid #364153" }}>
             <Box>
             <Typography variant="h5" className="!font-bold !text-[#f8fafc]">Administration</Typography>
-            <Typography className="!mt-2 !text-[#94a3b8]">Modbus signals and SQLite history management</Typography>
+            <Typography className="!mt-2 !text-[#94a3b8]">System health, Modbus settings and history management</Typography>
             </Box>
-            {authenticated && <Button variant="outlined" onClick={handleLogout} disabled={submitting} sx={{ borderColor: "#475569", color: "#cbd5e1", textTransform: "none" }}>Sign out</Button>}
-          </Box>
+            <Button variant="outlined" onClick={handleLogout} disabled={submitting} sx={{ borderColor: "#475569", color: "#cbd5e1", textTransform: "none" }}>Sign out</Button>
+          </Box>}
           {authenticated && <Tabs value={section} onChange={(_, value) => setSection(value)} variant="scrollable" scrollButtons="auto" sx={{ mb: 3, minHeight: 42, borderBottom: "1px solid #364153", "& .MuiTab-root": { color: "#94a3b8", minHeight: 42, textTransform: "none" }, "& .Mui-selected": { color: "#93c5fd !important" } }}>
+            <Tab value="health" label="CPU Health" />
             <Tab value="modbus" label="Modbus TCP settings" />
             <Tab value="signals" label="Signal addresses" />
             <Tab value="collector" label="Data collection" />
             <Tab value="sqlite" label="Database" />
           </Tabs>}
-          <Box sx={{ display: "grid", gridTemplateColumns: !authenticated ? { xs: "minmax(0, 1fr)", lg: "460px minmax(0, 1fr)" } : "minmax(0, 1fr)", gap: 3, alignItems: "start" }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 3, alignItems: "start" }}>
             {(!authenticated || section === "modbus") && <Box sx={{ width: "100%", maxWidth: authenticated ? 620 : 460, minWidth: 0, p: 2.5, border: "1px solid #364153", borderRadius: 2, bgcolor: "#182231" }}>
               {error && <Alert severity="error" className="!mb-5">{error}</Alert>}
               {success && <Alert severity="success" className="!mb-5">{success}</Alert>}
               {!authenticated ? (
                 <Box component="form" onSubmit={handleLogin} autoComplete="off" className="flex flex-col gap-5">
-                  <Typography className="!font-medium !text-[#e2e8f0]">Administrator sign in</Typography>
+                  <Typography variant="h5" className="!font-medium !text-[#e2e8f0]">Administrator sign in</Typography>
                   <TextField
                     required
                     sx={fieldSx}
@@ -221,31 +200,7 @@ const Admin = () => {
                 </Box>
               )}
             </Box>}
-            {!authenticated && (
-              <Box sx={{ minWidth: 0, p: 2.5, border: "1px solid #364153", borderRadius: 2, bgcolor: "#182231" }}>
-                <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, mb: 2 }}>
-                  <Box>
-                    <Typography sx={{ color: "#e2e8f0", fontWeight: 600 }}>Data collector log</Typography>
-                    <Typography sx={{ color: "#94a3b8", fontSize: 13, mt: 0.5 }}>Live collector output · latest first</Typography>
-                  </Box>
-                  <Chip
-                    size="small"
-                    label={collectorStatus.running ? `Running · PID ${collectorStatus.pid}` : "Stopped"}
-                    color={collectorStatus.running ? "success" : "default"}
-                    sx={{ color: collectorStatus.running ? undefined : "#cbd5e1", bgcolor: collectorStatus.running ? undefined : "#334155" }}
-                  />
-                </Box>
-                {collectorLogError && <Alert severity="warning" sx={{ mb: 2 }}>{collectorLogError}</Alert>}
-                <Box
-                  component="pre"
-                  sx={{ m: 0, p: 1.5, minHeight: 220, maxHeight: 420, overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderRadius: 1.5, bgcolor: "#0b1220", border: "1px solid #334155", color: "#cbd5e1", fontSize: 12, lineHeight: 1.55 }}
-                >
-                  {(collectorStatus.output ?? []).length
-                    ? collectorStatus.output.join("\n")
-                    : "No collector output yet."}
-                </Box>
-              </Box>
-            )}
+            {authenticated && section === "health" && <AdminHealth onExpired={() => setAuthenticated(false)} />}
             {authenticated && section === "signals" && <AdminAddresses requestJson={requestJson} fieldSx={fieldSx} />}
             {authenticated && section === "collector" && <AdminDataCollector requestJson={requestJson} fieldSx={fieldSx} />}
             {authenticated && section === "sqlite" && <AdminDatabase requestJson={requestJson} fieldSx={fieldSx} />}

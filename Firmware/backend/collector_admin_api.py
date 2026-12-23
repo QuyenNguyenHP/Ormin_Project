@@ -7,6 +7,7 @@ import os
 import signal
 import subprocess
 import sys
+import time
 from collections import deque
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -16,7 +17,7 @@ from typing import Any
 from flask import Blueprint, jsonify, request
 
 import config_store
-from data_collector import delivery
+from data_collector import delivery, stability
 from admin_api import require_admin
 
 
@@ -39,6 +40,7 @@ def load_collector_settings() -> dict[str, Any]:
         "collection_interval_seconds": int(
             config.get("modbus", {}).get("poll_interval_seconds", 30)
         ),
+        "retention_days": config_store.retention_days(output),
         "csv_directory": str(delivery.csv_storage(output)),
     }
 
@@ -81,6 +83,10 @@ def save_collector_settings(settings: dict[str, Any]) -> None:
 def save_collector_auto_start(enabled: bool) -> None:
     """Persist whether collection should run whenever the backend starts."""
     _update_collector_config(lambda collector: collector.__setitem__("auto_start", enabled))
+
+
+def metrics_dir():
+    return Path(stability.METRICS_DIR or BASE_DIR / "instance" / "stability").resolve()
 
 
 class ManagedProcess:
@@ -131,6 +137,7 @@ class ManagedProcess:
             self.process = subprocess.Popen(
                 command,
                 cwd=COLLECTOR_DIR,
+                env={**os.environ, "ORMIN_METRICS_DIR": str(metrics_dir())},
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,
@@ -301,12 +308,71 @@ def combined_status() -> dict[str, Any]:
 
 
 @collector_admin_api.get("/api/data-collector/log")
-def get_public_collector_log() -> Any:
-    """Expose read-only collector health and recent output on the login screen."""
-    collector_status = history_collector.status()
-    recent_output = collector_status.get("output", [])[-200:]
-    collector_status["output"] = list(reversed(recent_output))
-    return jsonify({"collector": collector_status})
+def collector_probe():
+    """Preserve the stability timer probe without publishing process logs."""
+    return jsonify({"collector": {"running": history_collector.status()["running"]}})
+
+
+def worker_activity(name, now):
+    try:
+        return stability.worker_sample(metrics_dir(), name, {}, now)
+    except (OSError, ValueError, TypeError, AttributeError, OverflowError):
+        return {}
+
+
+def process_summary(worker):
+    status = worker.status()
+    return {key: status[key] for key in (
+        "pid", "running", "started_at", "finished_at", "last_exit_code"
+    )}
+
+
+@collector_admin_api.get("/api/admin/health")
+def get_health():
+    denied = require_admin()
+    if denied:
+        return denied
+    settings = load_collector_settings()
+    try:
+        cpu = stability.cpu_sample({})
+    except (OSError, ValueError, AttributeError, IndexError):
+        cpu = {}
+    try:
+        memory = stability.memory_sample()
+    except (OSError, ValueError, KeyError, IndexError):
+        memory = {}
+    now = time.time()
+    activity = worker_activity("collector", now)
+    sent = worker_activity("sender", now)
+    events = delivery.read_log(queue_root(settings))
+    scheduled = next_fuel_run
+    response = jsonify({
+        "time": stability.iso(now),
+        "cpu": cpu,
+        "memory": memory,
+        "backend_pid": os.getpid(),
+        "collector": {
+            **process_summary(history_collector),
+            "auto_start": settings["auto_start"],
+            "interval": settings["collection_interval_seconds"],
+            "connected": activity.get("last_modbus_read_ok"),
+            "retention_days": settings["retention_days"],
+            "last_commit": activity.get("last_success_utc"),
+            "last_event": activity.get("last_event_utc"),
+        },
+        "fuel": {
+            **process_summary(fuel_calculator),
+            "next_run": scheduled.isoformat() if scheduled else None,
+        },
+        "sender": {
+            **process_summary(file_sender),
+            "enabled": settings["delivery"]["enabled"],
+            "last_sent": sent.get("last_success_utc"),
+            "retrying": bool(events and events[-1].get("state") == "error"),
+        },
+    })
+    response.cache_control.no_store = True
+    return response
 
 
 @collector_admin_api.get("/api/admin/data-collector/status")

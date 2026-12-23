@@ -201,7 +201,7 @@ def import_rows_to_database(
     database_path: Path,
     table_name: str,
     rows: list[HistoryRow],
-    retention_days: int | None = 60,
+    retention_days: int | None = config_store.DEFAULT_RETENTION_DAYS,
 ) -> tuple[int, int]:
     ensure_parent_directory(database_path)
 
@@ -322,7 +322,7 @@ def run_collection(
     csv_directory = base_dir / delivery.csv_storage(output_config)
     database_path = resolve_path(base_dir, str(config["output"]["database_path"]))
     table_name = str(config["output"].get("table_name", "database"))
-    retention_days = int(config["output"].get("retention_days", 60))
+    retention_days = config_store.retention_days(config["output"])
     poll_interval_seconds = max(0.1, float(config["modbus"].get("poll_interval_seconds", 5)))
     retry_interval_seconds = 60.0
 

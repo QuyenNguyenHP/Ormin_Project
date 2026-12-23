@@ -164,7 +164,7 @@
     "output": {
       "csv_directory": "database/csv_history",
       "table_name": "database",
-      "retention_days": 60
+      "retention_days": 90
     }
   }
 }

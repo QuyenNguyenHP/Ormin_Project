@@ -25,7 +25,9 @@ export const requestJson = async (path, { params, ...init } = {}) => {
   });
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error(payload?.error || `${path} request failed with status ${response.status}`);
+    const error = new Error(payload?.error || `${path} request failed with status ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
   return payload;
 };

@@ -99,18 +99,18 @@ class EngineStatusCollectorTests(unittest.TestCase):
         backend["signals"]["engine_1.custom"]["history"]["enabled"] = False
         self.assertEqual(len(parse_points(collection_config(backend))), 1)
 
-    def test_database_import_automatically_keeps_latest_60_days(self):
+    def test_database_import_automatically_keeps_latest_90_days(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             database = Path(temporary_directory) / "history.sqlite3"
             now = datetime.now(timezone.utc).replace(tzinfo=None)
-            old = (now - timedelta(days=61)).isoformat(sep=" ", timespec="seconds")
-            recent = now.isoformat(sep=" ", timespec="seconds")
+            old = (now - timedelta(days=91)).isoformat(sep=" ", timespec="seconds")
+            recent = (now - timedelta(days=75)).isoformat(sep=" ", timespec="seconds")
             rows = [
                 HistoryRow(1, 10001, "Old status", old, 0.0, "state"),
                 HistoryRow(1, 10002, "Recent status", recent, 1.0, "state"),
             ]
 
-            import_rows_to_database(database, "database", rows, retention_days=60)
+            import_rows_to_database(database, "database", rows)
 
             with closing(sqlite3.connect(database)) as connection:
                 channels = [row[0] for row in connection.execute(

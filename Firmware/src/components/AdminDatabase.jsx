@@ -7,6 +7,7 @@ import {
 const initialFilters = { engine: "", channel: "", start: "", end: "" };
 
 export default function AdminDatabase({ requestJson, fieldSx }) {
+  const [retention, setRetention] = useState(null);
   const [databaseId, setDatabaseId] = useState("");
   const [table, setTable] = useState("");
   const [options, setOptions] = useState({ engines: [], channels: [] });
@@ -32,6 +33,7 @@ export default function AdminDatabase({ requestJson, fieldSx }) {
     requestJson("/api/admin/sqlite")
       .then((data) => {
         if (!active) return;
+        setRetention(data.retention);
         setDatabaseId(data.databases.find((item) => item.exists)?.id || data.databases[0]?.id || "");
       })
       .catch((requestError) => active && setError(requestError.message))
@@ -76,6 +78,8 @@ export default function AdminDatabase({ requestJson, fieldSx }) {
     return () => { active = false; };
   }, [databaseId, table, offset, appliedFilters, query, requestJson, refreshKey]);
 
+  const days = retention?.days;
+  const cleanupEnabled = days > 0 && table === retention?.table;
   const columns = result?.columns ?? [];
   const columnNames = useMemo(() => new Set((result?.columns ?? []).map((column) => column.name)), [result]);
   const canPageBack = offset > 0;
@@ -142,7 +146,7 @@ export default function AdminDatabase({ requestJson, fieldSx }) {
     }
     const description = mode === "range"
       ? `all rows from ${filters.start} through ${filters.end}`
-      : "all rows older than 60 days";
+      : `all sensor history rows older than ${days} days`;
     if (!window.confirm(`Permanently delete ${description}? This action cannot be undone.`)) return;
 
     setActionBusy(`delete-${mode}`);
@@ -150,6 +154,7 @@ export default function AdminDatabase({ requestJson, fieldSx }) {
     setMessage("");
     try {
       const parameters = new URLSearchParams({ db: databaseId, table, mode });
+      if (mode === "retention") parameters.set("days", String(days));
       if (mode === "range") {
         parameters.set("start", filters.start);
         parameters.set("end", filters.end);
@@ -198,17 +203,23 @@ export default function AdminDatabase({ requestJson, fieldSx }) {
           </Box>
         </Box>
 
-        <Box sx={{ p: 1.5, border: "1px solid #7f1d1d", borderRadius: 1.5, bgcolor: "rgba(127,29,29,0.12)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
+        <Box sx={{ p: 1.5, border: "1px solid #364153", borderRadius: 1.5, bgcolor: "#132032", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
           <Box>
-            <Typography sx={{ color: "#fecaca", fontSize: 13, fontWeight: 600 }}>Data retention</Typography>
-            <Typography sx={{ color: "#94a3b8", fontSize: 12, mt: 0.25 }}>The collector automatically keeps only the latest 60 days. You can also delete the selected From–To range or run cleanup now.</Typography>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+              <Typography sx={{ color: "#f1f5f9", fontWeight: 600 }}>SQLite sensor history</Typography>
+              <Chip size="small" label={days > 0 ? `Auto-delete after ${days} days` : days == null ? "Policy unavailable" : "Auto-delete off"}
+                sx={{ color: days > 0 ? "#65e6b1" : "#ffbe65", bgcolor: days > 0 ? "#143d36" : "#433322" }} />
+            </Box>
+            <Typography sx={{ color: "#a8b8ce", fontSize: 13, mt: 0.75 }}>
+              {days > 0 && "Cleanup runs on each successful collection. "}This policy excludes fuel totals, CSV files and archives.
+            </Typography>
           </Box>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
             <Button size="small" variant="outlined" color="error" disabled={!table || !filters.start || !filters.end || Boolean(actionBusy)} onClick={() => deleteData("range")} sx={{ textTransform: "none" }}>
               {actionBusy === "delete-range" ? "Deleting..." : "Delete selected range"}
             </Button>
-            <Button size="small" variant="contained" color="error" disabled={!table || Boolean(actionBusy)} onClick={() => deleteData("retention")} sx={{ textTransform: "none" }}>
-              {actionBusy === "delete-retention" ? "Cleaning..." : "Delete older than 60 days"}
+            <Button size="small" variant="contained" color="error" disabled={!cleanupEnabled || Boolean(actionBusy)} onClick={() => deleteData("retention")} sx={{ textTransform: "none" }}>
+              {actionBusy === "delete-retention" ? "Cleaning..." : days > 0 ? `Delete older than ${days} days` : "Cleanup unavailable"}
             </Button>
           </Box>
         </Box>

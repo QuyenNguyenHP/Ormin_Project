@@ -13,6 +13,7 @@ from pathlib import Path
 
 from flask import Blueprint, Response, jsonify, request
 
+import config_store
 import database_api as history
 from admin_api import require_admin
 
@@ -21,6 +22,12 @@ sqlite_admin_api = Blueprint("sqlite_admin_api", __name__)
 
 def utc_now() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def sensor_policy():
+    output = config_store.snapshot()["data_collector"]["output"]
+    return {"table": output.get("table_name", "database"),
+            "days": config_store.retention_days(output)}
 
 
 def databases():
@@ -188,7 +195,7 @@ def overview():
         item["size_bytes"] = path.stat().st_size if item["exists"] else 0
         wal = Path(str(path) + "-wal")
         item["wal_bytes"] = wal.stat().st_size if wal.is_file() else 0
-    return jsonify(databases=items)
+    return jsonify(databases=items, retention=sensor_policy())
 
 
 @sqlite_admin_api.get("/api/admin/sqlite/tables")
@@ -257,10 +264,16 @@ def delete_rows():
             ]
             description = f"between {parameters[0]} and {parameters[1]}"
         else:
-            cutoff = utc_now() - timedelta(days=60)
+            policy = sensor_policy()
+            days = policy["days"]
+            if name != policy["table"] or days <= 0:
+                raise ValueError("Retention cleanup is disabled for this table.")
+            if request.args.get("days", str(days)) != str(days):
+                raise ValueError("Retention changed. Reload the database page before cleanup.")
+            cutoff = utc_now() - timedelta(days=days)
             where = '"Timestamp" < ?'
             parameters = [cutoff.isoformat(sep=" ", timespec="seconds")]
-            description = f"older than {parameters[0]} (60-day retention)"
+            description = f"older than {parameters[0]} ({days}-day retention)"
 
         cursor = connection.execute(
             f"DELETE FROM {quote(name)} WHERE {where}", parameters

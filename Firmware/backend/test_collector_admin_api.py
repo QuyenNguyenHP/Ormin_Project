@@ -80,6 +80,7 @@ class CollectorAdminApiTests(unittest.TestCase):
 
     def test_authentication_is_required(self):
         for method, path in (
+            ("get", "/api/admin/health"),
             ("get", "/api/admin/data-collector/status"),
             ("put", "/api/admin/data-collector/settings"),
             ("post", "/api/admin/data-collector/start"),
@@ -93,7 +94,7 @@ class CollectorAdminApiTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(getattr(self.client, method)(path).status_code, 401)
 
-    def test_public_collector_log_does_not_require_authentication(self):
+    def test_public_probe_exposes_only_running_flag(self):
         self.collector.status = lambda: {
             "running": True,
             "pid": 123,
@@ -105,10 +106,22 @@ class CollectorAdminApiTests(unittest.TestCase):
         response = self.client.get("/api/data-collector/log")
 
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {"collector": {"running": True}})
+
+    def test_health_uses_worker_commits_and_limits_exposed_fields(self):
+        self.authenticate()
+        self.collector.running = True
+        with patch.object(collector_admin_api, "metrics_dir", return_value=self.collector_config.parent / "metrics"), \
+                patch.object(collector_admin_api.stability, "cpu_sample", return_value={"busy_pct": 7}):
+            (self.collector_config.parent / "metrics").mkdir()
+            (self.collector_config.parent / "metrics" / "collector.json").write_text(
+                json.dumps({"last_success": 100, "connected": True}))
+            response = self.client.get("/api/admin/health")
+        self.assertTrue(response.cache_control.no_store)
+        self.assertEqual(response.json["cpu"]["busy_pct"], 7)
         self.assertTrue(response.json["collector"]["running"])
-        self.assertEqual(
-            response.json["collector"]["output"], ["latest log", "older log"]
-        )
+        self.assertEqual(response.json["collector"]["last_commit"], "1970-01-01T00:01:40+00:00")
+        self.assertNotIn("output", response.json["collector"])
         self.assertNotIn("settings", response.json)
 
     def test_managed_process_keeps_at_most_200_log_lines(self):

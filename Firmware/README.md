@@ -173,7 +173,7 @@ and leave the automatic schedule in place.
 
 The collector (`data_collector/modbus_csv_db_collector.py`) stores every signal in a
 long table `Engine, Address, Channel Description, Timestamp, Value, Unit` (default file
-`backend/database/database`, 60-day retention). `database_api.py` reads it; each screen
+`backend/database/database`, 90-day retention). `database_api.py` reads it; each screen
 is configured by one section of `settings.json`:
 
 | Screen | Endpoint | Config section |

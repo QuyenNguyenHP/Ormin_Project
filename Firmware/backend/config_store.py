@@ -29,9 +29,15 @@ CONFIG_SOURCE = Path(os.environ.get("HMI_CONFIG", BASE_DIR / "config"))
 # Top-level keys stored in their own file; everything else goes to settings.json.
 SPLIT_KEYS = ("signals", "pages")
 SETTINGS_FILE = "settings.json"
+DEFAULT_RETENTION_DAYS = 90
 
 lock = RLock()
 _cache: dict[str, Any] = {"key": None, "config": None, "pages": None}
+
+
+def retention_days(output: dict[str, Any]) -> int:
+    """Sensor history policy shared by the collector and admin cleanup."""
+    return int(output.get("retention_days", DEFAULT_RETENTION_DAYS))
 
 
 def _source() -> Path:

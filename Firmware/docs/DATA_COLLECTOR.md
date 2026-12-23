@@ -57,7 +57,7 @@ high word. Database tạo trước khi có cột này được tự thêm cột 
 chạy `python manage.py migrate-history` để điền địa chỉ cho các dòng cũ.
 Digital lưu 0/1 với đơn vị `state`. Timestamp dùng UTC.
 Database và bảng/index được tạo khi ghi snapshot đầu tiên. SQLite giữ lịch sử
-60 ngày theo cấu hình; CSV không tự xóa theo chính sách này.
+90 ngày theo cấu hình. CSV không tự xóa theo chính sách này.
 
 Collector đọc theo nhóm địa chỉ liên tiếp. Địa chỉ 40001 và 10001 được chuyển
 thành offset 0. int32/uint32 gồm high word tại địa chỉ cấu hình và low word ở

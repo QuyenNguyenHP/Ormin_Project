@@ -150,11 +150,23 @@ class SqliteAdminApiTests(unittest.TestCase):
             "2026-09-15 10:00:00", "2026-09-15 12:00:00"
         ])
 
-    def test_retention_deletes_only_rows_older_than_60_days(self):
+    def test_retention_policy_follows_config_and_rejects_stale_confirmation(self):
+        self.authenticate()
+        with patch.object(sqlite_admin_api.config_store, "snapshot",
+                          return_value={"data_collector": {"output": {"retention_days": 120}}}):
+            self.assertEqual(self.client.get("/api/admin/sqlite").json["retention"]["days"], 120)
+            response = self.client.delete("/api/admin/sqlite/rows?table=database&mode=retention&days=90")
+            self.assertEqual(response.status_code, 400)
+
+    def test_retention_deletes_only_rows_older_than_90_days(self):
         with closing(sqlite3.connect(self.database)) as connection:
             connection.execute(
                 'INSERT INTO "database" VALUES (?, ?, ?, ?, ?)',
-                (1, "Old", "2020-01-01 00:00:00", 1, "state"),
+                (1, "Old", "2026-06-21 23:59:59", 1, "state"),
+            )
+            connection.execute(
+                'INSERT INTO "database" VALUES (?, ?, ?, ?, ?)',
+                (1, "Boundary", "2026-06-22 00:00:00", 1, "state"),
             )
             connection.commit()
         self.authenticate()
